@@ -60,6 +60,7 @@
 .hero__title .accent { color: #d0a16c; }
 .hero__lead { font-size: clamp(16px, 1.15vw, 19px); line-height: 1.5; max-width: 500px; margin: 0 0 clamp(22px, 2vw, 32px); color: var(--c-paper); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4); }
 
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero__scroll { position: absolute; z-index: 2; bottom: 25px; left: clamp(24px, 3vw, 52px); display: flex; align-items: center; justify-content: center; width: var(--touch); height: 56px; color: #e1c49e; opacity: var(--copy-reveal); }
 .hero__scroll svg { width: 22px; height: 48px; }
 .hero__skip {
@@ -93,7 +94,9 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
   .hero__shade { background: linear-gradient(0deg, #111416 5%, rgba(17, 20, 22, 0.67) 46%, transparent 78%); }
   .hero__title { font-size: clamp(29px, 8vw, 40px); max-width: 400px; }
   .hero__lead { font-size: 17px; max-width: 420px; }
-  .hero__cta { width: 100%; max-width: 390px; min-height: 54px; justify-content: space-between; }
+  .hero__actions { flex-direction: column; max-width: 390px; }
+  .hero__cta { width: 100%; min-height: 54px; justify-content: space-between; }
+  .hero__call { width: 100%; }
   .hero__scroll, .hero__skip { bottom: 18px; }
 }
 
@@ -126,7 +129,12 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 .service__more svg { transition: transform var(--dur) var(--ease); }
 .service__more:hover, .service:hover .service__more { color: var(--c-paper); }
 .service__more:hover svg, .service:hover .service__more svg { transform: translateX(4px); }
-@media (max-width: 899px) { .services__list { grid-template-columns: 1fr; max-width: 560px; } .service__media { aspect-ratio: 16 / 7; } }
+@media (max-width: 899px) { .services__list { grid-template-columns: 1fr; } .service__media { aspect-ratio: 16 / 7; } }
+/* tablet: horizontal cards use the full width instead of a narrow column */
+@media (min-width: 600px) and (max-width: 899px) {
+  .service { flex-direction: row; }
+  .service__media { flex: 0 0 40%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line-bronze); }
+}
 
 /* ================= ABOUT (photo · text · audience) ================= */
 .about { background: var(--c-ink); }

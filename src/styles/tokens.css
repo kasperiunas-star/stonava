@@ -71,6 +71,10 @@
 
 /* breakpoints (used in media queries; CSS vars can't be used there):
    sm 600px · md 900px (mobile nav ↔ desktop nav, hero stack ↔ split) · lg 1200px */
+/* very wide screens: slightly wider content so the page does not shrink into the middle */
+@media (min-width: 1800px) {
+  :root { --container: 1440px; }
+}
 @media (max-width: 899px) {
   :root { --header-h: 68px; }
 }

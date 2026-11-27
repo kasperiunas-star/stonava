@@ -4,6 +4,7 @@ import { Icon } from '../components/Icon';
 import { SECTION_IDS } from '../config/sections';
 import { HERO_IMAGE } from '../config/media';
 import { useI18n } from '../i18n';
+import { site } from '../config/site';
 
 const LOGO = '/stonava/logo';
 /** Stacking order of the registered layers — identical to v1.4. */
@@ -61,10 +62,18 @@ export function Hero() {
             {t.hero.titleLead} <span className="accent">{t.hero.titleAccent}</span>
           </h1>
           <p className="hero__lead">{t.hero.lead}</p>
-          <a className="btn btn--primary btn--lg hero__cta" data-primary-cta href={`#${SECTION_IDS.contact}`}>
-            {t.hero.cta}
-            <Icon name="arrow-right" size={22} />
-          </a>
+          <div className="hero__actions">
+            <a className="btn btn--primary btn--lg hero__cta" data-primary-cta href={`#${SECTION_IDS.contact}`}>
+              {t.hero.cta}
+              <Icon name="arrow-right" size={22} />
+            </a>
+            {site.company.phone && (
+              <a className="btn btn--ghost btn--lg hero__call" href={`tel:${site.company.phone.replace(/\s/g, '')}`}>
+                <Icon name="phone" size={20} />
+                {t.hero.call}
+              </a>
+            )}
+          </div>
         </div>
       </div>
 

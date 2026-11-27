@@ -7,13 +7,15 @@ import sharp from 'sharp';
 
 const SRC = 'design/photos-v1.5';
 const OUT = 'public/images';
-const PHOTO = [1200, 800];
+const PHOTO = [1200, 800, 480];
 
 const jobs = [
   // HERO: v1.5 #02 compact home (selected after in-page comparison with #01, see docs/ASSET-INVENTORY.md)
   { src: '02-hero-compact-home.png', out: 'hero/compact-home', widths: [1672, 1280, 960, 640], quality: 76 },
   // HERO mobile: right part of #02 (house + lit windows), used below 650px via <picture>
   { src: '02-hero-compact-home.png', out: 'hero/compact-home-mobile', widths: [800, 560], quality: 74, extract: { left: 720, top: 0, width: 952, height: 941 } },
+  // Header/footer lockup: downscaled copy of the approved v1.4 artwork (no changes) for small displays
+  { src: '../brand-v1.4/logo/stonava-header.png', out: '../stonava/logo/stonava-header', widths: [400], quality: 90 },
   // About
   { src: '09-laminate-installation.png', out: 'about/laminate', widths: PHOTO },
   // Services

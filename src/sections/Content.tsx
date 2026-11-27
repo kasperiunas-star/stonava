@@ -4,7 +4,7 @@ import { ABOUT_IMAGE, SERVICE_IMAGES, WORK_IMAGES } from '../config/media';
 import { Icon, type IconName } from '../components/Icon';
 import { ProcessIllustration } from '../components/ProcessIllustration';
 
-const srcset = (base: string) => `${base}-800.webp 800w, ${base}-1200.webp 1200w`;
+const srcset = (base: string) => `${base}-480.webp 480w, ${base}-800.webp 800w, ${base}-1200.webp 1200w`;
 
 function Photo({ base, alt, sizes, className }: { base: string; alt: string; sizes: string; className?: string }) {
   return (
@@ -31,7 +31,7 @@ export function About() {
           <Photo base={ABOUT_IMAGE} alt={t.about.imageAlt} sizes="(max-width: 899px) 100vw, 50vw" />
         </figure>
         <div className="about__text">
-          <p className="eyebrow">{t.about.eyebrow}</p>
+          <p className="eyebrow"><span className="eyebrow__num" aria-hidden="true">02</span>{t.about.eyebrow}</p>
           <h2 id="about-title">{t.about.title}</h2>
           <div className="about__body">
             {t.about.body.map((p) => (
@@ -62,7 +62,7 @@ export function Services() {
       <div className="container">
         <header className="section-head section-head--split">
           <div>
-            <p className="eyebrow">{t.services.eyebrow}</p>
+            <p className="eyebrow"><span className="eyebrow__num" aria-hidden="true">01</span>{t.services.eyebrow}</p>
             <h2 id="services-title">{t.services.title}</h2>
           </div>
           <p className="section-head__lead">{t.services.lead}</p>
@@ -104,7 +104,7 @@ export function Work() {
       <div className="container">
         <header className="section-head section-head--split">
           <div>
-            <p className="eyebrow">{t.work.eyebrow}</p>
+            <p className="eyebrow"><span className="eyebrow__num" aria-hidden="true">03</span>{t.work.eyebrow}</p>
             <h2 id="work-title">{t.work.title}</h2>
           </div>
         </header>
@@ -138,7 +138,7 @@ export function Process() {
       <div className="container">
         <header className="section-head process__head-row">
           <div>
-            <p className="eyebrow">{t.process.eyebrow}</p>
+            <p className="eyebrow"><span className="eyebrow__num" aria-hidden="true">04</span>{t.process.eyebrow}</p>
             <h2 id="process-title">{t.process.title}</h2>
           </div>
           <ProcessIllustration />

@@ -8,6 +8,8 @@ export function Lockup({ className = '', decorative = false }: { className?: str
     <img
       className={`lockup ${className}`}
       src="/stonava/logo/stonava-header.webp"
+      srcSet="/stonava/logo/stonava-header-400.webp 400w, /stonava/logo/stonava-header.webp 688w"
+      sizes="(max-width: 899px) 168px, 220px"
       width={688}
       height={180}
       alt={decorative ? '' : 'STONAVA'}

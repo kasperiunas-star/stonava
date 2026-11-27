@@ -30,6 +30,7 @@ const en: Dictionary = {
     titleAccent: 'We create.',
     lead: 'Construction, renovation and finishing works — from small refurbishments to larger projects.',
     cta: "Let's discuss your project",
+    call: 'Call us',
   },
   about: {
     eyebrow: 'About STONAVA',

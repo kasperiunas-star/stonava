@@ -29,6 +29,7 @@ const lt = {
     titleAccent: 'Kuriame.',
     lead: 'Statybos, remonto ir apdailos darbai – nuo nedidelių atnaujinimų iki didesnių projektų.',
     cta: 'Aptarkime jūsų projektą',
+    call: 'Paskambinti',
   },
   about: {
     eyebrow: 'Apie STONAVA',
