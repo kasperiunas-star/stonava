@@ -33,8 +33,8 @@ Manual-zone consequence: IV no longer updates these records automatically (e.g. 
 
 ## Propagation / verification log
 Serial 2026112701 on ns1/ns2 at 15:40 UTC (DNSSEC validates, AD=true); Let's Encrypt certificate for both names
-at 15:46 UTC (valid to 2027-02-25). ns3/ns4 (Cloudflare secondaries) still served the old zone at 15:56 UTC; if they
-stay stale, re-save the zone unchanged (fixed the same issue for AN24). Timeline: pakeitimai/2026-11-27-v1.0.1-production.md.
+at 15:46 UTC (valid to 2027-02-25). ns3/ns4 (Cloudflare secondaries) lagged; the owner re-saved the zone unchanged at ~16:14 UTC. At 16:58 UTC all four
+nameservers answer 92.112.182.80 for @ (ns3/ns4 still report the old SOA serial — cosmetic). Timeline: pakeitimai/2026-11-27-v1.0.1-production.md.
 
 ## Rollback
 - Fast: klientams.iv.lt → Paslaugos → stonava.lt → **Nukreipti** → server **Anona** (restores IV's automatic zone =
