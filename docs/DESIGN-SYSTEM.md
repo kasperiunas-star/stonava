@@ -29,9 +29,9 @@ gradient cards.
 
 ## Components
 - Primary button `.btn--primary`: v1.4 bronze plate, ivory text, 7 px radius (`--radius-btn`). One per view.
-- Eyebrow: 36 px bronze rule + uppercase tracking.
-- Icons: v1.6 line icons 16–30 px; metal variant only for 48 px service icons.
-- Tag `Iliustracija` on every illustrative photograph.
+- Eyebrow: 28 px bronze gradient rule + uppercase tracking.
+- Icons: v1.6 line icons 16–24 px; metal variant only for the 40 px service icons; 1.55 stroke everywhere.
+- No "Iliustracija" tags (owner decision 2026-11-27); photos are never described as completed STONAVA projects.
 
 ## Interaction & accessibility
 - Visible focus ring everywhere (`--c-focus`), 44 px minimum targets, skip link, reduced-motion support.
