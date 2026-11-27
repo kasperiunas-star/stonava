@@ -7,7 +7,8 @@ import { chromium } from '@playwright/test';
 const [mode = 'pages', base = 'http://localhost:5173'] = process.argv.slice(2);
 const OUT = 'tools/shots';
 await fs.mkdir(OUT, { recursive: true });
-const browser = await chromium.launch();
+// QA_RESOLVE="MAP www.stonava.lt 92.112.182.80" tests a server before/while DNS propagates
+const browser = await chromium.launch(process.env.QA_RESOLVE ? { args: [`--host-resolver-rules=${process.env.QA_RESOLVE}`] } : {});
 const results = [];
 const log = (ok, name, info = '') => {
   results.push({ ok, name, info });
@@ -21,7 +22,7 @@ async function newPage(opts = {}) {
   page.on('console', (m) => m.type() === 'error' && page.errors.push(m.text()));
   page.on('pageerror', (e) => page.errors.push(e.message));
   page.on('response', (r) => r.status() >= 400 && page.errors.push(`${r.status()} ${r.url()}`));
-  page.on('requestfailed', (r) => page.errors.push(`failed ${r.url()}`));
+  page.on('requestfailed', (r) => !r.url().startsWith('mailto:') && page.errors.push(`failed ${r.url()}`)); // mailto = e-mail app hand-off
   return { ctx, page };
 }
 
