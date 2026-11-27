@@ -14,7 +14,7 @@ await ctx.route('**/*', async (route) => {
 const violations = [];
 const p = await ctx.newPage();
 p.on('console', (m) => /Content Security Policy|Refused to/i.test(m.text()) && violations.push(m.text()));
-for (const path of ['/', '/en/', '/ru/', '/nera']) {
+for (const path of ['/', '/en/', '/ru/', '/privatumas/', '/en/privacy/', '/ru/privacy/', '/nera']) {
   await p.goto(base + path, { waitUntil: 'networkidle' });
   await p.waitForTimeout(path === '/' ? 600 : 100);
   if (path === '/') {

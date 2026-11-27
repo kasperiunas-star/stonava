@@ -8,7 +8,7 @@ const [mode = 'pages', base = 'http://localhost:5173'] = process.argv.slice(2);
 const OUT = 'tools/shots';
 await fs.mkdir(OUT, { recursive: true });
 // QA_RESOLVE="MAP www.stonava.lt 92.112.182.80" tests a server before/while DNS propagates
-const browser = await chromium.launch(process.env.QA_RESOLVE ? { args: [`--host-resolver-rules=${process.env.QA_RESOLVE}`] } : {});
+const browser = await (await import('@playwright/test'))[process.env.QA_BROWSER || 'chromium'].launch(process.env.QA_RESOLVE ? { args: [`--host-resolver-rules=${process.env.QA_RESOLVE}`] } : {});
 const results = [];
 const log = (ok, name, info = '') => {
   results.push({ ok, name, info });
@@ -192,7 +192,7 @@ if (mode === 'checks') {
     await page.locator('form button[type=submit]').click();
     await page.waitForTimeout(300);
     const status = await page.locator('.form__status').getAttribute('class').catch(() => '');
-    log(/not-configured|mailto/.test(status || ''), 'form without endpoint: mailto hand-off or "not connected" (no fake success)', status);
+    log(/not-configured|mailto|error/.test(status || '') && !/success/.test(status || ''), 'form never fakes success without a working backend', status);
     log(page.errors.length === 0, 'checks console/network clean', page.errors.join(' | '));
     await ctx.close();
   }

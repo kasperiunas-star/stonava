@@ -2,14 +2,15 @@ import { SECTION_IDS } from '../config/sections';
 import { Lockup } from '../components/Logo';
 import { Icon } from '../components/Icon';
 import { SocialLinks } from '../components/SocialLinks';
-import { site } from '../config/site';
+import { langPath, privacyPath, site } from '../config/site';
 import { useI18n } from '../i18n';
 
 export function Footer() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const year = new Date().getFullYear();
   const c = site.company;
   const d = t.contact.details;
+  const home = langPath(lang);
   return (
     <footer className="site-footer">
       <div className="container site-footer__grid">
@@ -51,10 +52,10 @@ export function Footer() {
         <nav aria-labelledby="footer-nav-title">
           <h2 className="site-footer__title" id="footer-nav-title">{t.footer.navTitle}</h2>
           <ul className="site-footer__links">
-            <li><a href={`#${SECTION_IDS.services}`}>{t.nav.services}</a></li>
-            <li><a href={`#${SECTION_IDS.about}`}>{t.nav.about}</a></li>
-            <li><a href={`#${SECTION_IDS.work}`}>{t.nav.work}</a></li>
-            <li><a href={`#${SECTION_IDS.contact}`}>{t.nav.contact}</a></li>
+            <li><a href={`${home}#${SECTION_IDS.services}`}>{t.nav.services}</a></li>
+            <li><a href={`${home}#${SECTION_IDS.about}`}>{t.nav.about}</a></li>
+            <li><a href={`${home}#${SECTION_IDS.work}`}>{t.nav.work}</a></li>
+            <li><a href={`${home}#${SECTION_IDS.contact}`}>{t.nav.contact}</a></li>
           </ul>
         </nav>
       </div>
@@ -62,10 +63,7 @@ export function Footer() {
       <div className="container site-footer__bottom">
         <p>© {year} {c.legalName}. {t.footer.rights}</p>
         <div className="site-footer__meta">
-          <details className="site-footer__privacy">
-            <summary>{t.footer.privacyTitle}</summary>
-            <p>{t.footer.privacy}</p>
-          </details>
+          <a href={privacyPath(lang)}>{t.footer.privacyTitle}</a>
           <span className="site-footer__sep" aria-hidden="true" />
           <span>{t.footer.cookies}</span>
           <a className="site-footer__top" href="#main">

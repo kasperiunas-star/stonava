@@ -17,7 +17,7 @@ export const site = {
   /** Only the owner-approved production build may be indexed. */
   allowIndexing: env.VITE_ALLOW_INDEXING === 'true',
   /** JSON POST endpoint for the inquiry form. Empty → form reports "not connected". */
-  formEndpoint: (env.VITE_FORM_ENDPOINT as string | undefined) || '',
+  formEndpoint: /^(\/[^/]|https:\/\/)/.test((env.VITE_FORM_ENDPOINT as string | undefined) ?? '') ? (env.VITE_FORM_ENDPOINT as string) : '', // only '/path' or 'https://…'
 
   company: {
     legalName: 'UAB STONAVA',
@@ -43,6 +43,10 @@ export const site = {
     { id: 'rekvizitai', icon: 'link', label: 'Rekvizitai.lt', url: 'https://rekvizitai.vz.lt/imone/uab_stonava/' },
   ] as { id: string; icon: string; label: string; url: string | null }[],
 } as const;
+
+/** Privacy page per language. */
+export const privacyPath = (lang: Lang) => (lang === DEFAULT_LANG ? '/privatumas/' : `/${lang}/privacy/`);
+export const isPrivacyPath = (pathname: string) => /\/(privatumas|privacy)\/?$/.test(pathname);
 
 /** URL path for a language version. LT is served from the root. */
 export const langPath = (lang: Lang) => (lang === DEFAULT_LANG ? '/' : `/${lang}/`);

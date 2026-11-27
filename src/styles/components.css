@@ -134,6 +134,7 @@
 .field--hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s5); }
 .form__note { flex: 1 1 16rem; font-size: var(--fs-xs); color: var(--c-muted); line-height: 1.5; }
+.form__note a { color: var(--c-bronze-light); }
 .form__summary, .form__status {
   display: flex; gap: var(--s3); align-items: flex-start; padding: var(--s4); border-radius: var(--radius);
   border: 1px solid; font-size: var(--fs-sm); line-height: 1.5;

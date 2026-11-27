@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { LANGS, langPath } from '../config/site';
+import { LANGS, langPath, type Lang } from '../config/site';
 import { SECTION_IDS } from '../config/sections';
 import { useI18n } from '../i18n';
 import { LANG_LABELS } from '../i18n/dictionaries';
 import { Icon } from './Icon';
 import { Lockup } from './Logo';
 
-export function Header() {
+export function Header({ langHref = langPath }: { langHref?: (l: Lang) => string } = {}) {
   const { lang, t } = useI18n();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -57,7 +57,7 @@ export function Header() {
           <ul className="site-nav__list">
             {links.map((l) => (
               <li key={l.id}>
-                <a className="site-nav__link" href={`#${l.id}`} onClick={() => setOpen(false)}>
+                <a className="site-nav__link" href={`${langPath(lang)}#${l.id}`} onClick={() => setOpen(false)}>
                   {l.label}
                 </a>
               </li>
@@ -68,7 +68,7 @@ export function Header() {
               <li key={l}>
                 <a
                   className="lang-switch__link"
-                  href={langPath(l)}
+                  href={langHref(l)}
                   hrefLang={l}
                   lang={l}
                   aria-current={l === lang ? 'true' : undefined}

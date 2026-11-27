@@ -1,15 +1,17 @@
 import { hydrateRoot, createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter';
 import './styles/index.css';
-import { App, NotFound } from './App';
-import { langFromPath } from './config/site';
+import { App, NotFound, Privacy } from './App';
+import { isPrivacyPath, langFromPath } from './config/site';
+import { privacy } from './i18n/privacy';
 import { dictionaries } from './i18n/dictionaries';
 
 const container = document.getElementById('root')!;
 const isNotFound = document.body.dataset.page === '404';
 const lang = langFromPath(location.pathname);
 const ssrLang = document.documentElement.lang;
-const app = isNotFound ? <NotFound lang={lang} /> : <App lang={lang} />;
+const isPrivacy = !isNotFound && isPrivacyPath(location.pathname);
+const app = isNotFound ? <NotFound lang={lang} /> : isPrivacy ? <Privacy lang={lang} /> : <App lang={lang} />;
 
 if (container.firstElementChild && lang === ssrLang) {
   hydrateRoot(container, app);
@@ -18,6 +20,7 @@ if (container.firstElementChild && lang === ssrLang) {
   container.textContent = '';
   document.documentElement.lang = lang;
   if (isNotFound) document.title = dictionaries[lang].meta.notFoundTitle;
+  else if (isPrivacy) document.title = privacy[lang].metaTitle;
   else if (!document.title) document.title = dictionaries[lang].meta.title;
   createRoot(container).render(app);
 }

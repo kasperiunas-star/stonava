@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { SECTION_IDS } from '../config/sections';
 import { Icon, type IconName } from '../components/Icon';
-import { site } from '../config/site';
+import { privacyPath, site } from '../config/site';
 import { SocialLinks } from '../components/SocialLinks';
 import { useI18n } from '../i18n';
 
@@ -218,7 +218,7 @@ export function Contact() {
               <Icon name="arrow-right" />
             </button>
             <p className="form__note">
-              <span aria-hidden="true">*</span> {f.required}. {f.privacy}
+              <span aria-hidden="true">*</span> {f.required}. {f.privacy} <a href={privacyPath(lang)}>{t.footer.privacyTitle}</a>
             </p>
           </div>
 

@@ -19,6 +19,8 @@ STAMP=$(date -u +%Y%m%d-%H%M%S)
 # Enquiry form: server endpoint only when the SMTP config exists on the server (deploy/inquiry/setup-mail.sh);
 # otherwise the form keeps the mailto hand-off. The handler itself lives outside the web root.
 if "${SSH[@]}" "test -f $SITE/private/inquiry/config.php"; then FORM_ENDPOINT=/api/inquiry.php; else FORM_ENDPOINT=; fi
+# Git Bash (MSYS) would rewrite "/api/..." into a Windows path for node — exclude the VITE_ variables
+export MSYS_NO_PATHCONV=1 MSYS2_ENV_CONV_EXCL="VITE_"
 export VITE_FORM_ENDPOINT="$FORM_ENDPOINT"
 export VITE_SITE_URL=https://www.stonava.lt VITE_ALLOW_INDEXING=true VITE_FORCE_CANONICAL="${FORCE_CANONICAL:-false}"
 npm run build

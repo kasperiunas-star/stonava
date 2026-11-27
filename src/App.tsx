@@ -1,7 +1,8 @@
 import { Header } from './components/Header';
 import { I18nProvider, useI18n } from './i18n';
 import type { Lang } from './config/site';
-import { langPath } from './config/site';
+import { langPath, privacyPath } from './config/site';
+import { PrivacyPage } from './sections/PrivacyPage';
 import { Hero } from './sections/Hero';
 import { About, Process, Services, Work } from './sections/Content';
 import { IconDefs } from './components/Icon';
@@ -60,6 +61,20 @@ export function NotFound({ lang }: { lang: Lang }) {
   return (
     <I18nProvider lang={lang}>
       <NotFoundContent />
+    </I18nProvider>
+  );
+}
+
+export function Privacy({ lang }: { lang: Lang }) {
+  return (
+    <I18nProvider lang={lang}>
+      <IconDefs />
+      <SkipLink />
+      <Header langHref={privacyPath} />
+      <main id="main" tabIndex={-1} className="legal-page">
+        <PrivacyPage />
+      </main>
+      <Footer />
     </I18nProvider>
   );
 }

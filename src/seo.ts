@@ -1,4 +1,5 @@
-import { DEFAULT_LANG, LANGS, langPath, site, type Lang } from './config/site';
+import { DEFAULT_LANG, LANGS, langPath, privacyPath, site, type Lang } from './config/site';
+import { privacy } from './i18n/privacy';
 import { dictionaries } from './i18n/dictionaries';
 import { HERO_IMAGE } from './config/media';
 
@@ -75,4 +76,17 @@ function structuredData(lang: Lang) {
 export function notFoundHead(lang: Lang): string {
   const t = dictionaries[lang];
   return [`<title>${esc(t.meta.notFoundTitle)}</title>`, `<meta name="robots" content="noindex" />`].join('\n    ');
+}
+
+export function privacyHead(lang: Lang): string {
+  const p = privacy[lang];
+  const url = site.url + privacyPath(lang);
+  return [
+    `<title>${esc(p.metaTitle)}</title>`,
+    `<meta name="description" content="${esc(p.metaDescription)}" />`,
+    `<meta name="robots" content="${site.allowIndexing ? 'index, follow' : 'noindex, nofollow'}" />`,
+    `<link rel="canonical" href="${url}" />`,
+    ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url + privacyPath(l)}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${site.url + privacyPath(DEFAULT_LANG)}" />`,
+  ].join('\n    ');
 }

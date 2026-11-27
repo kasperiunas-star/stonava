@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 
 const DIST = path.resolve('dist');
 const SSR = path.resolve('dist-ssr/entry-server.js');
-const { render, render404, LANGS, langPath, site } = await import(pathToFileURL(SSR).href);
+const { render, render404, renderPrivacy, LANGS, langPath, privacyPath, site } = await import(pathToFileURL(SSR).href);
 
 const template = await fs.readFile(path.join(DIST, 'index.html'), 'utf8');
 
@@ -26,6 +26,14 @@ for (const lang of LANGS) {
   console.log('prerendered', path.relative(DIST, out));
 }
 
+// privacy pages (no HERO → no intro gate)
+for (const lang of LANGS) {
+  const out = path.join(DIST, privacyPath(lang), 'index.html');
+  await fs.mkdir(path.dirname(out), { recursive: true });
+  await fs.writeFile(out, page(lang, renderPrivacy(lang), ' data-page="privacy"').replace(/<script>\s*\/\* MONOLITH intro gate[\s\S]*?<\/script>/, ''));
+  console.log('prerendered', path.relative(DIST, out));
+}
+
 // 404 (Lithuanian by default; client switches language for /en/… and /ru/… paths)
 const nf = page('lt', render404('lt'), ' data-page="404"').replace(/<script>\s*\/\* MONOLITH intro gate[\s\S]*?<\/script>/, '');
 await fs.writeFile(path.join(DIST, '404.html'), nf);
@@ -37,9 +45,11 @@ const alternates = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="$
 const urls = LANGS.map(
   (l) => `  <url>\n    <loc>${site.url}${langPath(l)}</loc>\n    <lastmod>${today}</lastmod>\n${alternates}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}/"/>\n  </url>`,
 ).join('\n');
+const privAlt = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${site.url}${privacyPath(l)}"/>`).join('\n');
+const privUrls = LANGS.map((l) => `  <url>\n    <loc>${site.url}${privacyPath(l)}</loc>\n    <lastmod>${today}</lastmod>\n${privAlt}\n  </url>`).join('\n');
 await fs.writeFile(
   path.join(DIST, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n${privUrls}\n</urlset>\n`,
 );
 
 // robots: closed until the owner-approved production build (VITE_ALLOW_INDEXING=true)
