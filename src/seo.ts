@@ -39,18 +39,36 @@ export function headTags(lang: Lang): string {
 
 /** Only verified facts: legal name, brand, URL, logo. Contacts/address are added once confirmed. */
 function structuredData(lang: Lang) {
+  // Only verified facts (docs/COMPANY-INFORMATION.md). Type stays Organization: GeneralContractor/LocalBusiness
+  // expects a public address, which the owner has not approved for publication.
   const c = site.company;
+  const t = dictionaries[lang];
   const org: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${site.url}/#organization`,
     name: c.brandName,
     legalName: c.legalName,
-    url: site.url + langPath(lang),
+    description: t.meta.description,
+    url: site.url + '/',
     logo: `${site.url}/brand/stonava-mark-512.png`,
+    image: `${site.url}/og/stonava.jpg`,
   };
+  if (c.companyCode) org.identifier = { '@type': 'PropertyValue', propertyID: 'LT company code', value: c.companyCode };
   if (c.vatCode) org.vatID = c.vatCode;
   if (c.email) org.email = c.email;
   if (c.phone) org.telephone = c.phone;
+  if (c.phone || c.email) {
+    org.contactPoint = {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      ...(c.phone && { telephone: c.phone }),
+      ...(c.email && { email: c.email }),
+      availableLanguage: ['lt', 'en', 'ru'],
+    };
+  }
+  const sameAs = site.social.map((x) => x.url).filter(Boolean);
+  if (sameAs.length) org.sameAs = sameAs;
   return org;
 }
 
