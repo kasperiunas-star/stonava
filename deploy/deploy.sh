@@ -16,11 +16,16 @@ COMMIT=$(git rev-parse --short HEAD)
 VERSION=$(node -p "require('./package.json').version")
 STAMP=$(date -u +%Y%m%d-%H%M%S)
 
+# Enquiry form: server endpoint only when the SMTP config exists on the server (deploy/inquiry/setup-mail.sh);
+# otherwise the form keeps the mailto hand-off. The handler itself lives outside the web root.
+if "${SSH[@]}" "test -f $SITE/private/inquiry/config.php"; then FORM_ENDPOINT=/api/inquiry.php; else FORM_ENDPOINT=; fi
+export VITE_FORM_ENDPOINT="$FORM_ENDPOINT"
 export VITE_SITE_URL=https://www.stonava.lt VITE_ALLOW_INDEXING=true VITE_FORCE_CANONICAL="${FORCE_CANONICAL:-false}"
 npm run build
 grep -rlq "localhost\|example\.com" dist && { echo "dev URL found in dist"; exit 1; }
 printf '{"version":"%s","commit":"%s","built":"%s","canonicalRedirect":%s}\n' "$VERSION" "$COMMIT" "$STAMP" "$VITE_FORCE_CANONICAL" > dist/version.json
 
+"${SSH[@]}" "set -e; umask 077; mkdir -p $SITE/private/inquiry; cat > $SITE/private/inquiry/handler.php.new && mv $SITE/private/inquiry/handler.php.new $SITE/private/inquiry/handler.php && php -l $SITE/private/inquiry/handler.php >/dev/null" < deploy/inquiry/handler.php
 "${SSH[@]}" "set -e; umask 077; mkdir -p $SITE/private/backups/releases; \
   tar -czf $SITE/private/backups/releases/public_html-$STAMP.tgz -C $SITE public_html; \
   ls -1t $SITE/private/backups/releases/*.tgz | tail -n +6 | xargs -r rm -f"
@@ -28,4 +33,4 @@ tar -czf - -C dist . | "${SSH[@]}" "set -e; T=\$(mktemp -d $SITE/private/upload.
   find \$T -type d -exec chmod 755 {} +; find \$T -type f -exec chmod 644 {} +; \
   rm -rf $SITE/public_html.old; mv $SITE/public_html $SITE/public_html.old; mv \$T $SITE/public_html; chmod 755 $SITE/public_html; \
   rm -rf $SITE/public_html.old"
-echo "deployed v$VERSION ($COMMIT) at $STAMP, canonical redirect: $VITE_FORCE_CANONICAL"
+echo "deployed v$VERSION ($COMMIT) at $STAMP, canonical redirect: $VITE_FORCE_CANONICAL, form endpoint: ${FORM_ENDPOINT:-mailto}"

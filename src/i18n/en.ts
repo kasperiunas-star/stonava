@@ -135,7 +135,8 @@ const en: Dictionary = {
       },
       status: {
         success: 'Thank you! Your enquiry has been sent. We will be in touch shortly.',
-        error: 'The enquiry could not be sent. Please try again later.',
+        error: 'The enquiry could not be sent. Your text is still in the form — please try again, call {phone} or write to {email}.',
+        rate: 'Too many enquiries from this network in a short time. Please try later or call {phone}.',
         mailto:
           'We opened your e-mail app with a prepared message — just press send. If it did not open, write to info@stonava.lt or give us a call.',
         notConfigured:

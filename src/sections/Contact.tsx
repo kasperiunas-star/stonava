@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { SECTION_IDS } from '../config/sections';
 import { Icon, type IconName } from '../components/Icon';
 import { site } from '../config/site';
@@ -8,7 +8,7 @@ import { useI18n } from '../i18n';
 type Field = 'name' | 'contact' | 'message';
 type Values = { name: string; contact: string; service: string; message: string; website: string };
 type Errors = Partial<Record<Field, string>>;
-type Status = 'idle' | 'sending' | 'success' | 'error' | 'not-configured' | 'mailto';
+type Status = 'idle' | 'sending' | 'success' | 'error' | 'rate' | 'not-configured' | 'mailto';
 
 const EMPTY: Values = { name: '', contact: '', service: '', message: '', website: '' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -23,6 +23,11 @@ export function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
   const summaryRef = useRef<HTMLDivElement>(null);
+  const keyRef = useRef('');
+  const startedRef = useRef(0);
+  useEffect(() => {
+    startedRef.current = Date.now();
+  }, []);
   const statusRef = useRef<HTMLDivElement>(null);
 
   const validate = (v: Values): Errors => {
@@ -66,20 +71,39 @@ export function Contact() {
       return;
     }
     setStatus('sending');
+    // one idempotency key per enquiry: a retry after a network error is recognised by the server as the same enquiry
+    keyRef.current ||= typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : String(Date.now());
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
     try {
-      const { website: _ignored, ...payload } = values;
-      void _ignored;
+      const { website, ...payload } = values;
       const res = await fetch(site.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...payload, lang }),
+        body: JSON.stringify({ ...payload, website, lang, key: keyRef.current, elapsed: Date.now() - startedRef.current }),
+        signal: ctrl.signal,
       });
-      if (!res.ok) throw new Error(String(res.status));
-      setStatus('success');
-      setValues(EMPTY);
-      setSubmitted(false);
+      const data: { ok?: boolean; error?: string; fields?: Record<string, string> } = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        setStatus('success');
+        setValues(EMPTY);
+        setSubmitted(false);
+        keyRef.current = '';
+        startedRef.current = Date.now();
+      } else if (res.status === 422 && data.fields) {
+        const e: Errors = {};
+        for (const k of Object.keys(data.fields)) if (k === 'name' || k === 'contact' || k === 'message') e[k] = f.errors[k];
+        setErrors(e);
+        setStatus('idle');
+        requestAnimationFrame(() => summaryRef.current?.focus());
+        return;
+      } else {
+        setStatus(res.status === 429 ? 'rate' : 'error'); // values stay in the form
+      }
     } catch {
-      setStatus('error');
+      setStatus('error'); // network error or timeout: values stay in the form
+    } finally {
+      clearTimeout(timer);
     }
     requestAnimationFrame(() => statusRef.current?.focus());
   };
@@ -201,8 +225,10 @@ export function Contact() {
           <div className="form__status-region" aria-live="polite">
             {status !== 'idle' && status !== 'sending' && (
               <div className={`form__status form__status--${status}`} tabIndex={-1} ref={statusRef}>
-                <Icon name={status === 'success' ? 'check' : status === 'error' ? 'alert' : 'info'} size={18} />
-                <span>{status === 'success' ? f.status.success : status === 'error' ? f.status.error : status === 'mailto' ? f.status.mailto : f.status.notConfigured}</span>
+                <Icon name={status === 'success' ? 'check' : status === 'error' || status === 'rate' ? 'alert' : 'info'} size={18} />
+                <span>{(status === 'success' ? f.status.success : status === 'error' ? f.status.error : status === 'rate' ? f.status.rate : status === 'mailto' ? f.status.mailto : f.status.notConfigured)
+                  .replace('{phone}', site.company.phone ?? '')
+                  .replace('{email}', site.company.email ?? '')}</span>
               </div>
             )}
           </div>

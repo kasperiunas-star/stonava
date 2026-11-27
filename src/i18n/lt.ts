@@ -134,7 +134,8 @@ const lt = {
       },
       status: {
         success: 'Ačiū! Užklausa išsiųsta. Susisieksime artimiausiu metu.',
-        error: 'Nepavyko išsiųsti užklausos. Bandykite dar kartą vėliau.',
+        error: 'Nepavyko išsiųsti užklausos. Jūsų tekstas išliko formoje – bandykite dar kartą arba skambinkite {phone}, rašykite {email}.',
+        rate: 'Per trumpą laiką gauta per daug užklausų iš šio tinklo. Bandykite vėliau arba skambinkite {phone}.',
         mailto:
           'Atidarėme jūsų el. pašto programą su paruoštu laišku – belieka jį išsiųsti. Jei programa neatsidarė, rašykite adresu info@stonava.lt arba skambinkite.',
         notConfigured:

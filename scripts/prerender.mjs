@@ -66,7 +66,7 @@ const canonical = process.env.VITE_FORCE_CANONICAL === 'true'
 const gate = template.match(/<script>([\s\S]*?)<\/script>/);
 if (!gate) throw new Error('intro gate script not found in index.html');
 const gateHash = crypto.createHash('sha256').update(gate[1]).digest('base64');
-const formOrigin = site.formEndpoint ? new URL(site.formEndpoint).origin : '';
+const formOrigin = /^https?:/.test(site.formEndpoint) ? new URL(site.formEndpoint).origin : ''; // relative = same origin
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'sha256-${gateHash}'`,
