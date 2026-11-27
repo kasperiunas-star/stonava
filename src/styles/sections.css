@@ -168,28 +168,10 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
   background-color: var(--c-ink-2);
   background-image: radial-gradient(ellipse 60% 120% at 12% 0%, rgba(211, 177, 132, 0.05), transparent 60%), linear-gradient(180deg, var(--graphite-2), var(--graphite-1));
 }
-/* four construction stages (src/components/ProcessIllustration.tsx) beside the heading */
-.process__head-row { max-width: none; display: grid; grid-template-columns: minmax(390px, 0.85fr) minmax(0, 1.8fr); align-items: end; gap: clamp(16px, 3vw, 48px); }
-.process-art { display: block; width: 100%; height: auto; margin-bottom: -6px; overflow: visible; }
-.pi-grid line { stroke: rgba(176, 141, 87, 0.09); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.pi-line { fill: none; stroke: rgba(211, 177, 132, 0.62); stroke-width: 1.15; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.pi-faint { fill: none; stroke: rgba(190, 180, 168, 0.3); stroke-width: 0.9; vector-effect: non-scaling-stroke; }
-.pi-wall { fill: rgba(28, 32, 36, 0.92); }
-.pi-wall--side { fill: rgba(22, 25, 28, 0.95); }
-.pi-roof { fill: rgba(16, 18, 20, 0.95); }
-.pi-light { fill: rgba(222, 182, 120, 0.42); }
-.pi-door { fill: rgba(176, 141, 87, 0.22); }
-.pi-stage:nth-child(2) { opacity: 0.72; }
-.pi-stage:nth-child(3) { opacity: 0.82; }
-.pi-stage:nth-child(4) { opacity: 0.9; }
-.pi-stage:nth-child(5) { opacity: 1; }
-/* one-time line-drawing reveal (JS adds .is-pending only when the section is still off-screen) */
-.process-art.is-pending .pi-line, .process-art.is-pending .pi-faint { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.process-art.is-pending .pi-wall, .process-art.is-pending .pi-roof, .process-art.is-pending .pi-light, .process-art.is-pending .pi-door { opacity: 0; }
-.process-art.is-drawn .pi-line, .process-art.is-drawn .pi-faint { stroke-dashoffset: 0; transition: stroke-dashoffset 900ms var(--ease) calc(var(--i) * 300ms); }
-.process-art.is-drawn .pi-wall, .process-art.is-drawn .pi-roof, .process-art.is-drawn .pi-light, .process-art.is-drawn .pi-door { opacity: 1; transition: opacity 600ms var(--ease) 1500ms; }
-@media (prefers-reduced-motion: reduce) { .process-art .pi-line, .process-art .pi-faint { stroke-dasharray: none !important; } .process-art * { opacity: 1; } }
-@media (max-width: 899px) { .process__head-row { grid-template-columns: 1fr; } .process-art { margin-top: 4px; } }
+/* four construction stages (architecture v1.7 construction-sequence.svg) beside the heading */
+.process__head-row { max-width: none; display: grid; grid-template-columns: minmax(390px, 0.85fr) minmax(0, 1.8fr); align-items: center; gap: clamp(16px, 3vw, 48px); }
+.process-art { display: block; width: 100%; height: auto; opacity: 0.76; pointer-events: none; user-select: none; }
+@media (max-width: 899px) { .process__head-row { grid-template-columns: 1fr; gap: 12px; } .process-art { max-width: 560px; opacity: 0.68; } }
 .process__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2.4vw, 36px); position: relative; z-index: 1; }
 .process__head { display: flex; align-items: center; gap: 12px; }
 .process__frame {

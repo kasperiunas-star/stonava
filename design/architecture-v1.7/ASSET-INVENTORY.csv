@@ -1,0 +1,11 @@
+file,format,width,height,transparent,role
+assets/01-floor-plan.svg,svg,340,250,yes,individual stage
+assets/01-floor-plan@3x.png,png,1020,750,yes,individual stage
+assets/02-foundations.svg,svg,340,250,yes,individual stage
+assets/02-foundations@3x.png,png,1020,750,yes,individual stage
+assets/03-structural-frame.svg,svg,340,250,yes,individual stage
+assets/03-structural-frame@3x.png,png,1020,750,yes,individual stage
+assets/04-completed-home.svg,svg,340,250,yes,individual stage
+assets/04-completed-home@3x.png,png,1020,750,yes,individual stage
+assets/construction-sequence.svg,svg,1306,250,yes,combined sequence
+assets/construction-sequence@3x.png,png,3918,750,yes,combined sequence

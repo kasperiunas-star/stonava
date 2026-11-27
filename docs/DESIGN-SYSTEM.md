@@ -42,7 +42,8 @@ Shared tokens in `tokens.css`: `--surface-metal` (graphite gradient), `--line-br
 (hairline borders), `--edge-light` (upper-edge reflection), `--hairline` (section separators), `--radius-card` 6px.
 - Service cards: metal surface, bronze hairline border, light along the top edge, diamond bullets, bronze
   "Aptarti projektą →" link; hover = brighter border, 2 px lift, arrow +4 px.
-- Process: 56 px circular bronze frames, gradient connector ending in a small arrow, numbered titles,
+- Process: 56 px circular bronze frames, gradient connector ending in a small arrow, numbered titles;
+  heading row shows architecture v1.7 `construction-sequence.svg` (opacity .76, decorative, no animation),
   one thin diagonal accent at the section edge (hidden below 1000 px).
 - Footer: brand · company codes · contacts with bronze icons · navigation; legal row with a vertical separator,
   privacy note in a disclosure, square bronze-outlined back-to-top; social icons under the brand (inactive until URLs exist).
