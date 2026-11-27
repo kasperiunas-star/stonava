@@ -2,26 +2,27 @@
 
 Status v1.0.1 (2026-11-27). Items are ordered by importance.
 
-## Blocking publication
-1. **Company identity** — see COMPANY-INFORMATION.md. The only public "UAB STONAVA" (code 122040728)
-   is listed as a car-parking business. Confirm the operating entity, company code, VAT code.
-2. **Public contacts** — phone and e-mail. Set in `src/config/site.ts` (`company.phone`, `company.email`).
-3. **Inquiry form delivery** — no backend exists. The form validates and then honestly says
-   "not connected". Options: Hostinger PHP mail script, Formspree/Web3Forms, or e-mail link only.
-   Set `VITE_FORM_ENDPOINT`. Needs a decision about who receives messages and where they are stored.
-4. **Privacy notice** — required once the form sends personal data (controller, purpose, retention,
-   rights). The site uses no cookies, analytics or tracking; keep it that way unless approved.
-5. **Production domain** — set `VITE_SITE_URL` (canonical, hreflang, sitemap, OG) and
-   `VITE_ALLOW_INDEXING=true` only for the approved release.
+## Done at launch (2026-11-27)
+- Company identity confirmed (UAB STONAVA, 122040728) and contacts published: +370 640 15551, info@stonava.lt.
+- Production domain https://www.stonava.lt, indexing on, privacy note without cookies/tracking.
+
+## Open
+1. **E-mail migration** IV → Hostinger (weekend) — IV plan ends **2026-12-17** (docs/EMAIL-MIGRATION.md).
+2. **Form delivery** — currently opens the visitor's e-mail app (mailto). A server endpoint (Hostinger PHP mail
+   or a form service) can be added after the e-mail migration; then update the privacy note.
+3. **Full privacy policy** (controller, purpose, retention, rights) if the form starts storing/sending data.
+4. Directory listings describe a parking business — consider updating them (COMPANY-INFORMATION.md).
+5. IV account shows one unpaid invoice — check.
+6. Google Search Console: verify the domain (TXT at IV) and submit the sitemap.
 
 ## Content to confirm
-6. **Service scope** — confirm every listed item, or tell us what to remove/add:
+7. **Service scope** — confirm every listed item, or tell us what to remove/add:
    - Statyba: individualių namų statyba; mūro ir stogo konstrukcijos; rekonstrukcija ir priestatai
    - Remontas: butų ir namų remontas; vonios ir virtuvės atnaujinimas; dalinis ir kapitalinis remontas
    - Apdaila: sienos ir lubos; grindys ir plytelės; fasadai ir klinkeris
    - "Su kuo dirbame": butai, individualūs namai, **komercinės patalpos** (confirm commercial work)
    - Gallery captions: plytelės, vonia, klinkeris, virtuvė, stogo dengimas, fasado šiltinimas
-7. **Working method claims** in About / Process ("aiškiai sutariame kainą ir terminus", "objekto
+8. **Working method claims** in About / Process ("aiškiai sutariame kainą ir terminus", "objekto
    apžiūra", "informuojame apie eigą", "kartu peržiūrime ir perduodame") — confirm they match practice.
 8. **Working territory** (e.g. Vilnius / Kaunas / all Lithuania) — not stated anywhere yet.
 

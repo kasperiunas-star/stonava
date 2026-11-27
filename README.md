@@ -20,4 +20,5 @@ Naudingi adresai: `/?intro=on` – parodyti animaciją dar kartą, `/?intro=off`
   savininko užduotys; `docs/review/v1.0.1/` – ekrano nuotraukos ir animacijos įrašai.
 - `pakeitimai/` – pakeitimų žurnalas.
 
-Diegimas į Hostinger – tik gavus savininko patvirtinimą (žr. `docs/DEPLOYMENT.md`).
+**Produkcija:** https://www.stonava.lt (Hostinger). Diegimas: `bash deploy/deploy.sh` (žr. `docs/DEPLOYMENT.md`,
+`docs/HOSTINGER.md`, `docs/DNS.md`). El. paštas lieka IV iki atskiros migracijos (`docs/EMAIL-MIGRATION.md`).

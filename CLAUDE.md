@@ -1,7 +1,7 @@
 # STONAVA website — working rules
 
 Corporate landing page for UAB STONAVA (construction · renovation · finishing). React 19 + Vite + TS,
-custom CSS, static prerender, LT/EN/RU, Hostinger target. Version **1.0.1 — MONOLITH Professional Landing**.
+custom CSS, static prerender, LT/EN/RU, Hostinger target. Version **1.0.1 — MONOLITH Professional Landing**, live at **https://www.stonava.lt** (Hostinger, static).
 
 ## Non-negotiable
 - **Brand is approved (MONOLITH v1.4)**: never redraw the S, never render the STONAVA wordmark as text,
@@ -10,11 +10,14 @@ custom CSS, static prerender, LT/EN/RU, Hostinger target. Version **1.0.1 — MO
 - **Signature intro is approved**: `src/hero/monolithMotion.ts` is a 1:1 port of the v1.4 module. Do not
   change paths/timings/docking or replace with WebGL/video. See `docs/MONOLITH-ANIMATION.md`.
 - **No invented facts**: no years, project counts, reviews, awards, guarantees, prices, territory,
-  social profiles. Company data stays `null` in `src/config/site.ts` until the owner confirms
-  (`docs/COMPANY-INFORMATION.md` — entity is currently ambiguous).
+  social profiles. Company data in `src/config/site.ts` = only verified values
+  (`docs/COMPANY-INFORMATION.md`); registered address and director are not published.
 - Photos are AI illustrations — keep the "Iliustracija" labels; never build fake before/after pairs.
 - Form must never simulate success without a real endpoint.
-- No deployment, DNS, `main` changes, analytics/cookies or new dependencies without owner approval.
+- Deploy only with `bash deploy/deploy.sh` (docs/DEPLOYMENT.md). DNS changes only in the IV manual zone after a
+  snapshot to `backups/dns/`; **never touch MX/SPF/DKIM/`*`** outside an approved e-mail migration (docs/EMAIL-MIGRATION.md).
+- No `main` changes, nameserver changes, analytics/cookies or new dependencies without owner approval.
+- Never modify AutomobiliuNuoma24 (same Hostinger account, `domains/automobiliunuoma24.lt`).
 - Do not touch other repositories.
 
 ## Commands
@@ -26,5 +29,6 @@ custom CSS, static prerender, LT/EN/RU, Hostinger target. Version **1.0.1 — MO
 
 ## Docs
 `docs/PROJECT-VISION.md`, `ARCHITECTURE.md`, `DESIGN-SYSTEM.md`, `MONOLITH-ANIMATION.md`,
-`ASSET-INVENTORY.md`, `COMPANY-INFORMATION.md`, `DEPLOYMENT.md`, `OWNER-BACKLOG.md`; changelog in
+`ASSET-INVENTORY.md`, `COMPANY-INFORMATION.md`, `DEPLOYMENT.md`, `HOSTINGER.md`, `DNS.md`,
+`EMAIL-MIGRATION.md`, `OPERATIONS.md`, `OWNER-BACKLOG.md`; changelog in
 `pakeitimai/`; review screenshots/recordings in `docs/review/`.
