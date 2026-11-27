@@ -37,6 +37,9 @@ function inq_log(string $result, string $lang = '-', string $ipHash = '-'): void
     if (!is_dir($dir)) @mkdir($dir, 0700, true);
     $line = sprintf("%s\t%s\t%s\t%s\n", gmdate('c'), $result, $lang, substr($ipHash, 0, 10));
     @file_put_contents($dir . '/' . gmdate('Y-m') . '.log', $line, FILE_APPEND | LOCK_EX);
+    // retention: monthly files older than 6 months are deleted
+    $cutoff = gmdate('Y-m', strtotime('-6 months'));
+    foreach (glob($dir . '/*.log') ?: [] as $f) if (basename($f, '.log') < $cutoff) @unlink($f);
 }
 
 /** JSON state file helper with an exclusive lock; $fn receives and returns the decoded array. */

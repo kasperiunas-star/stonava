@@ -1,0 +1,4 @@
+# shell and PHP must keep LF line endings (run on Linux / Git Bash)
+*.sh text eol=lf
+*.php text eol=lf
+*.mjs text eol=lf
