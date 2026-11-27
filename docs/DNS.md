@@ -32,7 +32,9 @@ pattern). Canonical address: `https://www.stonava.lt`; the bare domain is redire
 Manual-zone consequence: IV no longer updates these records automatically (e.g. a new DKIM key or mail server).
 
 ## Propagation / verification log
-See pakeitimai/2026-11-27-v1.0.1-production.md for the timeline (serial change, DNSSEC check, certificate).
+Serial 2026112701 on ns1/ns2 at 15:40 UTC (DNSSEC validates, AD=true); Let's Encrypt certificate for both names
+at 15:46 UTC (valid to 2027-02-25). ns3/ns4 (Cloudflare secondaries) still served the old zone at 15:56 UTC; if they
+stay stale, re-save the zone unchanged (fixed the same issue for AN24). Timeline: pakeitimai/2026-11-27-v1.0.1-production.md.
 
 ## Rollback
 - Fast: klientams.iv.lt → Paslaugos → stonava.lt → **Nukreipti** → server **Anona** (restores IV's automatic zone =

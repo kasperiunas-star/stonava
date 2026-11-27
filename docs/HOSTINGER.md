@@ -11,7 +11,7 @@ Set up 2026-11-27 (owner-authorised production deployment v1.0.1). No credential
 | Private dir | `/home/u589880835/domains/stonava.lt/private/` (0700) — release backups only, never served |
 | SSH | `ssh -i ~/.ssh/stonava_hostinger -p 65002 u589880835@92.112.182.80` — key **`stonava-deploy`** (hPanel → SSH prieiga). Private key only on the owner's PC. The AN24 key is not used. |
 | Runtime | static files only (prerendered HTML, JS, CSS, images); LiteSpeed + `.htaccess` |
-| SSL | Let's Encrypt issued by Hostinger once `@`/`www` resolve to 92.112.182.80 (status: docs/DNS.md) |
+| SSL | Let's Encrypt (Hostinger, auto-renew), `stonava.lt` + `www.stonava.lt`, issued 2026-11-27, valid to 2027-02-25 |
 
 ## Isolation from AutomobiliuNuoma24
 - Own website entry and own `domains/stonava.lt/` tree; no shared files, config or libraries.
