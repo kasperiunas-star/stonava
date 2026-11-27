@@ -17,7 +17,7 @@ src/components/          Header, Logo (v1.4 lockup), Icon (+ generated iconPaths
 src/sections/            Hero, Content (About/Services/Work/Process), Contact, Footer
 src/styles/              tokens → base → components → sections
 scripts/                 prerender, optimize-images, build-brand, build-icons
-tools/                   qa.mjs (Playwright QA), shot.mjs (screenshots)
+tools/                   qa.mjs, audit.mjs, unused.mjs, sections.mjs, process-shots.mjs, shot.mjs (Playwright QA)
 design/                  source artwork (not deployed)
 ```
 

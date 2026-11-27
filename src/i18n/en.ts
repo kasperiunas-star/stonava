@@ -149,7 +149,6 @@ const en: Dictionary = {
     cookies: 'No cookies used',
     tagline: 'Construction, renovation and finishing works.',
     navTitle: 'Navigation',
-    companyTitle: 'Company',
     privacyTitle: 'Privacy',
     privacy:
       'This website uses no cookies, analytics or advertising trackers. Data controller: UAB STONAVA. Details you send in an enquiry are used only to reply to it; questions about your data: info@stonava.lt.',

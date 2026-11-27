@@ -148,7 +148,6 @@ const lt = {
     cookies: 'Slapukai nenaudojami',
     tagline: 'Statybos, remonto ir apdailos darbai.',
     navTitle: 'Navigacija',
-    companyTitle: 'Įmonė',
     privacyTitle: 'Privatumas',
     privacy:
       'Svetainėje nenaudojami slapukai, analitika ar reklaminiai sekikliai. Duomenų valdytojas – UAB STONAVA. Jūsų užklausoje pateiktus duomenis naudojame tik atsakydami į ją; klausimus dėl duomenų siųskite info@stonava.lt.',

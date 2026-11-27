@@ -44,7 +44,7 @@ export function Icon({
 /** Shared gradient for `variant="metal"` (v1.6 metal palette). Render once per page. */
 export function IconDefs() {
   return (
-    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
+    <svg className="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="st-metal" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#f5e1c4" />

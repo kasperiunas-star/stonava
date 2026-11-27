@@ -17,16 +17,15 @@ export const SERVICE_IMAGES: Record<string, string> = {
 };
 
 /**
- * "Work up close" gallery. Replace with real STONAVA photographs when available:
- * add public/images/work/<id>-800.webp and -1200.webp, add the id here and a title/alt per language,
- * and set `illustrative: false`.
+ * "Work up close" gallery. To use real STONAVA photos: add public/images/work/<id>-<w>.webp, add the id here
+ * (display order) and a title/alt per language in src/i18n.
  */
 /** Display order alternates interior and exterior work. */
-export const WORK_IMAGES: Record<string, { base: string; illustrative: boolean }> = {
-  tiles: { base: '/images/work/floor-tiles', illustrative: true },
-  roof: { base: '/images/work/roof', illustrative: true },
-  bathroom: { base: '/images/work/bathroom', illustrative: true },
-  clinker: { base: '/images/work/clinker', illustrative: true },
-  kitchen: { base: '/images/work/kitchen', illustrative: true },
-  facade: { base: '/images/work/facade', illustrative: true },
+export const WORK_IMAGES: Record<string, { base: string }> = {
+  tiles: { base: '/images/work/floor-tiles' },
+  roof: { base: '/images/work/roof' },
+  bathroom: { base: '/images/work/bathroom' },
+  clinker: { base: '/images/work/clinker' },
+  kitchen: { base: '/images/work/kitchen' },
+  facade: { base: '/images/work/facade' },
 };

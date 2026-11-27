@@ -152,7 +152,7 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
   .about__media { grid-row: auto; aspect-ratio: 16 / 10; }
 }
 
-/* ================= WORK (illustrative gallery, one row on desktop) ================= */
+/* ================= WORK (gallery, one row on desktop) ================= */
 .work { background: var(--c-ink); padding-top: 0; }
 .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(10px, 1.2vw, 18px); }
 .gallery__item figure { display: grid; gap: 10px; }
