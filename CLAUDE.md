@@ -1,7 +1,7 @@
 # STONAVA website — working rules
 
 Corporate landing page for UAB STONAVA (construction · renovation · finishing). React 19 + Vite + TS,
-custom CSS, static prerender, LT/EN/RU, Hostinger target. Version **1.0.1 — MONOLITH Professional Landing**, live at **https://www.stonava.lt** (Hostinger, static).
+custom CSS, static prerender, LT/EN/RU, Hostinger target. Version: see `package.json` (live: `https://www.stonava.lt/version.json`), live at **https://www.stonava.lt** (Hostinger, static).
 
 ## Non-negotiable
 - **Brand is approved (MONOLITH v1.4)**: never redraw the S, never render the STONAVA wordmark as text,
