@@ -2,7 +2,7 @@
 //   node tools/qa.mjs <mode> [baseUrl]
 // modes: compare | pages | intro | checks      output: tools/shots/ (git-ignored)
 import fs from 'node:fs/promises';
-import { chromium } from '@playwright/test';
+
 
 const [mode = 'pages', base = 'http://localhost:5173'] = process.argv.slice(2);
 const OUT = 'tools/shots';

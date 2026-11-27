@@ -122,7 +122,7 @@ export function Contact() {
   const details: { icon: IconName; label: string; value: string | null; href?: string }[] = [
     { icon: 'phone', label: d.phone, value: c.phone, href: c.phone ? `tel:${c.phone.replace(/\s/g, '')}` : undefined },
     { icon: 'email', label: d.email, value: c.email, href: c.email ? `mailto:${c.email}` : undefined },
-    { icon: 'document', label: d.company, value: [c.legalName, c.companyCode && `${d.code} ${c.companyCode}`, c.vatCode && `${d.vat} ${c.vatCode}`].filter(Boolean).join(' · ') },
+    { icon: 'document', label: d.company, value: [c.legalName, c.companyCode && `${d.code} ${c.companyCode}`, c.vatCode && `${d.vat} ${c.vatCode}`].filter(Boolean).join('\n') },
   ];
   const errorCount = Object.keys(errors).length;
 

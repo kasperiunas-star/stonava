@@ -33,5 +33,12 @@ mv public_html public_html.bad && mkdir public_html && tar -xzf private/backups/
 DNS rollback: docs/DNS.md.
 
 ## Form
+Server path (v1.0.9+): `public/api/inquiry.php` (web root) requires `private/inquiry/handler.php` (uploaded by deploy.sh).
+SMTP credentials: `bash deploy/inquiry/setup-mail.sh iv|hostinger` (owner types the password; config.php 0600 on the
+server; runs an SMTP login check). `php domains/stonava.lt/private/inquiry/handler.php test` sends one [TEST] e-mail.
+deploy.sh switches the site to the endpoint only if config.php exists. Logs: `private/inquiry/logs/YYYY-MM.log`
+(time, result, language, hash prefix — no personal data), kept 6 months.
+
+Fallback (no SMTP config):
 No server-side mail. Without `VITE_FORM_ENDPOINT` the form validates and opens the visitor's e-mail app with a
 prepared message to `info@stonava.lt` (it never claims to have sent anything). Phone and e-mail are shown next to it.

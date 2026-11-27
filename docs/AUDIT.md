@@ -51,3 +51,30 @@ links, images, headings, labels), `tools/qa.mjs checks` (19 behaviour checks), `
 | CSP | 0 violations (LT, EN, RU, 404), intro runs |
 | Lighthouse local desktop | Perf 99 · 100 · 100 · 100; LCP 0.9 s; CLS 0; image waste 173 KB |
 | Lighthouse local mobile | Perf 90 · 100 · 100 · 100; LCP 3.3 s (local preview has no brotli/CDN — compare on WWW after deploy) |
+
+## Phase II (2026-11-27)
+### Deployed to WWW: v1.0.8 (`1a3e220`) — owner-approved
+| Measure | v1.0.7 (before) | v1.0.8 (WWW) |
+|---|---|---|
+| Lighthouse mobile | 93 · 100 · 100 · 100; LCP 2.9 s | **94** · 100 · 100 · 100; LCP 2.9 s, TBT 0 ms, CLS 0 |
+| Lighthouse desktop | 97 · 100 · 100 · 100 | **100** · 100 · 100 · 100; LCP 0.7 s |
+| Image waste (LH) | 246 / 527 KB | 72 / 173 KB |
+| Headers | no HSTS/CSP/Permissions-Policy | HSTS, strict CSP, Permissions-Policy, COOP live (curl) |
+| Behaviour on WWW | 19/19 | 19/19 (incl. CSP: no console errors) |
+Rollback: `private/backups/releases/public_html-20261127-200230.tgz` = v1.0.7 (docs/DEPLOYMENT.md).
+
+### Local / develop only (v1.0.9, not deployed)
+| ID | P | Item | Status | Evidence |
+|---|---|---|---|---|
+| ST-13.2 | P1 | Server-side enquiry handler (PHP outside web root): origin/type/size checks, validation, honeypot, ≥3 s fill time, rate limit 5/h & 20/day per hashed IP, idempotency key (15 min), SMTP over TLS to info@, logs without personal data (6 months) | DONE (code), **needs owner SMTP setup** | server CLI tests 10/10 on Hostinger PHP 8.5 (isolated, nothing sent) |
+| ST-13.3 | P1 | Client: no mail app, button disabled while sending, same key on retry, values kept on error, server field errors mapped, LT/EN/RU messages with phone/e-mail fallback | DONE | tools/form-e2e.mjs 12/12 in Chromium, Firefox, WebKit |
+| ST-13.4 | P1 | deploy.sh enables the endpoint only when private/inquiry/config.php exists, otherwise mailto stays | DONE | deploy/deploy.sh |
+| ST-20.2 | P0 (build) | Git Bash rewrote VITE_FORM_ENDPOINT=/api/… into C:/Program Files/Git/api/… | DONE: MSYS_NO_PATHCONV=1 in deploy + code accepts only /… or https://… | bundle check |
+| ST-19.1 | P1 | Privacy page LT/EN/RU (hreflang, sitemap, footer + form links); facts in docs/PRIVACY-NOTES.md | DONE, **legal review points open** | CSP 0 violations on 7 pages |
+| ST-18.2 | P1 | SPF/DKIM/DMARC plan with exact records | NEEDS OWNER APPROVAL | docs/EMAIL-DNS-PLAN.md |
+| ST-22.1 | P2 | Firefox + WebKit: layout audit 0 FAIL/0 WARN (10 widths × 3 languages); behaviour checks pass after fixing test semantics (form never fakes success) | DONE | tools/audit.mjs, qa.mjs (QA_BROWSER) |
+| ST-08.2 | P2 | Process descriptions wrapped to 3 lines (24ch → 30ch); company details broke mid-value → one item per line | DONE | screenshots |
+| ST-14.3 | P3 | Footer "Privatumas" link 16 px high → min 24 px target | DONE | audit |
+| ST-04.1 | P3 | HERO title: at 1440 px it is **36.7 px** (2.55vw), 46 px only from ~1800 px. 56/64 px → 2 lines (EN breaks "We build. We / renovate."), CTA ~45 px lower; mobile 40–46 px → 3 lines | NEEDS OWNER APPROVAL | docs/review/v1.0.9/hero-title-*.jpg |
+| ST-10.1 | P2 | Graphics: v1.7 has 4 stages. A 6-stage sequence (plot → foundation → structure → roof → facade → finished) needs **two new drawings of the same model**: "roof" (frame + roof covering, no walls) and "facade" (walls + windows, roof done, no landscaping) — transparent SVG, same axonometric camera and 10×6.4 m footprint, 340×250 viewBox, 0.5–1.2 px strokes | BLOCKED (asset) | 04-ARCHITECTURE-v1.7 README |
+| ST-15.2 | P2 | Service pages not created (would be thin); URL plan + needed info | NEEDS OWNER INPUT | docs/SEO-SERVICES.md |

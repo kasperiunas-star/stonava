@@ -15,15 +15,16 @@ Status v1.0.1 (2026-11-27). Items are ordered by importance.
 5. IV account shows one unpaid invoice — check.
 6. Google Search Console: verify the domain (TXT at IV) and submit the sitemap.
 
-## Refinement phase (2026-11-27) — decisions needed (details: docs/AUDIT.md)
-- **Deploy v1.0.8** (security headers, smaller images, Call button, numbering, tablet cards, JSON-LD) — say "PILNAI" or "diek".
-- **Form backend** (ST-13.2): server-side sending from www.stonava.lt instead of mailto — yes/no; who receives.
-- **Privacy page** (ST-19.1): approve publishing a full privacy notice.
-- **DMARC + SPF cleanup** (ST-18.2): during the e-mail migration.
-- **Firefox/WebKit testing** (ST-22.1): allow downloading Playwright browsers (~200 MB).
-- **Trust content** (ST-12.1): real project photos, territory, guarantees/contract principles, reviews (only real ones).
-- **Service pages / FAQ** (ST-15.2, ST-11.1): only if you can provide real content per service.
-- **Typography** (ST-04.1): keep compact H1 (46 px) or go larger (56–72 px).
+## Refinement phase II (2026-11-27) — decisions needed (details: docs/AUDIT.md)
+- **Enable the enquiry form:** run `bash deploy/inquiry/setup-mail.sh iv` and type the info@stonava.lt password (hidden;
+  stored only on the server, 0600). Then approve deploying v1.0.9 (form + privacy page). One [TEST] e-mail will be sent.
+- **Privacy page review** (docs/PRIVACY-NOTES.md): registered address yes/no, concrete retention period for enquiry e-mails.
+- **SPF/DMARC** (docs/EMAIL-DNS-PLAN.md): approve the 2 records now, or together with the e-mail migration.
+- **Other senders** as @stonava.lt (accounting, invoices…)? Needed before tightening SPF/DMARC.
+- **HERO title size** (docs/review/v1.0.9/hero-title-*): keep, or the recommended mild increase (one line, ~44 px at 1440).
+- **Construction graphics:** two more drawings (roof, facade) of the same model for a 6-stage sequence (ST-10.1).
+- **Service pages:** per-service content (docs/SEO-SERVICES.md).
+- **Trust content:** real projects, area served, guarantees/contract principles, real reviews.
 
 ## Content to confirm
 7. **Service scope** — confirm every listed item, or tell us what to remove/add:

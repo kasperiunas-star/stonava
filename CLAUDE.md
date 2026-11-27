@@ -14,7 +14,8 @@ custom CSS, static prerender, LT/EN/RU, Hostinger target. Version: see `package.
   (`docs/COMPANY-INFORMATION.md`); registered address and director are not published.
 - Photos are AI-generated (v1.5). Owner decision 2026-11-27: no "Iliustracija" labels on the site. Still never
   describe them as completed STONAVA projects and never build fake before/after pairs.
-- Form must never simulate success without a real endpoint.
+- Form must never simulate success without a real endpoint. Enquiries: `public/api/inquiry.php` → `deploy/inquiry/handler.php`
+  (private dir on the server); SMTP config only via `deploy/inquiry/setup-mail.sh` (owner types the password).
 - Deploy only with `bash deploy/deploy.sh` (docs/DEPLOYMENT.md). DNS changes only in the IV manual zone after a
   snapshot to `backups/dns/`; **never touch MX/SPF/DKIM/`*`** outside an approved e-mail migration (docs/EMAIL-MIGRATION.md).
 - No `main` changes, nameserver changes, analytics/cookies or new dependencies without owner approval.
@@ -25,7 +26,8 @@ custom CSS, static prerender, LT/EN/RU, Hostinger target. Version: see `package.
 - `npm run dev` (5173) · `npm run build` · `npm run preview` (4173) · `npm run lint` · `npm run typecheck`
 - `npm run qa` (needs preview running) · `node tools/qa.mjs pages|intro|compare|checks <url>`
 - `node tools/audit.mjs <url>` (10 widths × 3 languages) · `node tools/csp-check.mjs` (after build) · `node tools/unused.mjs`
-- Audit/task register: `docs/AUDIT.md` (ST-01…ST-22)
+- Audit/task register: `docs/AUDIT.md` (ST-01…ST-22) · form E2E: `node tools/form-e2e.mjs <url> [chromium|firefox|webkit]`
+  (build with `MSYS_NO_PATHCONV=1 VITE_FORM_ENDPOINT=/api/inquiry.php`) · `QA_BROWSER=firefox node tools/qa.mjs checks <url>`
 - `npm run assets:images|assets:brand|assets:icons` — regenerate derived assets
 - WebStorm: run configurations "STONAVA: npm run dev/build/preview" in `.idea/runConfigurations/`.
 - If CSS edits don't show in dev, `touch src/styles/index.css` (Vite caches @import chains).
