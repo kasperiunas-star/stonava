@@ -48,6 +48,7 @@ const ru: Dictionary = {
   },
   services: {
     eyebrow: 'Услуги',
+    more: 'Обсудить проект',
     title: 'Три направления работ',
     lead: 'Обращайтесь по одной работе или по всему проекту — от фундамента до последнего плинтуса.',
     items: [
@@ -142,6 +143,8 @@ const ru: Dictionary = {
     },
   },
   footer: {
+    contactsTitle: 'Контакты',
+    cookies: 'Cookie не используются',
     tagline: 'Строительные, ремонтные и отделочные работы.',
     navTitle: 'Навигация',
     companyTitle: 'Компания',

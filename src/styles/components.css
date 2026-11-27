@@ -30,7 +30,8 @@
   display: flex; align-items: center; gap: 12px; margin-bottom: var(--s3);
   font: 600 var(--fs-xs)/1.2 var(--f-body); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--c-bronze-light);
 }
-.eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--c-bronze); }
+.eyebrow::before { content: ''; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, var(--c-bronze)); }
+.eyebrow::after { content: ''; width: 5px; height: 5px; margin-left: -10px; border: 1px solid var(--c-bronze); transform: rotate(45deg); order: -1; display: none; }
 .section { padding-block: var(--section-y); position: relative; }
 .section-head { margin-bottom: clamp(28px, 3vw, 44px); max-width: 720px; }
 .section-head__lead { margin-top: var(--s4); color: var(--c-muted); max-width: 32rem; }
@@ -39,7 +40,8 @@
 
 /* photograph frame: hairline + slight inner vignette, no rounded "cards" */
 .frame { position: relative; overflow: hidden; border-radius: 2px; background: var(--c-surface); }
-.frame::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+.frame::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); transition: box-shadow var(--dur) var(--ease); }
+.gallery__item:hover .frame::after, .about__media:hover::after { box-shadow: inset 0 0 0 1px var(--line-bronze-strong); }
 .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
 
 .tag {

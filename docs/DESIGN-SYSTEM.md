@@ -36,3 +36,15 @@ gradient cards.
 ## Interaction & accessibility
 - Visible focus ring everywhere (`--c-focus`), 44 px minimum targets, skip link, reduced-motion support.
 - Errors use icon + text, never colour alone.
+
+## Materials and details (v1.0.3)
+Shared tokens in `tokens.css`: `--surface-metal` (graphite gradient), `--line-bronze` / `--line-bronze-strong`
+(hairline borders), `--edge-light` (upper-edge reflection), `--hairline` (section separators), `--radius-card` 6px.
+- Service cards: metal surface, bronze hairline border, light along the top edge, diamond bullets, bronze
+  "Aptarti projektą →" link; hover = brighter border, 2 px lift, arrow +4 px.
+- Process: 56 px circular bronze frames, gradient connector ending in a small arrow, numbered titles,
+  one thin diagonal accent at the section edge (hidden below 1000 px).
+- Footer: brand · company codes · contacts with bronze icons · navigation; legal row with a vertical separator,
+  privacy note in a disclosure, square bronze-outlined back-to-top. No social icons (no verified profiles).
+- Sections separated by a centred bronze hairline; photo frames take a bronze edge on hover.
+All transitions are short and disabled by `prefers-reduced-motion`.

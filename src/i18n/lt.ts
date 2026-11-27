@@ -47,6 +47,7 @@ const lt = {
   },
   services: {
     eyebrow: 'Paslaugos',
+    more: 'Aptarti projektą',
     title: 'Trys darbų kryptys',
     lead: 'Galite kreiptis dėl vieno darbo arba viso projekto – nuo pamatų iki paskutinės grindjuostės.',
     items: [
@@ -141,6 +142,8 @@ const lt = {
     },
   },
   footer: {
+    contactsTitle: 'Kontaktai',
+    cookies: 'Slapukai nenaudojami',
     tagline: 'Statybos, remonto ir apdailos darbai.',
     navTitle: 'Navigacija',
     companyTitle: 'Įmonė',

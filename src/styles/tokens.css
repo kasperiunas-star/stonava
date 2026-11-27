@@ -48,6 +48,14 @@
   --header-h: 76px;
   --radius: 4px;
   --radius-btn: 7px;
+  --radius-card: 6px;
+
+  /* metal & light (shared by cards, icon frames, separators) */
+  --line-bronze: rgba(176, 141, 87, 0.3);
+  --line-bronze-strong: rgba(211, 177, 132, 0.6);
+  --edge-light: linear-gradient(90deg, transparent, rgba(232, 204, 166, 0.55) 50%, transparent);
+  --hairline: linear-gradient(90deg, transparent, rgba(176, 141, 87, 0.38) 50%, transparent);
+  --surface-metal: linear-gradient(165deg, #202427 0%, #171a1c 55%, #131517 100%);
   --touch: 44px;
 
   /* motion */

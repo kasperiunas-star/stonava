@@ -83,6 +83,10 @@ export function Services() {
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
+                <a className="service__more" href={`#${SECTION_IDS.contact}`} aria-label={`${t.services.more}: ${s.title}`}>
+                  <span>{t.services.more}</span>
+                  <Icon name="arrow-right" size={18} />
+                </a>
               </div>
             </article>
           ))}
@@ -138,11 +142,19 @@ export function Process() {
         <ol className="process__list">
           {t.process.steps.map((s, i) => (
             <li className="process__step" key={s.title}>
-              <div className="process__head">
-                <Icon name={s.icon as IconName} size={30} className="process__icon" />
-                <span className="process__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div className="process__head" aria-hidden="true">
+                <span className="process__frame">
+                  <Icon name={s.icon as IconName} size={24} />
+                </span>
+                {i < t.process.steps.length - 1 && (
+                  <span className="process__link">
+                    <Icon name="arrow-right" size={16} />
+                  </span>
+                )}
               </div>
-              <h3 className="process__title">{s.title}</h3>
+              <h3 className="process__title">
+                <span className="process__num">{i + 1}.</span> {s.title}
+              </h3>
               <p className="process__text">{s.text}</p>
             </li>
           ))}

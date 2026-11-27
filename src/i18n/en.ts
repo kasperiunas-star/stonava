@@ -48,6 +48,7 @@ const en: Dictionary = {
   },
   services: {
     eyebrow: 'Services',
+    more: 'Discuss a project',
     title: 'Three areas of work',
     lead: 'Get in touch about a single job or a whole project — from the foundations to the last skirting board.',
     items: [
@@ -142,6 +143,8 @@ const en: Dictionary = {
     },
   },
   footer: {
+    contactsTitle: 'Contact',
+    cookies: 'No cookies used',
     tagline: 'Construction, renovation and finishing works.',
     navTitle: 'Navigation',
     companyTitle: 'Company',
