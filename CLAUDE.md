@@ -24,6 +24,8 @@ custom CSS, static prerender, LT/EN/RU, Hostinger target. Version: see `package.
 ## Commands
 - `npm run dev` (5173) · `npm run build` · `npm run preview` (4173) · `npm run lint` · `npm run typecheck`
 - `npm run qa` (needs preview running) · `node tools/qa.mjs pages|intro|compare|checks <url>`
+- `node tools/audit.mjs <url>` (10 widths × 3 languages) · `node tools/csp-check.mjs` (after build) · `node tools/unused.mjs`
+- Audit/task register: `docs/AUDIT.md` (ST-01…ST-22)
 - `npm run assets:images|assets:brand|assets:icons` — regenerate derived assets
 - WebStorm: run configurations "STONAVA: npm run dev/build/preview" in `.idea/runConfigurations/`.
 - If CSS edits don't show in dev, `touch src/styles/index.css` (Vite caches @import chains).
