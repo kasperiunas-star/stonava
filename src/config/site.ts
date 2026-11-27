@@ -28,6 +28,20 @@ export const site = {
     companyCode: '122040728' as string | null,
     vatCode: 'LT220407219' as string | null,
   },
+
+  /**
+   * Public profiles shown as circular icons (footer + contact). Owner decision 2026-11-27: show the icons now,
+   * add the real URLs later. url null = icon visible but inactive ("soon"); never put a guessed URL here.
+   * whatsapp: https://wa.me/37064015551 only if this number uses WhatsApp · google: Google Business Profile link.
+   */
+  social: [
+    { id: 'facebook', icon: 'facebook', label: 'Facebook', url: null },
+    { id: 'instagram', icon: 'instagram', label: 'Instagram', url: null },
+    { id: 'google', icon: 'map', label: 'Google Maps', url: null },
+    { id: 'whatsapp', icon: 'whatsapp', label: 'WhatsApp', url: null },
+    { id: 'youtube', icon: 'youtube', label: 'YouTube', url: null },
+    { id: 'rekvizitai', icon: 'link', label: 'Rekvizitai.lt', url: 'https://rekvizitai.vz.lt/imone/uab_stonava/' },
+  ] as { id: string; icon: string; label: string; url: string | null }[],
 } as const;
 
 /** URL path for a language version. LT is served from the root. */

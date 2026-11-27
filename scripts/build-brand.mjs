@@ -38,9 +38,9 @@ imgs.forEach((buf, i) => {
 });
 await fs.writeFile('public/favicon.ico', Buffer.concat([header, ...imgs]));
 
-// Open Graph 1200×630: stone background, HERO photograph on the right, approved lockup on the left
+// Open Graph 1200×630: graphite background, HERO photograph on the right, approved lockup on the left
 const W = 1200, H = 630;
-const stone = await sharp('public/stonava/backgrounds/black-stone-background.webp').resize(W, H, { fit: 'cover' }).toBuffer();
+const stone = await sharp(Buffer.from(`<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#1c2024'/><stop offset='.45' stop-color='#101214'/><stop offset='1' stop-color='#0d0f11'/></linearGradient><radialGradient id='k' cx='.24' cy='.45' r='.5'><stop offset='0' stop-color='#d3b184' stop-opacity='.09'/><stop offset='1' stop-color='#d3b184' stop-opacity='0'/></radialGradient></defs><rect width='100%' height='100%' fill='url(#g)'/><rect width='100%' height='100%' fill='url(#k)'/></svg>`)).png().toBuffer(); // graphite backdrop (v1.0.4)
 const photo = await sharp('design/photos-v1.5/02-hero-compact-home.png').resize(820, H, { fit: 'cover', position: 'right' }).toBuffer();
 const fade = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="820" height="${H}"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".85"/><stop offset=".7" stop-color="#fff"/></linearGradient></defs><rect width="820" height="${H}" fill="url(#g)"/></svg>`);
 const photoMasked = await sharp(photo).composite([{ input: fade, blend: 'dest-in' }]).png().toBuffer();

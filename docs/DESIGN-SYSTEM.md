@@ -45,6 +45,9 @@ Shared tokens in `tokens.css`: `--surface-metal` (graphite gradient), `--line-br
 - Process: 56 px circular bronze frames, gradient connector ending in a small arrow, numbered titles,
   one thin diagonal accent at the section edge (hidden below 1000 px).
 - Footer: brand · company codes · contacts with bronze icons · navigation; legal row with a vertical separator,
-  privacy note in a disclosure, square bronze-outlined back-to-top. No social icons (no verified profiles).
+  privacy note in a disclosure, square bronze-outlined back-to-top; social icons under the brand (inactive until URLs exist).
 - Sections separated by a centred bronze hairline; photo frames take a bronze edge on hover.
 All transitions are short and disabled by `prefers-reduced-motion`.
+
+## Background (v1.0.4)
+No stone/granite textures. HERO = one continuous graphite layer (`--graphite-0..3` + soft warm key light); other sections use graphite gradients, bronze hairlines and photography for depth.

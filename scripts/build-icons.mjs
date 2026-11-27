@@ -16,6 +16,8 @@ const USED = [
   'phone', 'email', 'document',
   // navigation / status
   'arrow-right', 'arrow-up', 'menu', 'close', 'alert', 'check', 'info',
+  // social / profiles (rendered only for configured URLs, see src/config/site.ts)
+  'facebook', 'instagram', 'linkedin', 'youtube', 'tiktok', 'whatsapp', 'messenger', 'map', 'link',
 ];
 
 const files = new Map();

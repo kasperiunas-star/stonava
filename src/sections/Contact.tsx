@@ -2,6 +2,7 @@ import { useId, useRef, useState, type FormEvent } from 'react';
 import { SECTION_IDS } from '../config/sections';
 import { Icon, type IconName } from '../components/Icon';
 import { site } from '../config/site';
+import { SocialLinks } from '../components/SocialLinks';
 import { useI18n } from '../i18n';
 
 type Field = 'name' | 'contact' | 'message';
@@ -125,6 +126,7 @@ export function Contact() {
               </div>
             ))}
           </dl>
+          <SocialLinks className="contact__social" />
         </div>
 
         <form className="form" noValidate onSubmit={onSubmit}>

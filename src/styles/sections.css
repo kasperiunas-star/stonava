@@ -10,7 +10,15 @@
   background: #111416; color: var(--c-paper);
 }
 .hero__stone, .hero__building, .hero__shade { display: block; position: absolute; inset: 0; pointer-events: none; z-index: -1; }
-.hero__stone { background: #121416 url('/stonava/backgrounds/black-stone-background.webp') left top / cover no-repeat; }
+/* One continuous graphite layer behind the intro and the final HERO (never animated, never swapped):
+   matte anthracite, a soft warm key light behind the logo and a cool rim towards the architecture. */
+.hero__stone {
+  background:
+    radial-gradient(ellipse 55% 60% at 24% 42%, rgba(211, 177, 132, 0.07), transparent 70%),
+    radial-gradient(ellipse 60% 70% at 78% 18%, rgba(120, 140, 160, 0.08), transparent 70%),
+    radial-gradient(ellipse 120% 80% at 50% 110%, rgba(0, 0, 0, 0.55), transparent 60%),
+    linear-gradient(160deg, var(--graphite-3) 0%, var(--graphite-1) 45%, var(--graphite-0) 100%);
+}
 .hero__building { opacity: var(--reveal); mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.2) 28%, #000 61%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.2) 28%, #000 61%); }
 .hero__building img { width: 100%; height: 100%; object-fit: cover; object-position: 72% center; }
 .hero__shade { background: linear-gradient(90deg, rgba(8, 10, 12, 0.32), transparent 75%), linear-gradient(0deg, rgba(9, 11, 13, 0.4), transparent 26%); }
@@ -66,6 +74,10 @@
    prerendered, assembled logo never flashes before the motion starts. Released by monolithMotion.ts. */
 html.intro-pending .hero__logo, html.intro-pending .hero__copy, html.intro-pending .hero__building,
 html.intro-pending .hero__scroll { opacity: 0; }
+/* While the intro plays the rest of the page waits on the same graphite, so the MONOLITH stage reads as
+   full-screen; it fades in when the hero settles (no layout change, nothing is resized). */
+main > section:not(.hero) { transition: opacity 600ms var(--ease); }
+html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) > section:not(.hero) { opacity: 0; }
 
 @media (max-width: 900px) {
   .hero__logo { width: min(56vw, 460px); }
@@ -154,8 +166,7 @@ html.intro-pending .hero__scroll { opacity: 0; }
 .process {
   overflow: hidden;
   background-color: var(--c-ink-2);
-  background-image: linear-gradient(180deg, rgba(25, 29, 32, 0.9), rgba(21, 24, 26, 0.97)), url('/stonava/backgrounds/black-stone-background.webp');
-  background-size: cover; background-position: center;
+  background-image: radial-gradient(ellipse 60% 120% at 12% 0%, rgba(211, 177, 132, 0.05), transparent 60%), linear-gradient(180deg, var(--graphite-2), var(--graphite-1));
 }
 /* architectural diagonal accent at the section edge */
 .process::after {
@@ -243,7 +254,7 @@ html.intro-pending .hero__scroll { opacity: 0; }
 }
 
 /* ================= 404 ================= */
-.not-found { min-height: 100svh; display: grid; place-items: center; position: relative; isolation: isolate; background: #121416 url('/stonava/backgrounds/black-stone-background.webp') center / cover no-repeat; }
+.not-found { min-height: 100svh; display: grid; place-items: center; position: relative; isolation: isolate; background: radial-gradient(ellipse 60% 60% at 30% 40%, rgba(211, 177, 132, 0.06), transparent 70%), linear-gradient(160deg, var(--graphite-3), var(--graphite-0)); }
 .not-found__inner { display: grid; gap: var(--s5); justify-items: start; max-width: 720px; padding-block: var(--s9); }
 .not-found__brand { margin-bottom: var(--s7); text-decoration: none; }
 .not-found__code { font: 600 clamp(5rem, 14vw, 9rem)/0.9 var(--f-body); color: transparent; -webkit-text-stroke: 1px var(--c-bronze); letter-spacing: 0.04em; }

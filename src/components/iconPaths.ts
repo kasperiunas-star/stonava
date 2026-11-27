@@ -19,6 +19,15 @@ export const ICON_PATHS = {
   "alert": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v6m0 4h.01\"/>",
   "check": "<path d=\"m4 12 5 5L20 6\"/>",
   "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6M12 7h.01\"/>",
+  "facebook": "<path fill=\"currentColor\" stroke=\"none\" d=\"M14.4 22v-8.5h2.9l.45-3.35H14.4V8c0-.97.27-1.65 1.68-1.65h1.8v-3A24 24 0 0 0 15.25 3C12.64 3 10.85 4.6 10.85 7.55v2.6H8v3.35h2.85V22z\"/>",
+  "instagram": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>",
+  "linkedin": "<path fill=\"currentColor\" stroke=\"none\" d=\"M4 9h3.5v12H4zM9.8 9h3.4v1.65C14 9.45 15.2 8.7 17 8.7c3.4 0 4 2.2 4 5V21h-3.5v-6.5c0-1.6-.3-2.7-1.9-2.7-1.8 0-2.3 1.4-2.3 2.7V21H9.8z\"/><circle cx=\"5.75\" cy=\"5.2\" r=\"1.9\" fill=\"currentColor\" stroke=\"none\"/>",
+  "youtube": "<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\"/><path fill=\"currentColor\" stroke=\"none\" d=\"m10 8 6 4-6 4z\"/>",
+  "tiktok": "<path fill=\"currentColor\" stroke=\"none\" d=\"M14 2h3c.4 2.5 2 4 5 4.6V10c-1.8 0-3.7-.7-5-1.8v7.4a6.4 6.4 0 1 1-6.4-6.4h.8v3.6a3.1 3.1 0 1 0 2.6 3.1V2Z\"/>",
+  "whatsapp": "<path d=\"M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.1A8.5 8.5 0 1 1 20.5 12Z\"/><path d=\"M8 7.5c-1.2.5-1 2.8.8 5s4.4 3.7 6.1 3.1l1-1.6-2.9-1.4-1 1c-1.4-.7-2.2-1.5-2.9-2.9l.9-1-1.3-2.2Z\"/>",
+  "messenger": "<path d=\"M3 11.5C3 6.8 7 3 12 3s9 3.8 9 8.5S17 20 12 20l-3-.4L5 22v-4.6A8 8 0 0 1 3 11.5Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"m6.5 14.5 4.1-5 3.3 2.5 3.6-2.5-4.1 5-3.3-2.5z\"/>",
+  "map": "<path d=\"M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5ZM9 3v16m6-14v16\"/>",
+  "link": "<path d=\"M10 14 14 10M8 16l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 8a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1\"/>",
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;

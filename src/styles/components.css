@@ -145,3 +145,17 @@
   .form__row { grid-template-columns: 1fr; }
   .form__actions .btn { width: 100%; }
 }
+
+/* ---------- social profile buttons (circular, bronze outline) ---------- */
+.social { display: flex; flex-wrap: wrap; gap: 10px; }
+.social__link {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line-bronze-strong); color: var(--c-bronze-light); text-decoration: none;
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease), background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.social__link:hover { border-color: var(--c-bronze-light); color: var(--c-paper); background: rgba(176, 141, 87, 0.1); transform: translateY(-2px); }
+.social__link--soon { cursor: default; opacity: 0.55; }
+.social__link--soon:hover { transform: none; background: none; color: var(--c-bronze-light); border-color: var(--line-bronze-strong); }
+.social--compact { gap: 8px; }
+
+.contact__social { margin-top: var(--s5); }

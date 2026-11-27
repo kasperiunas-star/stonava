@@ -55,6 +55,11 @@
   --line-bronze-strong: rgba(211, 177, 132, 0.6);
   --edge-light: linear-gradient(90deg, transparent, rgba(232, 204, 166, 0.55) 50%, transparent);
   --hairline: linear-gradient(90deg, transparent, rgba(176, 141, 87, 0.38) 50%, transparent);
+  /* graphite backdrop (v1.0.4: replaces the stone texture) */
+  --graphite-0: #0d0f11;
+  --graphite-1: #101214;
+  --graphite-2: #191d20;
+  --graphite-3: #1c2024;
   --surface-metal: linear-gradient(165deg, #202427 0%, #171a1c 55%, #131517 100%);
   --touch: 44px;
 

@@ -36,7 +36,8 @@ export function Hero() {
           height={941}
           alt=""
           fetchPriority="high"
-          decoding="async"
+          // no decoding="async": while transparent Chrome would defer the decode and the photo would pop in at the end
+          decoding="sync"
         />
       </picture>
       <div className="hero__shade" aria-hidden="true" />

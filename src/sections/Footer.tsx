@@ -1,6 +1,7 @@
 import { SECTION_IDS } from '../config/sections';
 import { Lockup } from '../components/Logo';
 import { Icon } from '../components/Icon';
+import { SocialLinks } from '../components/SocialLinks';
 import { site } from '../config/site';
 import { useI18n } from '../i18n';
 
@@ -15,6 +16,10 @@ export function Footer() {
         <div className="site-footer__brand">
           <Lockup className="site-footer__logo" />
           <p>{t.footer.tagline}</p>
+          <div>
+            <h2 className="site-footer__title">{t.footer.followTitle}</h2>
+            <SocialLinks className="social--compact" />
+          </div>
         </div>
 
         <div>
