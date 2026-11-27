@@ -1,0 +1,541 @@
+{
+  "version": "1.4",
+  "scope": "HERO fidelity correction",
+  "files": [
+    {
+      "path": "CLAUDE-TASK.md",
+      "bytes": 3817,
+      "sha256": "8346d956f22cce538b187dcae206d0bc5d7ab54a9c3632e2dbdfb5de6bb4d9fb"
+    },
+    {
+      "path": "MONOLITH-PREVIEW.html",
+      "bytes": 1593109,
+      "sha256": "82484c61996adcd93e95506abe767a8fb5f95482872c981bcf23ef6c0c4a1f2c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5614,
+      "sha256": "644e69204518c5a2079ac21597f87220b17c859681a32ec55c2570c96f4b736a"
+    },
+    {
+      "path": "START-PREVIEW.cmd",
+      "bytes": 58,
+      "sha256": "d8dff088f3a9fcdafceb5d567f464387366770ef2b7b8266ee680c22b39e8af4"
+    },
+    {
+      "path": "docs/ANIMATION.md",
+      "bytes": 1747,
+      "sha256": "2c9fd3035979b6832c57e87421f628f562e4a07a2be765ef0eceec19e220b3ce"
+    },
+    {
+      "path": "docs/ART-DIRECTION.md",
+      "bytes": 1299,
+      "sha256": "e4464e76f48114f600e0a6c05d1df49f101ff723c9c9d8b70c997fef55ca8e08"
+    },
+    {
+      "path": "integration/MonolithHero.tsx",
+      "bytes": 3540,
+      "sha256": "d842cf449fe38ad6139b7603d61e518872562ebafcc61e0adb9fe3e39cb082fc"
+    },
+    {
+      "path": "integration/monolith-motion.d.mts",
+      "bytes": 185,
+      "sha256": "c4f7357411bb8cead52ed4b4a9d4378ac5e4eea0167a847fdd0bd8dc1c681c23"
+    },
+    {
+      "path": "integration/monolith-motion.mjs",
+      "bytes": 4509,
+      "sha256": "93e13fe9886efcff5ec9cc7c7c0e52b38bcb66681aa2e0704cfb3438121f9fbd"
+    },
+    {
+      "path": "integration/monolith.css",
+      "bytes": 6580,
+      "sha256": "a4e1893d5d5b140428d201787ee742ca843f137720e056fa788df63e565b9b0a"
+    },
+    {
+      "path": "preview/index.html",
+      "bytes": 4869,
+      "sha256": "f928cd44559dafaf8829891e111e53dda30cfd8c8c15e27dcc53b8600e16655f"
+    },
+    {
+      "path": "preview-server.mjs",
+      "bytes": 1063,
+      "sha256": "af814a9ac14be3caac0008fd846d91b8d4f674fa6b5e8d5b192e4a6c539d55b7"
+    },
+    {
+      "path": "public/stonava/animation/monolith-preview.mp4",
+      "bytes": 1367290,
+      "sha256": "63497cd899c5dc0858661a8db1ff700601130077aca4763ff1a21b69152f46f6"
+    },
+    {
+      "path": "public/stonava/animation/monolith-preview.webm",
+      "bytes": 834382,
+      "sha256": "c7e42a008afbf92afc2dacf97acde70e66473a2cd56ca93bcb6ce8ec2a9edb37"
+    },
+    {
+      "path": "public/stonava/backgrounds/black-stone-background.webp",
+      "bytes": 45850,
+      "sha256": "5cfd235709e0e23fc10055f725b357b732a94f5937dd68e5d2ac335fc4e1e466",
+      "dimensions": [
+        510,
+        425
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "public/stonava/backgrounds/hero-accessible.webp",
+      "bytes": 208976,
+      "sha256": "f0e2ce06bb5c4d261f40b8ba78865974d4970f5c753246b426cc20c86e1d09cc",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "public/stonava/backgrounds/hero-mobile-accessible.webp",
+      "bytes": 87516,
+      "sha256": "bb6659038fcbb9147fabf15a80bfe88d28f5ea99dffef1ce02b86c18a1e645d1",
+      "dimensions": [
+        529,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "public/stonava/backgrounds/hero-mobile.webp",
+      "bytes": 356168,
+      "sha256": "3a292c80bb971838db8117ee4fb60db02e4e911bba307796e025bbe8423d9f3c",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "public/stonava/backgrounds/hero-reference.webp",
+      "bytes": 271114,
+      "sha256": "a00192ecfdcb0ceecac9e04e8e88f0aa16399905a7c7b957bc36165aa947adc8",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "public/stonava/graphics/bronze-light.png",
+      "bytes": 1648,
+      "sha256": "dd5f80a60c9b13e5a7676077d94d9e55e4fd879f4b3de7fff6fc95c256b86c42",
+      "dimensions": [
+        25,
+        145
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/assembled-layers.png",
+      "bytes": 107775,
+      "sha256": "68bee4f7788feaedd4e36e97914e6ea96eeaf9fa5eba9de142f1d53fdaccabee",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/assembled-layers.webp",
+      "bytes": 69800,
+      "sha256": "a9987b9612f73b9ec4f4d72c41805765c0216fcdb4c1b36556c231181ebb62a4",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/divider-registered.png",
+      "bytes": 3254,
+      "sha256": "075faf95e89d2139a6cf3eddd706d5dbdf282f0b8950a432ace3d4c0c45632e2",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/part-bronze-depth.png",
+      "bytes": 8313,
+      "sha256": "7fb60cbda467081df7b65f9c3539781f98ef5542aeaf4662f8ecba10c034069c",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/part-bronze.png",
+      "bytes": 15095,
+      "sha256": "e242b2cc8a8e2c12204695ef94517e3857891580afce31cbd38b3667618dc8cd",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/part-lower-depth.png",
+      "bytes": 11686,
+      "sha256": "e51595cbaf8300386733d2c77e152da9b220e59607d887bf47658706e18f2335",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/part-lower.png",
+      "bytes": 25970,
+      "sha256": "74b95c87716fe8f56c6e8431f9c575af0805a2708b69a81a445424dfa1a4bc28",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/part-middle-depth.png",
+      "bytes": 11564,
+      "sha256": "b16e271d65c516d2b665c87e25668e3e67f79e798382b5591197cd6551c1671a",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/part-middle.png",
+      "bytes": 22609,
+      "sha256": "f84df69a5e5ce2bef2a128442db321a0756241680894eef1f7edf1a6434ec078",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/part-upper-depth.png",
+      "bytes": 12459,
+      "sha256": "173a1a295dc9cc1f84623088743c655673a57e240b01a2fc567d4eb143d156c4",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/part-upper.png",
+      "bytes": 27102,
+      "sha256": "3362e333394eb83c67f857ae481a4f57a48167ae668248dd803c664a6c0ba131",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/stonava-header.png",
+      "bytes": 71502,
+      "sha256": "15b3af920551a17deddea3b8c5c1cee39e76a83b0fb79cd2845b7619066565c4",
+      "dimensions": [
+        688,
+        180
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/stonava-header.svg",
+      "bytes": 4983,
+      "sha256": "f16d4d7117946b2a999c530f7d8792f5382911a3cc035086ad91aba09c6d92e4"
+    },
+    {
+      "path": "public/stonava/logo/stonava-header.webp",
+      "bytes": 46884,
+      "sha256": "8534a4a83ac15ad0f1dab38d76d5debf1de900083873df68eedfb494ad29985e",
+      "dimensions": [
+        688,
+        180
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/stonava-logo-black.svg",
+      "bytes": 4475,
+      "sha256": "4d3607171049f70db2c8f84144e8e3407b39617e631c84868529ee71e83dd631"
+    },
+    {
+      "path": "public/stonava/logo/stonava-logo-complete.png",
+      "bytes": 107104,
+      "sha256": "511a77055b5c2424aa979a475100c82734decea2302814efca9365bbf515640a",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/stonava-logo-complete.webp",
+      "bytes": 69052,
+      "sha256": "38cb651d6c341077997156419f4e2940793e930360248e7d60b07a405179526a",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/stonava-logo-white.svg",
+      "bytes": 4475,
+      "sha256": "8c281f9b3b5cab5867bb4a2edfad7d9b2fb36e2787a1db57a35c9848dfe3f4aa"
+    },
+    {
+      "path": "public/stonava/logo/stonava-symbol-final.png",
+      "bytes": 73103,
+      "sha256": "4e81a84934267791ea33083885e2040ed8d6359e504176a6a69e0e1911e9325c",
+      "dimensions": [
+        184,
+        225
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/stonava-symbol.svg",
+      "bytes": 1730,
+      "sha256": "e3d9ff954b21ae56d3bc6a7e62ec966cf736e1b6365c93596f0f2d6fd0fe1446"
+    },
+    {
+      "path": "public/stonava/logo/stonava-wordmark-final.png",
+      "bytes": 26231,
+      "sha256": "ec1953887e8e6d013a9590097a82d7e292d942a81f6d1d27c1ff60122be2728c",
+      "dimensions": [
+        481,
+        62
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/stonava-wordmark.svg",
+      "bytes": 3274,
+      "sha256": "1182ba63f807e15de5186d313eab914ce5bcde2a5fbd27c0c9b216403c1534bd"
+    },
+    {
+      "path": "public/stonava/logo/symbol-registered.png",
+      "bytes": 78168,
+      "sha256": "4b68d2751f6e63dcd6addd62a1bae03e5a41c8363930b88bdc436e0037ea61fd",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/stonava/logo/wordmark-registered.png",
+      "bytes": 28547,
+      "sha256": "8edb2716219bf4b8d531f0276ddcbf9248d71428fe92396fec83af9c2b93d8db",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "qa/VALIDATION.md",
+      "bytes": 1827,
+      "sha256": "128352540a515b2b5ea16da4d662e301f9232dbb5fe88c5c6f6d36d54b5ed455"
+    },
+    {
+      "path": "qa/browser-results.json",
+      "bytes": 418,
+      "sha256": "576bc94958e269493dc8105a311a712849817554419dab6f120cbd9e7c701b1c"
+    },
+    {
+      "path": "qa/desktop-accessible.png",
+      "bytes": 1901464,
+      "sha256": "66f036f8d5fc4b0a31d198d57a5629dce5ed582e5d79307f29f28c25dcae4fc8",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "qa/frame-0.75.png",
+      "bytes": 1242132,
+      "sha256": "4cc18d513851339c54bb8a9642804c5eaae578362dcc85a775c59f9aeb24404b",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "qa/frame-1.35.png",
+      "bytes": 1374959,
+      "sha256": "81c94f6de6001b02be45331f903dcbfbffe6a67c1d6c1b52377dfe178ee5092f",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "qa/frame-2.30.png",
+      "bytes": 1380348,
+      "sha256": "40e8f5efabc7b43b9330e9f13bde93537e43396d5623573568d92a569949439f",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "qa/frame-2.85.png",
+      "bytes": 1329920,
+      "sha256": "25d54c9e741e973d7d20f9b43bdfaf0ce894006e32b234ca0fb7ff4e62545d98",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "qa/frame-3.55.png",
+      "bytes": 1898615,
+      "sha256": "a259641e18d34f460838bc70deec89928aee0f061b3b72f2e897f8c8287c9d66",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "qa/frame-4.50.png",
+      "bytes": 2149169,
+      "sha256": "f3bdaaa7f1e324dd37edbe3c8b147027704749cd57f8fa3ab82b941c1aeb4b2f",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "qa/mobile-accessible.png",
+      "bytes": 294836,
+      "sha256": "1c7f0bfa0ab5d7dcc67aff35470da7f2e44a36d41d824d3791c608c02216fefe",
+      "dimensions": [
+        390,
+        844
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "references/approved-hero.png",
+      "bytes": 3200984,
+      "sha256": "46d77c1b729a7f9ae84af8c389fcaac684cf04ffc3a7ff50dc5a90289d8f94a0",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "references/approved-logo-crop.png",
+      "bytes": 308707,
+      "sha256": "5068bdaced9e81fc026bac48765f2821aa3fbe8ee14658d1c5302d3875ad8c1d",
+      "dimensions": [
+        740,
+        255
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "references/claude-before.png",
+      "bytes": 473004,
+      "sha256": "8b32554ced37bc5b476f524e41972f343d7e9e3f467e72a10c8818cd81f8ed5e",
+      "dimensions": [
+        1009,
+        568
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "references/stone-source-crop.png",
+      "bytes": 301401,
+      "sha256": "de76c05ee08d0607ee65641c20a6c82d4c18bf559f246ab8d5fe29894f29f2f5",
+      "dimensions": [
+        510,
+        425
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "source/blender-import-relief.py",
+      "bytes": 1582,
+      "sha256": "9ab301fca67dc0ca2013dd0da3036186fe02cdcd8a938ec650f81903f47ce2a5"
+    },
+    {
+      "path": "source/build-relief-models.py",
+      "bytes": 2988,
+      "sha256": "91023621f6d0b2acac846afb8f2cd3f3fd8ee9b04f485f9a89cb76a8565fa7a6"
+    },
+    {
+      "path": "source/capture-preview.py",
+      "bytes": 2380,
+      "sha256": "02f13b488fc6a77674c9f7f134ab1d92c5377860b82ca2c3bcc4cabe8e6b4f7e"
+    },
+    {
+      "path": "source/extract-reference-assets.py",
+      "bytes": 5488,
+      "sha256": "0ab2b11dd809febf0e86ee39f5a1b5852dc2a9c7e8dada3728208730829a68f7"
+    },
+    {
+      "path": "source/layer-masks.json",
+      "bytes": 1433,
+      "sha256": "8660d6d649ed47d41e18df2c1527c76e90b4665759f7585821dfd6164014cea6"
+    },
+    {
+      "path": "source/relief-models/model-check.json",
+      "bytes": 621,
+      "sha256": "9579f002c947bb0744e46f377ceed466e9c1b1733eeb4e9b9caf901b18a1513b"
+    },
+    {
+      "path": "source/relief-models/monolith-bronze-relief.glb",
+      "bytes": 312688,
+      "sha256": "99d28a72f8fc7a9a80630374deae28f50b0cd0728bfb83a7a5e74aa460a91175"
+    },
+    {
+      "path": "source/relief-models/monolith-lower-relief.glb",
+      "bytes": 312604,
+      "sha256": "476b1925e2573fd2c939fc7a73964fa5363c04dec11dad2e1750ded3f3ebd7d4"
+    },
+    {
+      "path": "source/relief-models/monolith-middle-relief.glb",
+      "bytes": 312464,
+      "sha256": "d11bd8fa08dace8f3838b7b10157119ed8e915c976b3411d723d304b0be21c5b"
+    },
+    {
+      "path": "source/relief-models/monolith-relief.glb",
+      "bytes": 1249620,
+      "sha256": "12d72293e8f05ada9880e414f409c6f8f3fe0688df218a5cc4933aa49359e3ba"
+    },
+    {
+      "path": "source/relief-models/monolith-upper-relief.glb",
+      "bytes": 312676,
+      "sha256": "27a507563e9f11dbfcb85bbc20b8c0ba9393f945e098f70509ed655dc125aeaa"
+    },
+    {
+      "path": "source/test-embedded-chromium.py",
+      "bytes": 4174,
+      "sha256": "3c0561f2db3c63a2a7f9697fdd49869f2a5ebbfb62baf2f25f32308e8c983664"
+    }
+  ]
+}

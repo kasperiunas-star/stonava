@@ -1,0 +1,38 @@
+# Design system — STONAVA MONOLITH · Stone, Light, Architecture
+
+Tokens: `src/styles/tokens.css` (single source). Premium in look, approachable in content.
+
+## Colour
+| Token | Value | Use |
+|---|---|---|
+| `--c-ink` | #101214 | page background |
+| `--c-ink-2` / `--c-surface` | #15181a / #191d20 | alternating sections, form panel |
+| `--c-paper` | #f5f3ef | headings, primary text |
+| `--c-text` / `--c-muted` | #e9e6e0 / #b4b1ab | body / secondary |
+| `--c-bronze` / `--c-bronze-light` | #b08d57 / #d3b184 | hairlines, eyebrows, icons — accent only |
+| `--c-focus` | #e4c49c | focus ring |
+| HERO accent | #d0a16c | "Kuriame." (v1.4 value) |
+
+Bronze is an accent: hairlines, eyebrow rules, icons, the single primary button. No glow, no glass, no
+gradient cards.
+
+## Typography
+- **Inter Variable** (self-hosted via @fontsource, no external requests) for everything, matching the
+  approved v1.4 HERO headline (600, −0.035em).
+- The **STONAVA wordmark is artwork**, never live text.
+- Scale: `--fs-h1` … `--fs-xs`; headings 600 weight, `text-wrap: balance`.
+
+## Layout
+- `--gutter: clamp(20px, 6.1vw, 108px)` = v1.4 HERO content inset; header uses v1.4 `--header-gutter`.
+- `--container: 1480px`; sections `--section-y` vertical rhythm; alternating ink / ink-2 backgrounds.
+- Photos: `.frame` — 2 px radius, 1 px inner hairline, subtle zoom on hover; no rounded cards.
+
+## Components
+- Primary button `.btn--primary`: v1.4 bronze plate, ivory text, 7 px radius (`--radius-btn`). One per view.
+- Eyebrow: 36 px bronze rule + uppercase tracking.
+- Icons: v1.6 line icons 16–30 px; metal variant only for 48 px service icons.
+- Tag `Iliustracija` on every illustrative photograph.
+
+## Interaction & accessibility
+- Visible focus ring everywhere (`--c-focus`), 44 px minimum targets, skip link, reduced-motion support.
+- Errors use icon + text, never colour alone.

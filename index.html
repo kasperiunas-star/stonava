@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="lt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101214" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!--app-head-->
+    <script>
+      /* MONOLITH intro gate (v1.4): before first paint, hide the prerendered final HERO when the intro
+         is going to play, so the assembled logo never flashes. Released by src/hero/monolithMotion.ts;
+         the timeout is a safety net if JavaScript fails to load. */
+      (function () {
+        try {
+          var d = document.documentElement;
+          var force = /[?&]intro=on\b/.test(location.search), off = /[?&]intro=off\b/.test(location.search);
+          var played = sessionStorage.getItem('stonava-monolith-v14-played') === '1';
+          var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (force || (!played && !reduced && !off)) {
+            d.classList.add('intro-pending');
+            setTimeout(function () { d.classList.remove('intro-pending'); }, 2500);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+/* STONAVA MONOLITH — design tokens (single source; see docs/DESIGN-SYSTEM.md).
+   Based on design/tokens.json from the MONOLITH v1.3 pack, extended. */
+:root {
+  color-scheme: dark;
+
+  /* colour */
+  --c-ink: #101214;
+  --c-ink-2: #15181a;
+  --c-surface: #191d20;
+  --c-surface-raised: #23272a;
+  --c-line: #3a3e41;
+  --c-line-strong: #55595c;
+  --c-paper: #f5f3ef;
+  --c-text: #e9e6e0;
+  --c-muted: #b4b1ab;
+  --c-bronze: #b08d57;
+  --c-bronze-light: #d3b184;
+  --c-bronze-dark: #8c6c3e;
+  --c-focus: #e4c49c;
+  --c-success: #a3d8b0;
+  --c-error: #ffb1a7;
+
+  /* type */
+  --f-body: 'Inter Variable', Inter, 'Segoe UI', Arial, sans-serif;
+  --f-display: var(--f-body);
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+  --fs-h3: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  --fs-h1: clamp(2rem, 1.3rem + 2vw, 3.1rem);
+  --fs-wordmark: clamp(2.2rem, 1rem + 4.6vw, 5.4rem);
+  --lh-tight: 1.12;
+  --lh-body: 1.65;
+  --tracking-eyebrow: 0.22em;
+
+  /* space (4px scale from tokens.json) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
+  --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+  --section-y: clamp(72px, 4rem + 6vw, 152px);
+
+  /* layout */
+  --container: 1480px;
+  --gutter: clamp(20px, 6.1vw, 108px);
+  --header-gutter: clamp(20px, 4.8vw, 82px);
+  --header-h: 88px;
+  --radius: 4px;
+  --radius-btn: 7px;
+  --touch: 44px;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur: 280ms;
+}
+
+/* breakpoints (used in media queries; CSS vars can't be used there):
+   sm 600px · md 900px (mobile nav ↔ desktop nav, hero stack ↔ split) · lg 1200px */
+@media (max-width: 899px) {
+  :root { --header-h: 68px; }
+}

@@ -1,0 +1,12 @@
+{
+  "final_logo_transform": "none",
+  "desktop_overflow": false,
+  "final_same_nodes": true,
+  "mobile_overflow": false,
+  "mobile_menu_visible": true,
+  "skip_restores_logo": true,
+  "reduced_motion": true,
+  "normal_completion": true,
+  "errors": [],
+  "test_mode": "Chromium embedded local files via data URLs; direct localhost navigation blocked by administrator. SessionStorage on a served origin not verified."
+}

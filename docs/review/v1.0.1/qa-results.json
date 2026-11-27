@@ -1,0 +1,97 @@
+[
+  {
+    "ok": true,
+    "name": "intro plays on first visit",
+    "info": ""
+  },
+  {
+    "ok": true,
+    "name": "skip button visible during intro",
+    "info": ""
+  },
+  {
+    "ok": true,
+    "name": "intro settles, no residual transform/gate",
+    "info": "{\"active\":false,\"transform\":\"\",\"played\":\"1\",\"gate\":false}"
+  },
+  {
+    "ok": true,
+    "name": "session flag stored",
+    "info": ""
+  },
+  {
+    "ok": true,
+    "name": "final docked logo == static HERO logo position",
+    "info": "max delta 0.00px"
+  },
+  {
+    "ok": true,
+    "name": "no replay on reload within the same session",
+    "info": ""
+  },
+  {
+    "ok": true,
+    "name": "intro console/network clean",
+    "info": ""
+  },
+  {
+    "ok": true,
+    "name": "skip finalizes immediately",
+    "info": "{\"active\":false,\"copy\":\"1\",\"focus\":\"btn btn--primary btn--lg hero__cta\"}"
+  },
+  {
+    "ok": true,
+    "name": "focus moves to primary CTA after skip",
+    "info": ""
+  },
+  {
+    "ok": true,
+    "name": "reduced motion: static HERO immediately",
+    "info": "{\"active\":false,\"gate\":false,\"logo\":\"1\"}"
+  },
+  {
+    "ok": true,
+    "name": "static HTML contains H1 without JS (prerender build only)",
+    "info": "STONAVA — Statome. Atnaujiname. Kuriame."
+  },
+  {
+    "ok": true,
+    "name": "mobile menu opens",
+    "info": ""
+  },
+  {
+    "ok": true,
+    "name": "mobile menu closes on Escape",
+    "info": ""
+  },
+  {
+    "ok": true,
+    "name": "menu anchor navigates to #services and closes menu",
+    "info": "top 68.4375"
+  },
+  {
+    "ok": true,
+    "name": "language switch to EN",
+    "info": "{\"lang\":\"en\",\"h1\":\"STONAVA — We build. We renovate. We create.\"}"
+  },
+  {
+    "ok": true,
+    "name": "RU version renders",
+    "info": ""
+  },
+  {
+    "ok": true,
+    "name": "form validation shows 3 field errors on empty submit",
+    "info": "3"
+  },
+  {
+    "ok": true,
+    "name": "form without endpoint reports \"not connected\" (no fake success)",
+    "info": "form__status form__status--not-configured"
+  },
+  {
+    "ok": true,
+    "name": "checks console/network clean",
+    "info": ""
+  }
+]

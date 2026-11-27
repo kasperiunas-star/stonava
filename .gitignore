@@ -1,0 +1,19 @@
+node_modules/
+dist/
+dist-ssr/
+test-results/
+playwright-report/
+.lighthouse/
+*.local
+.env
+.env.*
+!.env.example
+.idea/workspace.xml
+.idea/shelf/
+originals/
+design/originals/
+tools/shots/
+# large source rasters: restore from originals/STONAVA-PHOTOS-v1.5.zip / STONAVA-COMPLETE-v1.4.zip (see docs/ASSET-INVENTORY.md)
+design/photos-v1.5/*.png
+design/brand-v1.4/qa/*.png
+*.tsbuildinfo

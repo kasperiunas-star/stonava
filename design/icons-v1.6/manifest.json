@@ -1,0 +1,1510 @@
+[
+  {
+    "name": "construction",
+    "category": "01-services",
+    "label_lt": "Statyba",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/construction.svg",
+      "bronze": "icons/bronze/01-services/construction.svg",
+      "ivory": "icons/ivory/01-services/construction.svg",
+      "ink": "icons/ink/01-services/construction.svg",
+      "metal": "icons/metal/01-services/construction.svg"
+    }
+  },
+  {
+    "name": "renovation",
+    "category": "01-services",
+    "label_lt": "Remontas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/renovation.svg",
+      "bronze": "icons/bronze/01-services/renovation.svg",
+      "ivory": "icons/ivory/01-services/renovation.svg",
+      "ink": "icons/ink/01-services/renovation.svg",
+      "metal": "icons/metal/01-services/renovation.svg"
+    }
+  },
+  {
+    "name": "finishing",
+    "category": "01-services",
+    "label_lt": "Apdaila",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/finishing.svg",
+      "bronze": "icons/bronze/01-services/finishing.svg",
+      "ivory": "icons/ivory/01-services/finishing.svg",
+      "ink": "icons/ink/01-services/finishing.svg",
+      "metal": "icons/metal/01-services/finishing.svg"
+    }
+  },
+  {
+    "name": "facade",
+    "category": "01-services",
+    "label_lt": "Fasado apdaila",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/facade.svg",
+      "bronze": "icons/bronze/01-services/facade.svg",
+      "ivory": "icons/ivory/01-services/facade.svg",
+      "ink": "icons/ink/01-services/facade.svg",
+      "metal": "icons/metal/01-services/facade.svg"
+    }
+  },
+  {
+    "name": "roof",
+    "category": "01-services",
+    "label_lt": "Stogo darbai",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/roof.svg",
+      "bronze": "icons/bronze/01-services/roof.svg",
+      "ivory": "icons/ivory/01-services/roof.svg",
+      "ink": "icons/ink/01-services/roof.svg",
+      "metal": "icons/metal/01-services/roof.svg"
+    }
+  },
+  {
+    "name": "tiles",
+    "category": "01-services",
+    "label_lt": "Plytelių klijavimas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/tiles.svg",
+      "bronze": "icons/bronze/01-services/tiles.svg",
+      "ivory": "icons/ivory/01-services/tiles.svg",
+      "ink": "icons/ink/01-services/tiles.svg",
+      "metal": "icons/metal/01-services/tiles.svg"
+    }
+  },
+  {
+    "name": "flooring",
+    "category": "01-services",
+    "label_lt": "Grindų įrengimas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/flooring.svg",
+      "bronze": "icons/bronze/01-services/flooring.svg",
+      "ivory": "icons/ivory/01-services/flooring.svg",
+      "ink": "icons/ink/01-services/flooring.svg",
+      "metal": "icons/metal/01-services/flooring.svg"
+    }
+  },
+  {
+    "name": "bathroom",
+    "category": "01-services",
+    "label_lt": "Vonios remontas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/bathroom.svg",
+      "bronze": "icons/bronze/01-services/bathroom.svg",
+      "ivory": "icons/ivory/01-services/bathroom.svg",
+      "ink": "icons/ink/01-services/bathroom.svg",
+      "metal": "icons/metal/01-services/bathroom.svg"
+    }
+  },
+  {
+    "name": "kitchen",
+    "category": "01-services",
+    "label_lt": "Virtuvės įrengimas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/kitchen.svg",
+      "bronze": "icons/bronze/01-services/kitchen.svg",
+      "ivory": "icons/ivory/01-services/kitchen.svg",
+      "ink": "icons/ink/01-services/kitchen.svg",
+      "metal": "icons/metal/01-services/kitchen.svg"
+    }
+  },
+  {
+    "name": "windows",
+    "category": "01-services",
+    "label_lt": "Langų montavimas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/windows.svg",
+      "bronze": "icons/bronze/01-services/windows.svg",
+      "ivory": "icons/ivory/01-services/windows.svg",
+      "ink": "icons/ink/01-services/windows.svg",
+      "metal": "icons/metal/01-services/windows.svg"
+    }
+  },
+  {
+    "name": "doors",
+    "category": "01-services",
+    "label_lt": "Durų montavimas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/doors.svg",
+      "bronze": "icons/bronze/01-services/doors.svg",
+      "ivory": "icons/ivory/01-services/doors.svg",
+      "ink": "icons/ink/01-services/doors.svg",
+      "metal": "icons/metal/01-services/doors.svg"
+    }
+  },
+  {
+    "name": "painting",
+    "category": "01-services",
+    "label_lt": "Dažymas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/painting.svg",
+      "bronze": "icons/bronze/01-services/painting.svg",
+      "ivory": "icons/ivory/01-services/painting.svg",
+      "ink": "icons/ink/01-services/painting.svg",
+      "metal": "icons/metal/01-services/painting.svg"
+    }
+  },
+  {
+    "name": "plastering",
+    "category": "01-services",
+    "label_lt": "Tinkavimas ir glaistymas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/plastering.svg",
+      "bronze": "icons/bronze/01-services/plastering.svg",
+      "ivory": "icons/ivory/01-services/plastering.svg",
+      "ink": "icons/ink/01-services/plastering.svg",
+      "metal": "icons/metal/01-services/plastering.svg"
+    }
+  },
+  {
+    "name": "drywall",
+    "category": "01-services",
+    "label_lt": "Gipso kartono darbai",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/drywall.svg",
+      "bronze": "icons/bronze/01-services/drywall.svg",
+      "ivory": "icons/ivory/01-services/drywall.svg",
+      "ink": "icons/ink/01-services/drywall.svg",
+      "metal": "icons/metal/01-services/drywall.svg"
+    }
+  },
+  {
+    "name": "insulation",
+    "category": "01-services",
+    "label_lt": "Šiltinimas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/insulation.svg",
+      "bronze": "icons/bronze/01-services/insulation.svg",
+      "ivory": "icons/ivory/01-services/insulation.svg",
+      "ink": "icons/ink/01-services/insulation.svg",
+      "metal": "icons/metal/01-services/insulation.svg"
+    }
+  },
+  {
+    "name": "plumbing",
+    "category": "01-services",
+    "label_lt": "Santechnika",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/plumbing.svg",
+      "bronze": "icons/bronze/01-services/plumbing.svg",
+      "ivory": "icons/ivory/01-services/plumbing.svg",
+      "ink": "icons/ink/01-services/plumbing.svg",
+      "metal": "icons/metal/01-services/plumbing.svg"
+    }
+  },
+  {
+    "name": "electrical",
+    "category": "01-services",
+    "label_lt": "Elektros darbai",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/electrical.svg",
+      "bronze": "icons/bronze/01-services/electrical.svg",
+      "ivory": "icons/ivory/01-services/electrical.svg",
+      "ink": "icons/ink/01-services/electrical.svg",
+      "metal": "icons/metal/01-services/electrical.svg"
+    }
+  },
+  {
+    "name": "underfloor-heating",
+    "category": "01-services",
+    "label_lt": "Grindinis šildymas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/underfloor-heating.svg",
+      "bronze": "icons/bronze/01-services/underfloor-heating.svg",
+      "ivory": "icons/ivory/01-services/underfloor-heating.svg",
+      "ink": "icons/ink/01-services/underfloor-heating.svg",
+      "metal": "icons/metal/01-services/underfloor-heating.svg"
+    }
+  },
+  {
+    "name": "ceiling",
+    "category": "01-services",
+    "label_lt": "Lubų įrengimas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/ceiling.svg",
+      "bronze": "icons/bronze/01-services/ceiling.svg",
+      "ivory": "icons/ivory/01-services/ceiling.svg",
+      "ink": "icons/ink/01-services/ceiling.svg",
+      "metal": "icons/metal/01-services/ceiling.svg"
+    }
+  },
+  {
+    "name": "stairs",
+    "category": "01-services",
+    "label_lt": "Laiptai",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/stairs.svg",
+      "bronze": "icons/bronze/01-services/stairs.svg",
+      "ivory": "icons/ivory/01-services/stairs.svg",
+      "ink": "icons/ink/01-services/stairs.svg",
+      "metal": "icons/metal/01-services/stairs.svg"
+    }
+  },
+  {
+    "name": "terrace",
+    "category": "01-services",
+    "label_lt": "Terasos",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/terrace.svg",
+      "bronze": "icons/bronze/01-services/terrace.svg",
+      "ivory": "icons/ivory/01-services/terrace.svg",
+      "ink": "icons/ink/01-services/terrace.svg",
+      "metal": "icons/metal/01-services/terrace.svg"
+    }
+  },
+  {
+    "name": "paving",
+    "category": "01-services",
+    "label_lt": "Trinkelių klojimas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/paving.svg",
+      "bronze": "icons/bronze/01-services/paving.svg",
+      "ivory": "icons/ivory/01-services/paving.svg",
+      "ink": "icons/ink/01-services/paving.svg",
+      "metal": "icons/metal/01-services/paving.svg"
+    }
+  },
+  {
+    "name": "foundation",
+    "category": "01-services",
+    "label_lt": "Pamatai",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/foundation.svg",
+      "bronze": "icons/bronze/01-services/foundation.svg",
+      "ivory": "icons/ivory/01-services/foundation.svg",
+      "ink": "icons/ink/01-services/foundation.svg",
+      "metal": "icons/metal/01-services/foundation.svg"
+    }
+  },
+  {
+    "name": "masonry",
+    "category": "01-services",
+    "label_lt": "Mūro darbai",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/masonry.svg",
+      "bronze": "icons/bronze/01-services/masonry.svg",
+      "ivory": "icons/ivory/01-services/masonry.svg",
+      "ink": "icons/ink/01-services/masonry.svg",
+      "metal": "icons/metal/01-services/masonry.svg"
+    }
+  },
+  {
+    "name": "clinker",
+    "category": "01-services",
+    "label_lt": "Klinkerio apdaila",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/clinker.svg",
+      "bronze": "icons/bronze/01-services/clinker.svg",
+      "ivory": "icons/ivory/01-services/clinker.svg",
+      "ink": "icons/ink/01-services/clinker.svg",
+      "metal": "icons/metal/01-services/clinker.svg"
+    }
+  },
+  {
+    "name": "commercial",
+    "category": "01-services",
+    "label_lt": "Komercinės patalpos",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/commercial.svg",
+      "bronze": "icons/bronze/01-services/commercial.svg",
+      "ivory": "icons/ivory/01-services/commercial.svg",
+      "ink": "icons/ink/01-services/commercial.svg",
+      "metal": "icons/metal/01-services/commercial.svg"
+    }
+  },
+  {
+    "name": "apartment",
+    "category": "01-services",
+    "label_lt": "Butų remontas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/01-services/apartment.svg",
+      "bronze": "icons/bronze/01-services/apartment.svg",
+      "ivory": "icons/ivory/01-services/apartment.svg",
+      "ink": "icons/ink/01-services/apartment.svg",
+      "metal": "icons/metal/01-services/apartment.svg"
+    }
+  },
+  {
+    "name": "hammer",
+    "category": "02-tools",
+    "label_lt": "Plaktukas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/02-tools/hammer.svg",
+      "bronze": "icons/bronze/02-tools/hammer.svg",
+      "ivory": "icons/ivory/02-tools/hammer.svg",
+      "ink": "icons/ink/02-tools/hammer.svg",
+      "metal": "icons/metal/02-tools/hammer.svg"
+    }
+  },
+  {
+    "name": "wrench",
+    "category": "02-tools",
+    "label_lt": "Raktas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/02-tools/wrench.svg",
+      "bronze": "icons/bronze/02-tools/wrench.svg",
+      "ivory": "icons/ivory/02-tools/wrench.svg",
+      "ink": "icons/ink/02-tools/wrench.svg",
+      "metal": "icons/metal/02-tools/wrench.svg"
+    }
+  },
+  {
+    "name": "drill",
+    "category": "02-tools",
+    "label_lt": "Gręžtuvas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/02-tools/drill.svg",
+      "bronze": "icons/bronze/02-tools/drill.svg",
+      "ivory": "icons/ivory/02-tools/drill.svg",
+      "ink": "icons/ink/02-tools/drill.svg",
+      "metal": "icons/metal/02-tools/drill.svg"
+    }
+  },
+  {
+    "name": "trowel",
+    "category": "02-tools",
+    "label_lt": "Mentelė",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/02-tools/trowel.svg",
+      "bronze": "icons/bronze/02-tools/trowel.svg",
+      "ivory": "icons/ivory/02-tools/trowel.svg",
+      "ink": "icons/ink/02-tools/trowel.svg",
+      "metal": "icons/metal/02-tools/trowel.svg"
+    }
+  },
+  {
+    "name": "paint-brush",
+    "category": "02-tools",
+    "label_lt": "Teptukas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/02-tools/paint-brush.svg",
+      "bronze": "icons/bronze/02-tools/paint-brush.svg",
+      "ivory": "icons/ivory/02-tools/paint-brush.svg",
+      "ink": "icons/ink/02-tools/paint-brush.svg",
+      "metal": "icons/metal/02-tools/paint-brush.svg"
+    }
+  },
+  {
+    "name": "level",
+    "category": "02-tools",
+    "label_lt": "Gulsčiukas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/02-tools/level.svg",
+      "bronze": "icons/bronze/02-tools/level.svg",
+      "ivory": "icons/ivory/02-tools/level.svg",
+      "ink": "icons/ink/02-tools/level.svg",
+      "metal": "icons/metal/02-tools/level.svg"
+    }
+  },
+  {
+    "name": "ruler",
+    "category": "02-tools",
+    "label_lt": "Matavimas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/02-tools/ruler.svg",
+      "bronze": "icons/bronze/02-tools/ruler.svg",
+      "ivory": "icons/ivory/02-tools/ruler.svg",
+      "ink": "icons/ink/02-tools/ruler.svg",
+      "metal": "icons/metal/02-tools/ruler.svg"
+    }
+  },
+  {
+    "name": "crane",
+    "category": "02-tools",
+    "label_lt": "Kranas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/02-tools/crane.svg",
+      "bronze": "icons/bronze/02-tools/crane.svg",
+      "ivory": "icons/ivory/02-tools/crane.svg",
+      "ink": "icons/ink/02-tools/crane.svg",
+      "metal": "icons/metal/02-tools/crane.svg"
+    }
+  },
+  {
+    "name": "scaffold",
+    "category": "02-tools",
+    "label_lt": "Pastoliai",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/02-tools/scaffold.svg",
+      "bronze": "icons/bronze/02-tools/scaffold.svg",
+      "ivory": "icons/ivory/02-tools/scaffold.svg",
+      "ink": "icons/ink/02-tools/scaffold.svg",
+      "metal": "icons/metal/02-tools/scaffold.svg"
+    }
+  },
+  {
+    "name": "hard-hat",
+    "category": "02-tools",
+    "label_lt": "Šalmas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/02-tools/hard-hat.svg",
+      "bronze": "icons/bronze/02-tools/hard-hat.svg",
+      "ivory": "icons/ivory/02-tools/hard-hat.svg",
+      "ink": "icons/ink/02-tools/hard-hat.svg",
+      "metal": "icons/metal/02-tools/hard-hat.svg"
+    }
+  },
+  {
+    "name": "excavator",
+    "category": "02-tools",
+    "label_lt": "Ekskavatorius",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/02-tools/excavator.svg",
+      "bronze": "icons/bronze/02-tools/excavator.svg",
+      "ivory": "icons/ivory/02-tools/excavator.svg",
+      "ink": "icons/ink/02-tools/excavator.svg",
+      "metal": "icons/metal/02-tools/excavator.svg"
+    }
+  },
+  {
+    "name": "concrete-mixer",
+    "category": "02-tools",
+    "label_lt": "Betono maišyklė",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/02-tools/concrete-mixer.svg",
+      "bronze": "icons/bronze/02-tools/concrete-mixer.svg",
+      "ivory": "icons/ivory/02-tools/concrete-mixer.svg",
+      "ink": "icons/ink/02-tools/concrete-mixer.svg",
+      "metal": "icons/metal/02-tools/concrete-mixer.svg"
+    }
+  },
+  {
+    "name": "toolbox",
+    "category": "02-tools",
+    "label_lt": "Įrankių dėžė",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/02-tools/toolbox.svg",
+      "bronze": "icons/bronze/02-tools/toolbox.svg",
+      "ivory": "icons/ivory/02-tools/toolbox.svg",
+      "ink": "icons/ink/02-tools/toolbox.svg",
+      "metal": "icons/metal/02-tools/toolbox.svg"
+    }
+  },
+  {
+    "name": "shield-check",
+    "category": "03-process-trust",
+    "label_lt": "Kokybė",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/03-process-trust/shield-check.svg",
+      "bronze": "icons/bronze/03-process-trust/shield-check.svg",
+      "ivory": "icons/ivory/03-process-trust/shield-check.svg",
+      "ink": "icons/ink/03-process-trust/shield-check.svg",
+      "metal": "icons/metal/03-process-trust/shield-check.svg"
+    }
+  },
+  {
+    "name": "calendar-check",
+    "category": "03-process-trust",
+    "label_lt": "Terminai",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/03-process-trust/calendar-check.svg",
+      "bronze": "icons/bronze/03-process-trust/calendar-check.svg",
+      "ivory": "icons/ivory/03-process-trust/calendar-check.svg",
+      "ink": "icons/ink/03-process-trust/calendar-check.svg",
+      "metal": "icons/metal/03-process-trust/calendar-check.svg"
+    }
+  },
+  {
+    "name": "clock",
+    "category": "03-process-trust",
+    "label_lt": "Laikas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/03-process-trust/clock.svg",
+      "bronze": "icons/bronze/03-process-trust/clock.svg",
+      "ivory": "icons/ivory/03-process-trust/clock.svg",
+      "ink": "icons/ink/03-process-trust/clock.svg",
+      "metal": "icons/metal/03-process-trust/clock.svg"
+    }
+  },
+  {
+    "name": "estimate",
+    "category": "03-process-trust",
+    "label_lt": "Sąmata",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/03-process-trust/estimate.svg",
+      "bronze": "icons/bronze/03-process-trust/estimate.svg",
+      "ivory": "icons/ivory/03-process-trust/estimate.svg",
+      "ink": "icons/ink/03-process-trust/estimate.svg",
+      "metal": "icons/metal/03-process-trust/estimate.svg"
+    }
+  },
+  {
+    "name": "coins",
+    "category": "03-process-trust",
+    "label_lt": "Biudžetas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/03-process-trust/coins.svg",
+      "bronze": "icons/bronze/03-process-trust/coins.svg",
+      "ivory": "icons/ivory/03-process-trust/coins.svg",
+      "ink": "icons/ink/03-process-trust/coins.svg",
+      "metal": "icons/metal/03-process-trust/coins.svg"
+    }
+  },
+  {
+    "name": "leaf",
+    "category": "03-process-trust",
+    "label_lt": "Tvarūs sprendimai",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/03-process-trust/leaf.svg",
+      "bronze": "icons/bronze/03-process-trust/leaf.svg",
+      "ivory": "icons/ivory/03-process-trust/leaf.svg",
+      "ink": "icons/ink/03-process-trust/leaf.svg",
+      "metal": "icons/metal/03-process-trust/leaf.svg"
+    }
+  },
+  {
+    "name": "team",
+    "category": "03-process-trust",
+    "label_lt": "Komanda",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/03-process-trust/team.svg",
+      "bronze": "icons/bronze/03-process-trust/team.svg",
+      "ivory": "icons/ivory/03-process-trust/team.svg",
+      "ink": "icons/ink/03-process-trust/team.svg",
+      "metal": "icons/metal/03-process-trust/team.svg"
+    }
+  },
+  {
+    "name": "user",
+    "category": "03-process-trust",
+    "label_lt": "Asmuo",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/03-process-trust/user.svg",
+      "bronze": "icons/bronze/03-process-trust/user.svg",
+      "ivory": "icons/ivory/03-process-trust/user.svg",
+      "ink": "icons/ink/03-process-trust/user.svg",
+      "metal": "icons/metal/03-process-trust/user.svg"
+    }
+  },
+  {
+    "name": "handshake",
+    "category": "03-process-trust",
+    "label_lt": "Bendradarbiavimas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/03-process-trust/handshake.svg",
+      "bronze": "icons/bronze/03-process-trust/handshake.svg",
+      "ivory": "icons/ivory/03-process-trust/handshake.svg",
+      "ink": "icons/ink/03-process-trust/handshake.svg",
+      "metal": "icons/metal/03-process-trust/handshake.svg"
+    }
+  },
+  {
+    "name": "contract",
+    "category": "03-process-trust",
+    "label_lt": "Sutartis",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/03-process-trust/contract.svg",
+      "bronze": "icons/bronze/03-process-trust/contract.svg",
+      "ivory": "icons/ivory/03-process-trust/contract.svg",
+      "ink": "icons/ink/03-process-trust/contract.svg",
+      "metal": "icons/metal/03-process-trust/contract.svg"
+    }
+  },
+  {
+    "name": "clipboard-check",
+    "category": "03-process-trust",
+    "label_lt": "Darbų patikra",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/03-process-trust/clipboard-check.svg",
+      "bronze": "icons/bronze/03-process-trust/clipboard-check.svg",
+      "ivory": "icons/ivory/03-process-trust/clipboard-check.svg",
+      "ink": "icons/ink/03-process-trust/clipboard-check.svg",
+      "metal": "icons/metal/03-process-trust/clipboard-check.svg"
+    }
+  },
+  {
+    "name": "blueprint",
+    "category": "03-process-trust",
+    "label_lt": "Planavimas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/03-process-trust/blueprint.svg",
+      "bronze": "icons/bronze/03-process-trust/blueprint.svg",
+      "ivory": "icons/ivory/03-process-trust/blueprint.svg",
+      "ink": "icons/ink/03-process-trust/blueprint.svg",
+      "metal": "icons/metal/03-process-trust/blueprint.svg"
+    }
+  },
+  {
+    "name": "message",
+    "category": "03-process-trust",
+    "label_lt": "Konsultacija",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/03-process-trust/message.svg",
+      "bronze": "icons/bronze/03-process-trust/message.svg",
+      "ivory": "icons/ivory/03-process-trust/message.svg",
+      "ink": "icons/ink/03-process-trust/message.svg",
+      "metal": "icons/metal/03-process-trust/message.svg"
+    }
+  },
+  {
+    "name": "award",
+    "category": "03-process-trust",
+    "label_lt": "Rezultatas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/03-process-trust/award.svg",
+      "bronze": "icons/bronze/03-process-trust/award.svg",
+      "ivory": "icons/ivory/03-process-trust/award.svg",
+      "ink": "icons/ink/03-process-trust/award.svg",
+      "metal": "icons/metal/03-process-trust/award.svg"
+    }
+  },
+  {
+    "name": "facebook",
+    "category": "04-social",
+    "label_lt": "Facebook",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/04-social/facebook.svg",
+      "bronze": "icons/bronze/04-social/facebook.svg",
+      "ivory": "icons/ivory/04-social/facebook.svg",
+      "ink": "icons/ink/04-social/facebook.svg",
+      "metal": "icons/metal/04-social/facebook.svg"
+    }
+  },
+  {
+    "name": "instagram",
+    "category": "04-social",
+    "label_lt": "Instagram",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/04-social/instagram.svg",
+      "bronze": "icons/bronze/04-social/instagram.svg",
+      "ivory": "icons/ivory/04-social/instagram.svg",
+      "ink": "icons/ink/04-social/instagram.svg",
+      "metal": "icons/metal/04-social/instagram.svg"
+    }
+  },
+  {
+    "name": "linkedin",
+    "category": "04-social",
+    "label_lt": "LinkedIn",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/04-social/linkedin.svg",
+      "bronze": "icons/bronze/04-social/linkedin.svg",
+      "ivory": "icons/ivory/04-social/linkedin.svg",
+      "ink": "icons/ink/04-social/linkedin.svg",
+      "metal": "icons/metal/04-social/linkedin.svg"
+    }
+  },
+  {
+    "name": "youtube",
+    "category": "04-social",
+    "label_lt": "YouTube",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/04-social/youtube.svg",
+      "bronze": "icons/bronze/04-social/youtube.svg",
+      "ivory": "icons/ivory/04-social/youtube.svg",
+      "ink": "icons/ink/04-social/youtube.svg",
+      "metal": "icons/metal/04-social/youtube.svg"
+    }
+  },
+  {
+    "name": "tiktok",
+    "category": "04-social",
+    "label_lt": "TikTok",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/04-social/tiktok.svg",
+      "bronze": "icons/bronze/04-social/tiktok.svg",
+      "ivory": "icons/ivory/04-social/tiktok.svg",
+      "ink": "icons/ink/04-social/tiktok.svg",
+      "metal": "icons/metal/04-social/tiktok.svg"
+    }
+  },
+  {
+    "name": "whatsapp",
+    "category": "04-social",
+    "label_lt": "WhatsApp",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/04-social/whatsapp.svg",
+      "bronze": "icons/bronze/04-social/whatsapp.svg",
+      "ivory": "icons/ivory/04-social/whatsapp.svg",
+      "ink": "icons/ink/04-social/whatsapp.svg",
+      "metal": "icons/metal/04-social/whatsapp.svg"
+    }
+  },
+  {
+    "name": "messenger",
+    "category": "04-social",
+    "label_lt": "Messenger",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/04-social/messenger.svg",
+      "bronze": "icons/bronze/04-social/messenger.svg",
+      "ivory": "icons/ivory/04-social/messenger.svg",
+      "ink": "icons/ink/04-social/messenger.svg",
+      "metal": "icons/metal/04-social/messenger.svg"
+    }
+  },
+  {
+    "name": "telegram",
+    "category": "04-social",
+    "label_lt": "Telegram",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/04-social/telegram.svg",
+      "bronze": "icons/bronze/04-social/telegram.svg",
+      "ivory": "icons/ivory/04-social/telegram.svg",
+      "ink": "icons/ink/04-social/telegram.svg",
+      "metal": "icons/metal/04-social/telegram.svg"
+    }
+  },
+  {
+    "name": "phone",
+    "category": "05-contact",
+    "label_lt": "Telefonas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/05-contact/phone.svg",
+      "bronze": "icons/bronze/05-contact/phone.svg",
+      "ivory": "icons/ivory/05-contact/phone.svg",
+      "ink": "icons/ink/05-contact/phone.svg",
+      "metal": "icons/metal/05-contact/phone.svg"
+    }
+  },
+  {
+    "name": "email",
+    "category": "05-contact",
+    "label_lt": "El. paštas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/05-contact/email.svg",
+      "bronze": "icons/bronze/05-contact/email.svg",
+      "ivory": "icons/ivory/05-contact/email.svg",
+      "ink": "icons/ink/05-contact/email.svg",
+      "metal": "icons/metal/05-contact/email.svg"
+    }
+  },
+  {
+    "name": "location",
+    "category": "05-contact",
+    "label_lt": "Vieta",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/05-contact/location.svg",
+      "bronze": "icons/bronze/05-contact/location.svg",
+      "ivory": "icons/ivory/05-contact/location.svg",
+      "ink": "icons/ink/05-contact/location.svg",
+      "metal": "icons/metal/05-contact/location.svg"
+    }
+  },
+  {
+    "name": "globe",
+    "category": "05-contact",
+    "label_lt": "Kalba / svetainė",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/05-contact/globe.svg",
+      "bronze": "icons/bronze/05-contact/globe.svg",
+      "ivory": "icons/ivory/05-contact/globe.svg",
+      "ink": "icons/ink/05-contact/globe.svg",
+      "metal": "icons/metal/05-contact/globe.svg"
+    }
+  },
+  {
+    "name": "send",
+    "category": "05-contact",
+    "label_lt": "Siųsti",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/05-contact/send.svg",
+      "bronze": "icons/bronze/05-contact/send.svg",
+      "ivory": "icons/ivory/05-contact/send.svg",
+      "ink": "icons/ink/05-contact/send.svg",
+      "metal": "icons/metal/05-contact/send.svg"
+    }
+  },
+  {
+    "name": "map",
+    "category": "05-contact",
+    "label_lt": "Žemėlapis",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/05-contact/map.svg",
+      "bronze": "icons/bronze/05-contact/map.svg",
+      "ivory": "icons/ivory/05-contact/map.svg",
+      "ink": "icons/ink/05-contact/map.svg",
+      "metal": "icons/metal/05-contact/map.svg"
+    }
+  },
+  {
+    "name": "copy",
+    "category": "05-contact",
+    "label_lt": "Kopijuoti",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/05-contact/copy.svg",
+      "bronze": "icons/bronze/05-contact/copy.svg",
+      "ivory": "icons/ivory/05-contact/copy.svg",
+      "ink": "icons/ink/05-contact/copy.svg",
+      "metal": "icons/metal/05-contact/copy.svg"
+    }
+  },
+  {
+    "name": "link",
+    "category": "05-contact",
+    "label_lt": "Nuoroda",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/05-contact/link.svg",
+      "bronze": "icons/bronze/05-contact/link.svg",
+      "ivory": "icons/ivory/05-contact/link.svg",
+      "ink": "icons/ink/05-contact/link.svg",
+      "metal": "icons/metal/05-contact/link.svg"
+    }
+  },
+  {
+    "name": "arrow-right",
+    "category": "06-navigation",
+    "label_lt": "Rodyklė dešinėn",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/arrow-right.svg",
+      "bronze": "icons/bronze/06-navigation/arrow-right.svg",
+      "ivory": "icons/ivory/06-navigation/arrow-right.svg",
+      "ink": "icons/ink/06-navigation/arrow-right.svg",
+      "metal": "icons/metal/06-navigation/arrow-right.svg"
+    }
+  },
+  {
+    "name": "arrow-left",
+    "category": "06-navigation",
+    "label_lt": "Rodyklė kairėn",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/arrow-left.svg",
+      "bronze": "icons/bronze/06-navigation/arrow-left.svg",
+      "ivory": "icons/ivory/06-navigation/arrow-left.svg",
+      "ink": "icons/ink/06-navigation/arrow-left.svg",
+      "metal": "icons/metal/06-navigation/arrow-left.svg"
+    }
+  },
+  {
+    "name": "arrow-up",
+    "category": "06-navigation",
+    "label_lt": "Rodyklė aukštyn",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/arrow-up.svg",
+      "bronze": "icons/bronze/06-navigation/arrow-up.svg",
+      "ivory": "icons/ivory/06-navigation/arrow-up.svg",
+      "ink": "icons/ink/06-navigation/arrow-up.svg",
+      "metal": "icons/metal/06-navigation/arrow-up.svg"
+    }
+  },
+  {
+    "name": "arrow-down",
+    "category": "06-navigation",
+    "label_lt": "Rodyklė žemyn",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/arrow-down.svg",
+      "bronze": "icons/bronze/06-navigation/arrow-down.svg",
+      "ivory": "icons/ivory/06-navigation/arrow-down.svg",
+      "ink": "icons/ink/06-navigation/arrow-down.svg",
+      "metal": "icons/metal/06-navigation/arrow-down.svg"
+    }
+  },
+  {
+    "name": "arrow-up-right",
+    "category": "06-navigation",
+    "label_lt": "Išorinė nuoroda",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/arrow-up-right.svg",
+      "bronze": "icons/bronze/06-navigation/arrow-up-right.svg",
+      "ivory": "icons/ivory/06-navigation/arrow-up-right.svg",
+      "ink": "icons/ink/06-navigation/arrow-up-right.svg",
+      "metal": "icons/metal/06-navigation/arrow-up-right.svg"
+    }
+  },
+  {
+    "name": "chevron-left",
+    "category": "06-navigation",
+    "label_lt": "Ankstesnis",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/chevron-left.svg",
+      "bronze": "icons/bronze/06-navigation/chevron-left.svg",
+      "ivory": "icons/ivory/06-navigation/chevron-left.svg",
+      "ink": "icons/ink/06-navigation/chevron-left.svg",
+      "metal": "icons/metal/06-navigation/chevron-left.svg"
+    }
+  },
+  {
+    "name": "chevron-right",
+    "category": "06-navigation",
+    "label_lt": "Kitas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/chevron-right.svg",
+      "bronze": "icons/bronze/06-navigation/chevron-right.svg",
+      "ivory": "icons/ivory/06-navigation/chevron-right.svg",
+      "ink": "icons/ink/06-navigation/chevron-right.svg",
+      "metal": "icons/metal/06-navigation/chevron-right.svg"
+    }
+  },
+  {
+    "name": "chevron-up",
+    "category": "06-navigation",
+    "label_lt": "Išskleisti aukštyn",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/chevron-up.svg",
+      "bronze": "icons/bronze/06-navigation/chevron-up.svg",
+      "ivory": "icons/ivory/06-navigation/chevron-up.svg",
+      "ink": "icons/ink/06-navigation/chevron-up.svg",
+      "metal": "icons/metal/06-navigation/chevron-up.svg"
+    }
+  },
+  {
+    "name": "chevron-down",
+    "category": "06-navigation",
+    "label_lt": "Išskleisti žemyn",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/chevron-down.svg",
+      "bronze": "icons/bronze/06-navigation/chevron-down.svg",
+      "ivory": "icons/ivory/06-navigation/chevron-down.svg",
+      "ink": "icons/ink/06-navigation/chevron-down.svg",
+      "metal": "icons/metal/06-navigation/chevron-down.svg"
+    }
+  },
+  {
+    "name": "chevrons-left",
+    "category": "06-navigation",
+    "label_lt": "Atgal",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/chevrons-left.svg",
+      "bronze": "icons/bronze/06-navigation/chevrons-left.svg",
+      "ivory": "icons/ivory/06-navigation/chevrons-left.svg",
+      "ink": "icons/ink/06-navigation/chevrons-left.svg",
+      "metal": "icons/metal/06-navigation/chevrons-left.svg"
+    }
+  },
+  {
+    "name": "chevrons-right",
+    "category": "06-navigation",
+    "label_lt": "Pirmyn",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/chevrons-right.svg",
+      "bronze": "icons/bronze/06-navigation/chevrons-right.svg",
+      "ivory": "icons/ivory/06-navigation/chevrons-right.svg",
+      "ink": "icons/ink/06-navigation/chevrons-right.svg",
+      "metal": "icons/metal/06-navigation/chevrons-right.svg"
+    }
+  },
+  {
+    "name": "menu",
+    "category": "06-navigation",
+    "label_lt": "Meniu",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/menu.svg",
+      "bronze": "icons/bronze/06-navigation/menu.svg",
+      "ivory": "icons/ivory/06-navigation/menu.svg",
+      "ink": "icons/ink/06-navigation/menu.svg",
+      "metal": "icons/metal/06-navigation/menu.svg"
+    }
+  },
+  {
+    "name": "close",
+    "category": "06-navigation",
+    "label_lt": "Uždaryti",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/close.svg",
+      "bronze": "icons/bronze/06-navigation/close.svg",
+      "ivory": "icons/ivory/06-navigation/close.svg",
+      "ink": "icons/ink/06-navigation/close.svg",
+      "metal": "icons/metal/06-navigation/close.svg"
+    }
+  },
+  {
+    "name": "plus",
+    "category": "06-navigation",
+    "label_lt": "Pridėti",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/plus.svg",
+      "bronze": "icons/bronze/06-navigation/plus.svg",
+      "ivory": "icons/ivory/06-navigation/plus.svg",
+      "ink": "icons/ink/06-navigation/plus.svg",
+      "metal": "icons/metal/06-navigation/plus.svg"
+    }
+  },
+  {
+    "name": "minus",
+    "category": "06-navigation",
+    "label_lt": "Sumažinti",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/minus.svg",
+      "bronze": "icons/bronze/06-navigation/minus.svg",
+      "ivory": "icons/ivory/06-navigation/minus.svg",
+      "ink": "icons/ink/06-navigation/minus.svg",
+      "metal": "icons/metal/06-navigation/minus.svg"
+    }
+  },
+  {
+    "name": "external",
+    "category": "06-navigation",
+    "label_lt": "Atidaryti išorėje",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/external.svg",
+      "bronze": "icons/bronze/06-navigation/external.svg",
+      "ivory": "icons/ivory/06-navigation/external.svg",
+      "ink": "icons/ink/06-navigation/external.svg",
+      "metal": "icons/metal/06-navigation/external.svg"
+    }
+  },
+  {
+    "name": "fullscreen",
+    "category": "06-navigation",
+    "label_lt": "Visas ekranas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/fullscreen.svg",
+      "bronze": "icons/bronze/06-navigation/fullscreen.svg",
+      "ivory": "icons/ivory/06-navigation/fullscreen.svg",
+      "ink": "icons/ink/06-navigation/fullscreen.svg",
+      "metal": "icons/metal/06-navigation/fullscreen.svg"
+    }
+  },
+  {
+    "name": "collapse",
+    "category": "06-navigation",
+    "label_lt": "Sumažinti ekraną",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/collapse.svg",
+      "bronze": "icons/bronze/06-navigation/collapse.svg",
+      "ivory": "icons/ivory/06-navigation/collapse.svg",
+      "ink": "icons/ink/06-navigation/collapse.svg",
+      "metal": "icons/metal/06-navigation/collapse.svg"
+    }
+  },
+  {
+    "name": "search",
+    "category": "06-navigation",
+    "label_lt": "Paieška",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/search.svg",
+      "bronze": "icons/bronze/06-navigation/search.svg",
+      "ivory": "icons/ivory/06-navigation/search.svg",
+      "ink": "icons/ink/06-navigation/search.svg",
+      "metal": "icons/metal/06-navigation/search.svg"
+    }
+  },
+  {
+    "name": "scroll",
+    "category": "06-navigation",
+    "label_lt": "Slinkti žemyn",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/06-navigation/scroll.svg",
+      "bronze": "icons/bronze/06-navigation/scroll.svg",
+      "ivory": "icons/ivory/06-navigation/scroll.svg",
+      "ink": "icons/ink/06-navigation/scroll.svg",
+      "metal": "icons/metal/06-navigation/scroll.svg"
+    }
+  },
+  {
+    "name": "info",
+    "category": "07-status",
+    "label_lt": "Informacija",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/07-status/info.svg",
+      "bronze": "icons/bronze/07-status/info.svg",
+      "ivory": "icons/ivory/07-status/info.svg",
+      "ink": "icons/ink/07-status/info.svg",
+      "metal": "icons/metal/07-status/info.svg"
+    }
+  },
+  {
+    "name": "help",
+    "category": "07-status",
+    "label_lt": "Pagalba",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/07-status/help.svg",
+      "bronze": "icons/bronze/07-status/help.svg",
+      "ivory": "icons/ivory/07-status/help.svg",
+      "ink": "icons/ink/07-status/help.svg",
+      "metal": "icons/metal/07-status/help.svg"
+    }
+  },
+  {
+    "name": "alert",
+    "category": "07-status",
+    "label_lt": "Dėmesio",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/07-status/alert.svg",
+      "bronze": "icons/bronze/07-status/alert.svg",
+      "ivory": "icons/ivory/07-status/alert.svg",
+      "ink": "icons/ink/07-status/alert.svg",
+      "metal": "icons/metal/07-status/alert.svg"
+    }
+  },
+  {
+    "name": "check",
+    "category": "07-status",
+    "label_lt": "Patvirtinti",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/07-status/check.svg",
+      "bronze": "icons/bronze/07-status/check.svg",
+      "ivory": "icons/ivory/07-status/check.svg",
+      "ink": "icons/ink/07-status/check.svg",
+      "metal": "icons/metal/07-status/check.svg"
+    }
+  },
+  {
+    "name": "success",
+    "category": "07-status",
+    "label_lt": "Pavyko",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/07-status/success.svg",
+      "bronze": "icons/bronze/07-status/success.svg",
+      "ivory": "icons/ivory/07-status/success.svg",
+      "ink": "icons/ink/07-status/success.svg",
+      "metal": "icons/metal/07-status/success.svg"
+    }
+  },
+  {
+    "name": "error",
+    "category": "07-status",
+    "label_lt": "Klaida",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/07-status/error.svg",
+      "bronze": "icons/bronze/07-status/error.svg",
+      "ivory": "icons/ivory/07-status/error.svg",
+      "ink": "icons/ink/07-status/error.svg",
+      "metal": "icons/metal/07-status/error.svg"
+    }
+  },
+  {
+    "name": "warning",
+    "category": "07-status",
+    "label_lt": "Įspėjimas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/07-status/warning.svg",
+      "bronze": "icons/bronze/07-status/warning.svg",
+      "ivory": "icons/ivory/07-status/warning.svg",
+      "ink": "icons/ink/07-status/warning.svg",
+      "metal": "icons/metal/07-status/warning.svg"
+    }
+  },
+  {
+    "name": "lock",
+    "category": "07-status",
+    "label_lt": "Privatumas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/07-status/lock.svg",
+      "bronze": "icons/bronze/07-status/lock.svg",
+      "ivory": "icons/ivory/07-status/lock.svg",
+      "ink": "icons/ink/07-status/lock.svg",
+      "metal": "icons/metal/07-status/lock.svg"
+    }
+  },
+  {
+    "name": "loading",
+    "category": "07-status",
+    "label_lt": "Kraunama",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/07-status/loading.svg",
+      "bronze": "icons/bronze/07-status/loading.svg",
+      "ivory": "icons/ivory/07-status/loading.svg",
+      "ink": "icons/ink/07-status/loading.svg",
+      "metal": "icons/metal/07-status/loading.svg"
+    }
+  },
+  {
+    "name": "cookie",
+    "category": "07-status",
+    "label_lt": "Slapukai",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/07-status/cookie.svg",
+      "bronze": "icons/bronze/07-status/cookie.svg",
+      "ivory": "icons/ivory/07-status/cookie.svg",
+      "ink": "icons/ink/07-status/cookie.svg",
+      "metal": "icons/metal/07-status/cookie.svg"
+    }
+  },
+  {
+    "name": "document",
+    "category": "08-media-documents",
+    "label_lt": "Dokumentas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/08-media-documents/document.svg",
+      "bronze": "icons/bronze/08-media-documents/document.svg",
+      "ivory": "icons/ivory/08-media-documents/document.svg",
+      "ink": "icons/ink/08-media-documents/document.svg",
+      "metal": "icons/metal/08-media-documents/document.svg"
+    }
+  },
+  {
+    "name": "pdf",
+    "category": "08-media-documents",
+    "label_lt": "PDF dokumentas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/08-media-documents/pdf.svg",
+      "bronze": "icons/bronze/08-media-documents/pdf.svg",
+      "ivory": "icons/ivory/08-media-documents/pdf.svg",
+      "ink": "icons/ink/08-media-documents/pdf.svg",
+      "metal": "icons/metal/08-media-documents/pdf.svg"
+    }
+  },
+  {
+    "name": "image",
+    "category": "08-media-documents",
+    "label_lt": "Nuotrauka",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/08-media-documents/image.svg",
+      "bronze": "icons/bronze/08-media-documents/image.svg",
+      "ivory": "icons/ivory/08-media-documents/image.svg",
+      "ink": "icons/ink/08-media-documents/image.svg",
+      "metal": "icons/metal/08-media-documents/image.svg"
+    }
+  },
+  {
+    "name": "gallery",
+    "category": "08-media-documents",
+    "label_lt": "Galerija",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/08-media-documents/gallery.svg",
+      "bronze": "icons/bronze/08-media-documents/gallery.svg",
+      "ivory": "icons/ivory/08-media-documents/gallery.svg",
+      "ink": "icons/ink/08-media-documents/gallery.svg",
+      "metal": "icons/metal/08-media-documents/gallery.svg"
+    }
+  },
+  {
+    "name": "download",
+    "category": "08-media-documents",
+    "label_lt": "Atsisiųsti",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/08-media-documents/download.svg",
+      "bronze": "icons/bronze/08-media-documents/download.svg",
+      "ivory": "icons/ivory/08-media-documents/download.svg",
+      "ink": "icons/ink/08-media-documents/download.svg",
+      "metal": "icons/metal/08-media-documents/download.svg"
+    }
+  },
+  {
+    "name": "upload",
+    "category": "08-media-documents",
+    "label_lt": "Įkelti",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/08-media-documents/upload.svg",
+      "bronze": "icons/bronze/08-media-documents/upload.svg",
+      "ivory": "icons/ivory/08-media-documents/upload.svg",
+      "ink": "icons/ink/08-media-documents/upload.svg",
+      "metal": "icons/metal/08-media-documents/upload.svg"
+    }
+  },
+  {
+    "name": "print",
+    "category": "08-media-documents",
+    "label_lt": "Spausdinti",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/08-media-documents/print.svg",
+      "bronze": "icons/bronze/08-media-documents/print.svg",
+      "ivory": "icons/ivory/08-media-documents/print.svg",
+      "ink": "icons/ink/08-media-documents/print.svg",
+      "metal": "icons/metal/08-media-documents/print.svg"
+    }
+  },
+  {
+    "name": "play",
+    "category": "08-media-documents",
+    "label_lt": "Paleisti",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/08-media-documents/play.svg",
+      "bronze": "icons/bronze/08-media-documents/play.svg",
+      "ivory": "icons/ivory/08-media-documents/play.svg",
+      "ink": "icons/ink/08-media-documents/play.svg",
+      "metal": "icons/metal/08-media-documents/play.svg"
+    }
+  },
+  {
+    "name": "pause",
+    "category": "08-media-documents",
+    "label_lt": "Pristabdyti",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/08-media-documents/pause.svg",
+      "bronze": "icons/bronze/08-media-documents/pause.svg",
+      "ivory": "icons/ivory/08-media-documents/pause.svg",
+      "ink": "icons/ink/08-media-documents/pause.svg",
+      "metal": "icons/metal/08-media-documents/pause.svg"
+    }
+  },
+  {
+    "name": "replay",
+    "category": "08-media-documents",
+    "label_lt": "Kartoti animaciją",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/08-media-documents/replay.svg",
+      "bronze": "icons/bronze/08-media-documents/replay.svg",
+      "ivory": "icons/ivory/08-media-documents/replay.svg",
+      "ink": "icons/ink/08-media-documents/replay.svg",
+      "metal": "icons/metal/08-media-documents/replay.svg"
+    }
+  },
+  {
+    "name": "skip",
+    "category": "08-media-documents",
+    "label_lt": "Praleisti animaciją",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/08-media-documents/skip.svg",
+      "bronze": "icons/bronze/08-media-documents/skip.svg",
+      "ivory": "icons/ivory/08-media-documents/skip.svg",
+      "ink": "icons/ink/08-media-documents/skip.svg",
+      "metal": "icons/metal/08-media-documents/skip.svg"
+    }
+  },
+  {
+    "name": "compare",
+    "category": "08-media-documents",
+    "label_lt": "Prieš ir po",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/08-media-documents/compare.svg",
+      "bronze": "icons/bronze/08-media-documents/compare.svg",
+      "ivory": "icons/ivory/08-media-documents/compare.svg",
+      "ink": "icons/ink/08-media-documents/compare.svg",
+      "metal": "icons/metal/08-media-documents/compare.svg"
+    }
+  },
+  {
+    "name": "zoom-in",
+    "category": "08-media-documents",
+    "label_lt": "Padidinti",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/08-media-documents/zoom-in.svg",
+      "bronze": "icons/bronze/08-media-documents/zoom-in.svg",
+      "ivory": "icons/ivory/08-media-documents/zoom-in.svg",
+      "ink": "icons/ink/08-media-documents/zoom-in.svg",
+      "metal": "icons/metal/08-media-documents/zoom-in.svg"
+    }
+  },
+  {
+    "name": "corner-frame",
+    "category": "09-decorative",
+    "label_lt": "Architektūrinis kampas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/09-decorative/corner-frame.svg",
+      "bronze": "icons/bronze/09-decorative/corner-frame.svg",
+      "ivory": "icons/ivory/09-decorative/corner-frame.svg",
+      "ink": "icons/ink/09-decorative/corner-frame.svg",
+      "metal": "icons/metal/09-decorative/corner-frame.svg"
+    }
+  },
+  {
+    "name": "monolith-lines",
+    "category": "09-decorative",
+    "label_lt": "Geometrinis akcentas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/09-decorative/monolith-lines.svg",
+      "bronze": "icons/bronze/09-decorative/monolith-lines.svg",
+      "ivory": "icons/ivory/09-decorative/monolith-lines.svg",
+      "ink": "icons/ink/09-decorative/monolith-lines.svg",
+      "metal": "icons/metal/09-decorative/monolith-lines.svg"
+    }
+  },
+  {
+    "name": "spark",
+    "category": "09-decorative",
+    "label_lt": "Šviesos akcentas",
+    "viewBox": "0 0 24 24",
+    "files": {
+      "current": "icons/current/09-decorative/spark.svg",
+      "bronze": "icons/bronze/09-decorative/spark.svg",
+      "ivory": "icons/ivory/09-decorative/spark.svg",
+      "ink": "icons/ink/09-decorative/spark.svg",
+      "metal": "icons/metal/09-decorative/spark.svg"
+    }
+  }
+]

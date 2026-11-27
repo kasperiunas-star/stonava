@@ -1,0 +1,21 @@
+﻿id,category,width,height,source,description_lt,web_path
+01-hero-family-home,hero,1672,941,a_high_resolution_cinematic_exterior_architectura.png,"Šeimos namas vakare – pagrindinis HERO, pastatas dešinėje",web/hero/01-hero-family-home.webp
+02-hero-compact-home,hero,1672,941,a_photorealistic_exterior_architectural_scene_at_d.png,Kompaktiškas vienaukštis namas – alternatyvus HERO,web/hero/02-hero-compact-home.webp
+03-masonry-and-roof-frame,statyba,1672,941,a_crisp_photorealistic_outdoor_construction_site.png,"Mūrinis namas statybos metu, stogo gegnės",web/statyba/03-masonry-and-roof-frame.webp
+04-facade-renovation,statyba,1672,941,a_crisp_realistic_exterior_architectural_photo_cg.png,Fasado šiltinimo ir renovacijos darbai,web/statyba/04-facade-renovation.webp
+05-roof-installation,statyba,1672,941,a_realistic_high_detail_outdoor_construction_scen.png,Čerpių montavimas ant stogo,web/statyba/05-roof-installation.webp
+06-concrete-construction,statyba,1672,941,a_highly_detailed_cinematic_photorealistic_const.png,Didesnio pastato gelžbetonio konstrukcijos,web/statyba/06-concrete-construction.webp
+07-clinker-cladding,darbu-procesai,1672,941,a_realistic_high_detail_construction_scene_outsid.png,Klinkerio apdailos darbai,web/darbu-procesai/07-clinker-cladding.webp
+08-floor-tiles,darbu-procesai,1672,941,a_realistic_high_detail_indoor_renovation_scene_s.png,Grindų plytelių klojimas,web/darbu-procesai/08-floor-tiles.webp
+09-laminate-installation,darbu-procesai,1672,941,a_crisp_realistic_high_detail_interior_renovatio.png,Laminato grindų montavimas,web/darbu-procesai/09-laminate-installation.webp
+10-clinker-insulation,darbu-procesai,1672,941,a_crisp_realistic_construction_site_exterior_scen.png,"Fasado apdaila, klinkeris ir šiltinimas – alternatyva",web/darbu-procesai/10-clinker-insulation.webp
+11-apartment-before,remontas,1672,941,a_wide_static_interior_shot_of_an_empty_run_down.png,Senas buto kambarys prieš remontą – atskira iliustracija,web/remontas/11-apartment-before.webp
+12-apartment-work-in-progress,remontas,1672,941,a_photorealistic_wide_angle_interior_of_an_apartme.png,"Buto remontas: sienos, gipskartonis ir grindys",web/remontas/12-apartment-work-in-progress.webp
+13-bathroom-before,remontas,1536,1024,a_realistic_slightly_worn_bathroom_interior_scene.png,Sena vonia prieš remontą – atskira iliustracija,web/remontas/13-bathroom-before.webp
+14-commercial-renovation,remontas,1672,941,a_cinematic_photorealistic_wide_angle_interior_of.png,"Komercinių patalpų renovacija – prabangesnė iliustracija, tik rezervui",web/remontas/14-commercial-renovation.webp
+15-apartment-living-room,apdaila,1672,941,a_wide_photorealistic_modern_living_room_interior.png,Atnaujinta buto svetainė,web/apdaila/15-apartment-living-room.webp
+16-kitchen-charcoal,apdaila,1672,941,a_high_resolution_photorealistic_modern_kitchen_i.png,"Virtuvė: antracitas, medis, šilta šviesa",web/apdaila/16-kitchen-charcoal.webp
+17-kitchen-warm-neutral,apdaila,1672,941,a_photorealistic_modern_warm_lit_kitchen_interio.png,Virtuvė: neutralūs matiniai paviršiai,web/apdaila/17-kitchen-warm-neutral.webp
+18-bathroom-shower,apdaila,1672,941,a_photorealistic_high_resolution_modern_bathroom.png,Vonios kambarys su dušu,web/apdaila/18-bathroom-shower.webp
+19-bathroom-bathtub,apdaila,1448,1086,a_realistic_photo_of_a_modern_renovated_bathroom_t.png,"Atnaujinta vonia su vonia po langu – panašus planas į 13, bet nesutampa tiksliai",web/apdaila/19-bathroom-bathtub.webp
+20-living-room-wood-stone,apdaila,1672,941,a_wide_high_resolution_photorealistic_interior_o.png,"Interjeras su medžio ir akmens akcentais – rezervinis, šiek tiek prabangesnis",web/apdaila/20-living-room-wood-stone.webp
