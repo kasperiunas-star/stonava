@@ -2,6 +2,7 @@ import { SECTION_IDS } from '../config/sections';
 import { useI18n } from '../i18n';
 import { ABOUT_IMAGE, SERVICE_IMAGES, WORK_IMAGES } from '../config/media';
 import { Icon, type IconName } from '../components/Icon';
+import { ProcessIllustration } from '../components/ProcessIllustration';
 
 const srcset = (base: string) => `${base}-800.webp 800w, ${base}-1200.webp 1200w`;
 
@@ -135,9 +136,12 @@ export function Process() {
   return (
     <section className="section process" id={SECTION_IDS.process} aria-labelledby="process-title">
       <div className="container">
-        <header className="section-head">
-          <p className="eyebrow">{t.process.eyebrow}</p>
-          <h2 id="process-title">{t.process.title}</h2>
+        <header className="section-head process__head-row">
+          <div>
+            <p className="eyebrow">{t.process.eyebrow}</p>
+            <h2 id="process-title">{t.process.title}</h2>
+          </div>
+          <ProcessIllustration />
         </header>
         <ol className="process__list">
           {t.process.steps.map((s, i) => (
