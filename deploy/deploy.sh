@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# STONAVA production deploy (static Vite build → Hostinger). Run from the repo root in Git Bash:
+#   bash deploy/deploy.sh            # build + upload
+#   FORCE_CANONICAL=true bash deploy/deploy.sh   # once SSL covers stonava.lt + www.stonava.lt
+# Uploads ONLY dist/. Previous public_html is archived to private/backups/releases/ first.
+set -euo pipefail
+
+KEY="${STONAVA_SSH_KEY:-$HOME/.ssh/stonava_hostinger}"
+REMOTE="u589880835@92.112.182.80"
+PORT=65002
+SITE="domains/stonava.lt"
+SSH=(ssh -i "$KEY" -o IdentitiesOnly=yes -o BatchMode=yes -p "$PORT" "$REMOTE")
+
+[ -z "$(git status --porcelain)" ] || { echo "Working tree not clean — commit first."; exit 1; }
+COMMIT=$(git rev-parse --short HEAD)
+VERSION=$(node -p "require('./package.json').version")
+STAMP=$(date -u +%Y%m%d-%H%M%S)
+
+export VITE_SITE_URL=https://www.stonava.lt VITE_ALLOW_INDEXING=true VITE_FORCE_CANONICAL="${FORCE_CANONICAL:-false}"
+npm run build
+grep -rlq "localhost\|example\.com" dist && { echo "dev URL found in dist"; exit 1; }
+printf '{"version":"%s","commit":"%s","built":"%s","canonicalRedirect":%s}\n' "$VERSION" "$COMMIT" "$STAMP" "$VITE_FORCE_CANONICAL" > dist/version.json
+
+"${SSH[@]}" "set -e; umask 077; mkdir -p $SITE/private/backups/releases; \
+  tar -czf $SITE/private/backups/releases/public_html-$STAMP.tgz -C $SITE public_html; \
+  ls -1t $SITE/private/backups/releases/*.tgz | tail -n +6 | xargs -r rm -f"
+tar -czf - -C dist . | "${SSH[@]}" "set -e; T=\$(mktemp -d $SITE/private/upload.XXXX); tar -xzf - -C \$T; \
+  find \$T -type d -exec chmod 755 {} +; find \$T -type f -exec chmod 644 {} +; \
+  rm -rf $SITE/public_html.old; mv $SITE/public_html $SITE/public_html.old; mv \$T $SITE/public_html; chmod 755 $SITE/public_html; \
+  rm -rf $SITE/public_html.old"
+echo "deployed v$VERSION ($COMMIT) at $STAMP, canonical redirect: $VITE_FORCE_CANONICAL"
