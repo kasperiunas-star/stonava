@@ -108,6 +108,8 @@ const lt = {
       phone: 'Telefonas',
       email: 'El. paštas',
       company: 'Įmonė',
+      code: 'Įm. k.',
+      vat: 'PVM k.',
       pending: 'Netrukus',
     },
     form: {
@@ -119,6 +121,8 @@ const lt = {
       message: 'Trumpai apie projektą',
       messageHint: 'Kas, kur, apytikslė apimtis ir pageidaujami terminai',
       submit: 'Siųsti užklausą',
+      submitMail: 'Paruošti el. laišką',
+      mailSubject: 'Užklausa iš stonava.lt',
       sending: 'Siunčiama…',
       required: 'Privalomas laukas',
       privacy: 'Pateiktus duomenis naudosime tik atsakydami į šią užklausą.',
@@ -131,6 +135,8 @@ const lt = {
       status: {
         success: 'Ačiū! Užklausa išsiųsta. Susisieksime artimiausiu metu.',
         error: 'Nepavyko išsiųsti užklausos. Bandykite dar kartą vėliau.',
+        mailto:
+          'Atidarėme jūsų el. pašto programą su paruoštu laišku – belieka jį išsiųsti. Jei programa neatsidarė, rašykite adresu info@stonava.lt arba skambinkite.',
         notConfigured:
           'Užklausų siuntimas dar neprijungtas, todėl jūsų žinutė niekur neišsiųsta ir neišsaugota. Forma veiks paskelbus svetainę.',
       },
@@ -142,7 +148,7 @@ const lt = {
     companyTitle: 'Įmonė',
     privacyTitle: 'Privatumas',
     privacy:
-      'Svetainėje nenaudojami stebėjimo ar reklaminiai slapukai. Išsami privatumo informacija bus paskelbta prieš svetainės paleidimą.',
+      'Svetainėje nenaudojami slapukai, analitika ar reklaminiai sekikliai. Duomenų valdytojas – UAB STONAVA. Jūsų užklausoje pateiktus duomenis naudojame tik atsakydami į ją; klausimus dėl duomenų siųskite info@stonava.lt.',
     rights: 'Visos teisės saugomos.',
     illustrations: 'Svetainės nuotraukos yra iliustracijos, ne atliktų STONAVA darbų nuotraukos.',
   },

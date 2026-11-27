@@ -28,7 +28,8 @@ export function Footer() {
           <h2 className="site-footer__title">{t.footer.companyTitle}</h2>
           <p>
             {c.legalName}
-            {c.companyCode && <><br />{c.companyCode}</>}
+            {c.companyCode && <><br />{t.contact.details.code} {c.companyCode}</>}
+            {c.vatCode && <><br />{t.contact.details.vat} {c.vatCode}</>}
             {c.phone && <><br /><a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a></>}
             {c.email && <><br /><a href={`mailto:${c.email}`}>{c.email}</a></>}
           </p>

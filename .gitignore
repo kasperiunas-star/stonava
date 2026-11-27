@@ -17,3 +17,4 @@ tools/shots/
 design/photos-v1.5/*.png
 design/brand-v1.4/qa/*.png
 *.tsbuildinfo
+backups/

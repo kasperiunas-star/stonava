@@ -1,11 +1,8 @@
 /**
  * Central site configuration.
  *
- * Company facts are intentionally `null` until the owner confirms them
- * (see docs/COMPANY-INFORMATION.md and docs/OWNER-BACKLOG.md). Public registers list a
- * "UAB STONAVA" whose activity is car parking/storage, so registry data is NOT copied here
- * until the owner confirms which legal entity operates this website. Components render a clearly marked placeholder
- * for null values and structured data omits them. Never fill these with guesses.
+ * Company facts: only values verified in public registers and confirmed by the owner
+ * (docs/COMPANY-INFORMATION.md). null = not published. Never fill these with guesses.
  */
 export type Lang = 'lt' | 'en' | 'ru';
 
@@ -16,7 +13,7 @@ const env = import.meta.env;
 
 export const site = {
   /** Production origin, no trailing slash. Set VITE_SITE_URL at build time. */
-  url: (env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://www.example.com',
+  url: (env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://www.stonava.lt',
   /** Only the owner-approved production build may be indexed. */
   allowIndexing: env.VITE_ALLOW_INDEXING === 'true',
   /** JSON POST endpoint for the inquiry form. Empty → form reports "not connected". */
@@ -25,11 +22,11 @@ export const site = {
   company: {
     legalName: 'UAB STONAVA',
     brandName: 'STONAVA',
-    // ---- awaiting owner confirmation ----
-    phone: null as string | null,
-    email: null as string | null,
-    companyCode: null as string | null,
-    vatCode: null as string | null,
+    // verified 2026-11-27: rekvizitai.vz.lt/imone/uab_stonava (owner-provided source)
+    phone: '+370 640 15551' as string | null,
+    email: 'info@stonava.lt' as string | null, // owner-provided 2026-11-27 (mailbox at IV)
+    companyCode: '122040728' as string | null,
+    vatCode: 'LT220407219' as string | null,
   },
 } as const;
 

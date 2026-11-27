@@ -7,7 +7,7 @@ import { useI18n } from '../i18n';
 type Field = 'name' | 'contact' | 'message';
 type Values = { name: string; contact: string; service: string; message: string; website: string };
 type Errors = Partial<Record<Field, string>>;
-type Status = 'idle' | 'sending' | 'success' | 'error' | 'not-configured';
+type Status = 'idle' | 'sending' | 'success' | 'error' | 'not-configured' | 'mailto';
 
 const EMPTY: Values = { name: '', contact: '', service: '', message: '', website: '' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -51,7 +51,15 @@ export function Contact() {
     }
     if (values.website) return; // honeypot: silently ignore bots
     if (!site.formEndpoint) {
-      // No delivery backend configured: say so honestly, never simulate success.
+      // No delivery backend: hand the enquiry to the visitor's own e-mail app (never simulate sending).
+      if (site.company.email) {
+        const service = t.services.items.find((s) => s.id === values.service)?.title ?? (values.service ? f.serviceOther : f.serviceAny);
+        const body = [`${f.name}: ${values.name.trim()}`, `${f.contact}: ${values.contact.trim()}`, `${f.service}: ${service}`, '', values.message.trim()].join('\n');
+        window.location.href = `mailto:${site.company.email}?subject=${encodeURIComponent(f.mailSubject)}&body=${encodeURIComponent(body)}`;
+        setStatus('mailto');
+        requestAnimationFrame(() => statusRef.current?.focus());
+        return;
+      }
       setStatus('not-configured');
       requestAnimationFrame(() => statusRef.current?.focus());
       return;
@@ -89,7 +97,7 @@ export function Contact() {
   const details: { icon: IconName; label: string; value: string | null; href?: string }[] = [
     { icon: 'phone', label: d.phone, value: c.phone, href: c.phone ? `tel:${c.phone.replace(/\s/g, '')}` : undefined },
     { icon: 'email', label: d.email, value: c.email, href: c.email ? `mailto:${c.email}` : undefined },
-    { icon: 'document', label: d.company, value: c.companyCode ? `${c.legalName}, ${c.companyCode}` : c.legalName },
+    { icon: 'document', label: d.company, value: [c.legalName, c.companyCode && `${d.code} ${c.companyCode}`, c.vatCode && `${d.vat} ${c.vatCode}`].filter(Boolean).join(' · ') },
   ];
   const errorCount = Object.keys(errors).length;
 
@@ -180,7 +188,7 @@ export function Contact() {
 
           <div className="form__actions">
             <button className="btn btn--primary" type="submit" disabled={status === 'sending'} aria-busy={status === 'sending'}>
-              {status === 'sending' ? f.sending : f.submit}
+              {status === 'sending' ? f.sending : site.formEndpoint || !site.company.email ? f.submit : f.submitMail}
               <Icon name="arrow-right" />
             </button>
             <p className="form__note">
@@ -192,7 +200,7 @@ export function Contact() {
             {status !== 'idle' && status !== 'sending' && (
               <div className={`form__status form__status--${status}`} tabIndex={-1} ref={statusRef}>
                 <Icon name={status === 'success' ? 'check' : status === 'error' ? 'alert' : 'info'} size={18} />
-                <span>{status === 'success' ? f.status.success : status === 'error' ? f.status.error : f.status.notConfigured}</span>
+                <span>{status === 'success' ? f.status.success : status === 'error' ? f.status.error : status === 'mailto' ? f.status.mailto : f.status.notConfigured}</span>
               </div>
             )}
           </div>

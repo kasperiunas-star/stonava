@@ -48,6 +48,7 @@ function structuredData(lang: Lang) {
     url: site.url + langPath(lang),
     logo: `${site.url}/brand/stonava-mark-512.png`,
   };
+  if (c.vatCode) org.vatID = c.vatCode;
   if (c.email) org.email = c.email;
   if (c.phone) org.telephone = c.phone;
   return org;

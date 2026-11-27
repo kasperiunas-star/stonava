@@ -191,7 +191,7 @@ if (mode === 'checks') {
     await page.locator('form button[type=submit]').click();
     await page.waitForTimeout(300);
     const status = await page.locator('.form__status').getAttribute('class').catch(() => '');
-    log(/not-configured/.test(status || ''), 'form without endpoint reports "not connected" (no fake success)', status);
+    log(/not-configured|mailto/.test(status || ''), 'form without endpoint: mailto hand-off or "not connected" (no fake success)', status);
     log(page.errors.length === 0, 'checks console/network clean', page.errors.join(' | '));
     await ctx.close();
   }

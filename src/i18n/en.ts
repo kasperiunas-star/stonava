@@ -109,6 +109,8 @@ const en: Dictionary = {
       phone: 'Phone',
       email: 'Email',
       company: 'Company',
+      code: 'Reg. no.',
+      vat: 'VAT',
       pending: 'Coming soon',
     },
     form: {
@@ -120,6 +122,8 @@ const en: Dictionary = {
       message: 'About your project',
       messageHint: 'What, where, approximate scope and preferred timing',
       submit: 'Send enquiry',
+      submitMail: 'Prepare e-mail',
+      mailSubject: 'Enquiry from stonava.lt',
       sending: 'Sending…',
       required: 'Required field',
       privacy: 'We will use the details you provide only to reply to this enquiry.',
@@ -132,6 +136,8 @@ const en: Dictionary = {
       status: {
         success: 'Thank you! Your enquiry has been sent. We will be in touch shortly.',
         error: 'The enquiry could not be sent. Please try again later.',
+        mailto:
+          'We opened your e-mail app with a prepared message — just press send. If it did not open, write to info@stonava.lt or give us a call.',
         notConfigured:
           'Enquiry sending is not connected yet, so your message has not been sent or stored anywhere. The form will work once the site is published.',
       },
@@ -142,7 +148,8 @@ const en: Dictionary = {
     navTitle: 'Navigation',
     companyTitle: 'Company',
     privacyTitle: 'Privacy',
-    privacy: 'This site uses no tracking or advertising cookies. Full privacy information will be published before launch.',
+    privacy:
+      'This website uses no cookies, analytics or advertising trackers. Data controller: UAB STONAVA. Details you send in an enquiry are used only to reply to it; questions about your data: info@stonava.lt.',
     rights: 'All rights reserved.',
     illustrations: 'Photographs on this site are illustrations, not pictures of completed STONAVA work.',
   },
