@@ -38,7 +38,7 @@ const en: Dictionary = {
       'STONAVA is a construction, renovation and finishing company. We work on apartments, private houses and commercial premises.',
       'We take on small jobs — a bathroom, a kitchen or new flooring — as well as larger projects. Before we start, we agree clearly on what we will do, what it will cost and when it will be finished.',
     ],
-    imageAlt: 'A tradesman laying laminate flooring in a bright room (illustration)',
+    imageAlt: 'A tradesman laying laminate flooring in a bright room',
     audienceTitle: 'Who we work with',
     audience: [
       { icon: 'apartment', label: 'Apartments' },
@@ -57,7 +57,7 @@ const en: Dictionary = {
         title: 'Construction',
         text: 'Construction of private houses and other buildings — masonry, structures, roofing.',
         scope: ['Private house construction', 'Masonry and roof structures', 'Reconstruction and extensions'],
-        imageAlt: 'A single-storey masonry house under construction with timber roof rafters (illustration)',
+        imageAlt: 'A single-storey masonry house under construction with timber roof rafters',
       },
       {
         id: 'remontas',
@@ -65,7 +65,7 @@ const en: Dictionary = {
         title: 'Renovation',
         text: 'Renovation of apartments, houses and premises — from a single room to an entire home.',
         scope: ['Apartment and house renovation', 'Bathroom and kitchen refurbishment', 'Partial and full renovation'],
-        imageAlt: 'An apartment room under renovation: plasterboard walls, tools and materials (illustration)',
+        imageAlt: 'An apartment room under renovation: plasterboard walls, tools and materials',
       },
       {
         id: 'apdaila',
@@ -73,22 +73,20 @@ const en: Dictionary = {
         title: 'Finishing',
         text: 'Interior and exterior finishing that completes a space and stays neat for years.',
         scope: ['Walls and ceilings', 'Flooring and tiling', 'Facades and clinker cladding'],
-        imageAlt: 'A renovated apartment living room with wood finishes and warm light (illustration)',
+        imageAlt: 'A renovated apartment living room with wood finishes and warm light',
       },
     ],
   },
   work: {
     eyebrow: 'Up close',
     title: 'From floor tiles to the roof',
-    note: 'These are illustrations, not photographs of completed STONAVA work. Photos of real projects will be published soon.',
-    illustration: 'Illustration',
     items: [
-      { id: 'tiles', title: 'Floor tiling', alt: 'A tradesman laying large floor tiles (illustration)' },
-      { id: 'bathroom', title: 'Bathroom', alt: 'A renovated bathroom with a walk-in shower and wood-tone furniture (illustration)' },
-      { id: 'clinker', title: 'Clinker cladding', alt: 'A house facade being clad with clinker brick tiles (illustration)' },
-      { id: 'kitchen', title: 'Kitchen', alt: 'A charcoal kitchen with a dining table (illustration)' },
-      { id: 'roof', title: 'Roofing', alt: 'Roofers laying tiles on a house roof (illustration)' },
-      { id: 'facade', title: 'Facade insulation', alt: 'Facade insulation works on a single-storey house with scaffolding (illustration)' },
+      { id: 'tiles', title: 'Floor tiling', alt: 'A tradesman laying large floor tiles' },
+      { id: 'bathroom', title: 'Bathroom', alt: 'A renovated bathroom with a walk-in shower and wood-tone furniture' },
+      { id: 'clinker', title: 'Clinker cladding', alt: 'A house facade being clad with clinker brick tiles' },
+      { id: 'kitchen', title: 'Kitchen', alt: 'A charcoal kitchen with a dining table' },
+      { id: 'roof', title: 'Roofing', alt: 'Roofers laying tiles on a house roof' },
+      { id: 'facade', title: 'Facade insulation', alt: 'Facade insulation works on a single-storey house with scaffolding' },
     ],
   },
   process: {
@@ -151,7 +149,6 @@ const en: Dictionary = {
     privacy:
       'This website uses no cookies, analytics or advertising trackers. Data controller: UAB STONAVA. Details you send in an enquiry are used only to reply to it; questions about your data: info@stonava.lt.',
     rights: 'All rights reserved.',
-    illustrations: 'Photographs on this site are illustrations, not pictures of completed STONAVA work.',
   },
   notFound: {
     code: '404',

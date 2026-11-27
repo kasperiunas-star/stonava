@@ -27,25 +27,25 @@
   --fs-sm: 0.9375rem;
   --fs-base: 1rem;
   --fs-md: 1.125rem;
-  --fs-lg: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
-  --fs-h3: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  --fs-h2: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  --fs-lg: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
+  --fs-h2: clamp(1.75rem, 1.35rem + 1.05vw, 2.375rem);
   --fs-h1: clamp(2rem, 1.3rem + 2vw, 3.1rem);
   --fs-wordmark: clamp(2.2rem, 1rem + 4.6vw, 5.4rem);
   --lh-tight: 1.12;
-  --lh-body: 1.65;
+  --lh-body: 1.6;
   --tracking-eyebrow: 0.22em;
 
   /* space (4px scale from tokens.json) */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
   --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
-  --section-y: clamp(72px, 4rem + 6vw, 152px);
+  --section-y: clamp(56px, 2.5rem + 3vw, 96px);
 
   /* layout */
-  --container: 1480px;
-  --gutter: clamp(20px, 6.1vw, 108px);
+  --container: 1280px;
+  --gutter: clamp(20px, 5vw, 80px);
   --header-gutter: clamp(20px, 4.8vw, 82px);
-  --header-h: 88px;
+  --header-h: 76px;
   --radius: 4px;
   --radius-btn: 7px;
   --touch: 44px;

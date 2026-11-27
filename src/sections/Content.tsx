@@ -26,6 +26,9 @@ export function About() {
   return (
     <section className="section about" id={SECTION_IDS.about} aria-labelledby="about-title">
       <div className="container about__grid">
+        <figure className="about__media frame">
+          <Photo base={ABOUT_IMAGE} alt={t.about.imageAlt} sizes="(max-width: 899px) 100vw, 50vw" />
+        </figure>
         <div className="about__text">
           <p className="eyebrow">{t.about.eyebrow}</p>
           <h2 id="about-title">{t.about.title}</h2>
@@ -34,19 +37,18 @@ export function About() {
               <p key={p}>{p}</p>
             ))}
           </div>
-          <h3 className="about__audience-title">{t.about.audienceTitle}</h3>
+        </div>
+        <aside className="about__aside" aria-labelledby="about-audience-title">
+          <h3 className="about__audience-title" id="about-audience-title">{t.about.audienceTitle}</h3>
           <ul className="about__audience">
             {t.about.audience.map((a) => (
               <li key={a.label}>
-                <Icon name={a.icon as IconName} size={26} />
+                <Icon name={a.icon as IconName} size={28} />
                 <span>{a.label}</span>
               </li>
             ))}
           </ul>
-        </div>
-        <figure className="about__media frame">
-          <Photo base={ABOUT_IMAGE} alt={t.about.imageAlt} sizes="(max-width: 899px) 100vw, 50vw" />
-        </figure>
+        </aside>
       </div>
     </section>
   );
@@ -57,23 +59,24 @@ export function Services() {
   return (
     <section className="section services" id={SECTION_IDS.services} aria-labelledby="services-title">
       <div className="container">
-        <header className="section-head">
-          <p className="eyebrow">{t.services.eyebrow}</p>
-          <h2 id="services-title">{t.services.title}</h2>
+        <header className="section-head section-head--split">
+          <div>
+            <p className="eyebrow">{t.services.eyebrow}</p>
+            <h2 id="services-title">{t.services.title}</h2>
+          </div>
           <p className="section-head__lead">{t.services.lead}</p>
         </header>
         <div className="services__list">
-          {t.services.items.map((s, i) => (
+          {t.services.items.map((s) => (
             <article className="service" key={s.id} id={`service-${s.id}`}>
               <figure className="service__media frame">
-                <Photo base={SERVICE_IMAGES[s.id]} alt={s.imageAlt} sizes="(max-width: 899px) 100vw, 56vw" />
+                <Photo base={SERVICE_IMAGES[s.id]} alt={s.imageAlt} sizes="(max-width: 899px) 100vw, 33vw" />
               </figure>
               <div className="service__body">
                 <div className="service__head">
-                  <Icon name={s.icon as IconName} size={48} variant="metal" className="service__icon" />
-                  <span className="service__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <Icon name={s.icon as IconName} size={40} variant="metal" className="service__icon" />
+                  <h3 className="service__title">{s.title}</h3>
                 </div>
-                <h3 className="service__title">{s.title}</h3>
                 <p className="service__text">{s.text}</p>
                 <ul className="service__scope">
                   {s.scope.map((x) => (
@@ -99,25 +102,20 @@ export function Work() {
             <p className="eyebrow">{t.work.eyebrow}</p>
             <h2 id="work-title">{t.work.title}</h2>
           </div>
-          <p className="work__note">
-            <Icon name="info" size={18} />
-            <span>{t.work.note}</span>
-          </p>
         </header>
         <ul className="gallery">
-          {t.work.items.map((p) => {
-            const img = WORK_IMAGES[p.id];
+          {Object.keys(WORK_IMAGES).map((id) => {
+            const p = t.work.items.find((x) => x.id === id);
+            const img = WORK_IMAGES[id];
+            if (!p) return null;
             if (!img) return null;
             return (
               <li className="gallery__item" key={p.id}>
                 <figure>
                   <div className="gallery__media frame">
-                    <Photo base={img.base} alt={p.alt} sizes="(max-width: 599px) 100vw, (max-width: 999px) 50vw, 33vw" />
+                    <Photo base={img.base} alt={p.alt} sizes="(max-width: 599px) 50vw, (max-width: 1099px) 33vw, 16vw" />
                   </div>
-                  <figcaption>
-                    <span className="gallery__title">{p.title}</span>
-                    {img.illustrative && <span className="tag">{t.work.illustration}</span>}
-                  </figcaption>
+                  <figcaption className="gallery__title">{p.title}</figcaption>
                 </figure>
               </li>
             );

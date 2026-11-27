@@ -37,7 +37,7 @@ const lt = {
       'STONAVA – statybos, remonto ir apdailos darbų įmonė. Dirbame su butais, individualiais namais ir komercinėmis patalpomis.',
       'Imamės ir nedidelių darbų – vonios, virtuvės ar grindų atnaujinimo, – ir didesnių projektų. Prieš pradėdami aiškiai sutariame, ką darome, kiek tai kainuos ir kada baigsime.',
     ],
-    imageAlt: 'Meistras kloja laminuotas grindis šviesiame kambaryje (iliustracija)',
+    imageAlt: 'Meistras kloja laminuotas grindis šviesiame kambaryje',
     audienceTitle: 'Su kuo dirbame',
     audience: [
       { icon: 'apartment', label: 'Butai' },
@@ -56,7 +56,7 @@ const lt = {
         title: 'Statyba',
         text: 'Individualių namų ir kitų pastatų statybos darbai – mūras, konstrukcijos, stogas.',
         scope: ['Individualių namų statyba', 'Mūro ir stogo konstrukcijos', 'Rekonstrukcija ir priestatai'],
-        imageAlt: 'Statomas mūrinis vienaukštis namas su medinėmis stogo gegnėmis (iliustracija)',
+        imageAlt: 'Statomas mūrinis vienaukštis namas su medinėmis stogo gegnėmis',
       },
       {
         id: 'remontas',
@@ -64,7 +64,7 @@ const lt = {
         title: 'Remontas',
         text: 'Butų, namų ir patalpų remontas – nuo vieno kambario iki viso būsto.',
         scope: ['Butų ir namų remontas', 'Vonios ir virtuvės atnaujinimas', 'Dalinis ir kapitalinis remontas'],
-        imageAlt: 'Remontuojamas buto kambarys: gipso kartono sienos, įrankiai ir medžiagos (iliustracija)',
+        imageAlt: 'Remontuojamas buto kambarys: gipso kartono sienos, įrankiai ir medžiagos',
       },
       {
         id: 'apdaila',
@@ -72,22 +72,20 @@ const lt = {
         title: 'Apdaila',
         text: 'Vidaus ir išorės apdaila, kuri užbaigia erdvę ir ilgai atrodo tvarkingai.',
         scope: ['Sienos ir lubos', 'Grindys ir plytelės', 'Fasadai ir klinkeris'],
-        imageAlt: 'Atnaujinta buto svetainė su medžio apdaila ir šilta šviesa (iliustracija)',
+        imageAlt: 'Atnaujinta buto svetainė su medžio apdaila ir šilta šviesa',
       },
     ],
   },
   work: {
     eyebrow: 'Darbai iš arti',
     title: 'Nuo plytelių iki stogo',
-    note: 'Rodomos iliustracijos, ne atliktų STONAVA darbų nuotraukos. Tikrų objektų nuotraukas paskelbsime netrukus.',
-    illustration: 'Iliustracija',
     items: [
-      { id: 'tiles', title: 'Grindų plytelės', alt: 'Meistras kloja dideles grindų plyteles (iliustracija)' },
-      { id: 'bathroom', title: 'Vonios kambarys', alt: 'Atnaujintas vonios kambarys su dušu ir medžio spalvos baldais (iliustracija)' },
-      { id: 'clinker', title: 'Klinkerio apdaila', alt: 'Namo fasadas dengiamas klinkerio plytelėmis (iliustracija)' },
-      { id: 'kitchen', title: 'Virtuvė', alt: 'Antracito spalvos virtuvė su valgomojo stalu (iliustracija)' },
-      { id: 'roof', title: 'Stogo dengimas', alt: 'Meistrai dengia namo stogą čerpėmis (iliustracija)' },
-      { id: 'facade', title: 'Fasado šiltinimas', alt: 'Vienaukščio namo fasado šiltinimo darbai su pastoliais (iliustracija)' },
+      { id: 'tiles', title: 'Grindų plytelės', alt: 'Meistras kloja dideles grindų plyteles' },
+      { id: 'bathroom', title: 'Vonios kambarys', alt: 'Atnaujintas vonios kambarys su dušu ir medžio spalvos baldais' },
+      { id: 'clinker', title: 'Klinkerio apdaila', alt: 'Namo fasadas dengiamas klinkerio plytelėmis' },
+      { id: 'kitchen', title: 'Virtuvė', alt: 'Antracito spalvos virtuvė su valgomojo stalu' },
+      { id: 'roof', title: 'Stogo dengimas', alt: 'Meistrai dengia namo stogą čerpėmis' },
+      { id: 'facade', title: 'Fasado šiltinimas', alt: 'Vienaukščio namo fasado šiltinimo darbai su pastoliais' },
     ],
   },
   process: {
@@ -150,7 +148,6 @@ const lt = {
     privacy:
       'Svetainėje nenaudojami slapukai, analitika ar reklaminiai sekikliai. Duomenų valdytojas – UAB STONAVA. Jūsų užklausoje pateiktus duomenis naudojame tik atsakydami į ją; klausimus dėl duomenų siųskite info@stonava.lt.',
     rights: 'Visos teisės saugomos.',
-    illustrations: 'Svetainės nuotraukos yra iliustracijos, ne atliktų STONAVA darbų nuotraukos.',
   },
   notFound: {
     code: '404',

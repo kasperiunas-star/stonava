@@ -21,11 +21,12 @@ export const SERVICE_IMAGES: Record<string, string> = {
  * add public/images/work/<id>-800.webp and -1200.webp, add the id here and a title/alt per language,
  * and set `illustrative: false`.
  */
+/** Display order alternates interior and exterior work. */
 export const WORK_IMAGES: Record<string, { base: string; illustrative: boolean }> = {
   tiles: { base: '/images/work/floor-tiles', illustrative: true },
+  roof: { base: '/images/work/roof', illustrative: true },
   bathroom: { base: '/images/work/bathroom', illustrative: true },
   clinker: { base: '/images/work/clinker', illustrative: true },
   kitchen: { base: '/images/work/kitchen', illustrative: true },
-  roof: { base: '/images/work/roof', illustrative: true },
   facade: { base: '/images/work/facade', illustrative: true },
 };

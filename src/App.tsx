@@ -26,8 +26,8 @@ export function App({ lang }: { lang: Lang }) {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <About />
         <Services />
+        <About />
         <Work />
         <Process />
         <Contact />

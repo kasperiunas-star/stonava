@@ -41,7 +41,6 @@ export function Footer() {
       </div>
       <div className="container site-footer__bottom">
         <p>© {year} {c.legalName}. {t.footer.rights}</p>
-        <p>{t.footer.illustrations}</p>
         <a className="site-footer__top" href="#main">
           <Icon name="arrow-up" size={18} />
           <span className="visually-hidden">{t.a11y.backToTop}</span>

@@ -12,7 +12,8 @@ custom CSS, static prerender, LT/EN/RU, Hostinger target. Version **1.0.1 — MO
 - **No invented facts**: no years, project counts, reviews, awards, guarantees, prices, territory,
   social profiles. Company data in `src/config/site.ts` = only verified values
   (`docs/COMPANY-INFORMATION.md`); registered address and director are not published.
-- Photos are AI illustrations — keep the "Iliustracija" labels; never build fake before/after pairs.
+- Photos are AI-generated (v1.5). Owner decision 2026-11-27: no "Iliustracija" labels on the site. Still never
+  describe them as completed STONAVA projects and never build fake before/after pairs.
 - Form must never simulate success without a real endpoint.
 - Deploy only with `bash deploy/deploy.sh` (docs/DEPLOYMENT.md). DNS changes only in the IV manual zone after a
   snapshot to `backups/dns/`; **never touch MX/SPF/DKIM/`*`** outside an approved e-mail migration (docs/EMAIL-MIGRATION.md).
