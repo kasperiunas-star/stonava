@@ -210,7 +210,7 @@ if (mode === 'checks') {
     // live: the endpoint is intercepted in the browser → QA never sends a real enquiry; success must follow the server's ok
     if (!/localhost|127.0.0.1/.test(base)) await page.route('**/api/inquiry.php', (r) => setTimeout(() => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }), 400));
     await page.locator('form button[type=submit]').click();
-    await page.waitForTimeout(1200);
+    await page.locator('.form__status').waitFor({ timeout: 8000 }).catch(() => {});
     const status = await page.locator('.form__status').getAttribute('class').catch(() => '');
     // local preview has no backend → must never show success; the live site has a real endpoint (submission < 3 s is dropped as spam server-side, nothing is sent)
     const local = /localhost|127.0.0.1/.test(base);
