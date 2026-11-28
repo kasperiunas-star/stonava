@@ -13,7 +13,8 @@ src/config/media.ts      which photograph goes where
 src/config/sections.ts   anchor ids (about, services, work, process, contact)
 src/i18n/{lt,en,ru}.ts   all copy; lt.ts defines the dictionary type
 src/hero/monolithMotion.ts   approved v1.4 intro (see MONOLITH-ANIMATION.md)
-src/components/          Header, Logo (v1.4 lockup), Icon (+ generated iconPaths.ts)
+src/hero/boot.ts         early entry: starts the intro before React (Vite input "boot", injected by prerender)
+src/components/          Header, Logo (v1.4 lockup), Icon (+ iconPaths.ts), SocialLinks, MobileActions, ProcessIllustration
 src/sections/            Hero, Content (About/Services/Work/Process), Contact, Footer
 src/styles/              tokens → base → components → sections
 scripts/                 prerender, optimize-images, build-brand, build-icons

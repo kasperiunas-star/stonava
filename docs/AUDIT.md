@@ -96,3 +96,13 @@ Scope per owner: design/UX/performance; mail infrastructure and the enquiry back
 | P3-10 | — | Typography check | H2 36.7 px desktop / 26 px mobile, H3 22 px, body 16 px, nav 15 px, labels 13 px — within the requested ranges; Inter kept (variable WOFF2, self-hosted, subsets via unicode-range) | DONE |
 
 Verification (local production build): qa checks 23/23; layout audit 0 FAIL / 0 WARN at 320–2560 px incl. 375 and 720 (= 1440 px at 200 % zoom) × LT/EN/RU in **Chromium, Firefox, WebKit**; form E2E 13/13 in all three; CSP 0 violations; Lighthouse (local vite preview, no brotli/CDN): mobile 90 · 100 · 100 · 100 (LCP 3.4 s = intro logo on a first visit), desktop 99 · 100 · 100 · 100 (LCP 0.8 s), CLS 0, TBT ≤ 20 ms. Real-user Core Web Vitals: not available.
+
+### Phase III, items 19–25 (2026-11-28) — develop v1.1.1
+| ID | Finding | Change | Status |
+|---|---|---|---|
+| P3-11 | Dead code: .social__link--soon, i18n "soon" | removed; npm audit 0 vulnerabilities; no inline styles, console.log, TODO, duplicate public files; TypeScript 7 (major) not adopted without need | DONE |
+| P3-12 | **Intro started only after React download/parse/hydration** (~2 s empty stage on slow phones; mobile LCP 4.1–4.7 s) | separate early entry `src/hero/boot.ts` (0.26 KB + 3.6 KB motion chunk) injected by prerender before the React bundle; motion unchanged; Vite manifest removed from dist | DONE — see docs/DESIGN-REVIEW.md |
+| P3-13 | Owner: compact HERO (86 % height) makes the intro and photo lose impact | HERO = full viewport again (min 600 px), content sizes unchanged; docking delta 0.00 px | DONE |
+| P3-14 | Contact not reachable while scrolling on phones | mobile action bar (Call + Enquiry) < 900 px, only after the HERO, hidden at contact/footer, fixed (no layout shift), inert when hidden | DONE |
+| P3-15 | AGENTS.md re-created by another tool and committed | removed again, added to .gitignore | DONE |
+| P3-16 | Lighthouse simulated vs real throttling disagree for the intro | documented with measurements; no metric manipulation | DOCUMENTED |

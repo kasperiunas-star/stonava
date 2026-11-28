@@ -31,6 +31,9 @@ archive. Recording of the integrated site: `docs/review/v1.0.1/31-intro-desktop.
 - Plays on the **first visit and again only after ≥ 24 h without a visit** (v1.1.0). The gate script in
   `index.html` decides once per page load and sets `data-intro="play"`; `localStorage['stonava-last-visit']` holds only
   the time of the last visit (all languages, all pages). Never with a `#section` link, reduced motion or blocked storage.
+- **Early start (v1.1.1):** `src/hero/boot.ts` is a separate Vite entry injected by `scripts/prerender.mjs` before the React
+  bundle (landing pages only), so the intro starts without waiting for React; the Hero component reuses the running
+  instance (`window.__stonavaMonolith`) and only mounts it itself in dev.
 - **Gate:** an inline script in `index.html` adds `html.intro-pending` before first paint when the intro
   will play, hiding the prerendered final HERO → no flash of the assembled logo. Released by the motion
   module as soon as the t=0 state is painted; 2.5 s safety timeout if JS fails.
