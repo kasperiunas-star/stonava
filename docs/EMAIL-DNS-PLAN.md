@@ -37,4 +37,4 @@ Risk: if an unknown service sends as @stonava.lt from an IP only matched by `a`/
 Website form: `bash deploy/inquiry/setup-mail.sh hostinger` (switches SMTP to smtp.hostinger.com).
 
 ## Status 2026-11-28
-MX/SPF/DKIM switched to Hostinger for info@stonava.lt — details, values and rollback in docs/EMAIL-MIGRATION.md (Migration log). DMARC still not published (owner decision).
+MX/SPF/DKIM switched to Hostinger for info@stonava.lt — details, values and rollback in docs/EMAIL-MIGRATION.md (Migration log). DMARC published 2026-11-28 with p=none (monitoring), reports to info@stonava.lt.

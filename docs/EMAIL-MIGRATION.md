@@ -90,3 +90,31 @@ Total 141 = 141 (+ welcome); Hostinger 597.5 MB / 1 GB; dates 2026-07-31 … 202
 SMTP smtp.hostinger.com:465 as info@stonava.lt; recipients info@ + rokas@ (config.php 'to' list on the server, written by
 `deploy/inquiry/setup-mail.sh`, password typed by the owner, never in Git). The SPF record already includes Hostinger.
 Live since 2026-11-28 08:48 UTC — test + real enquiry delivered to both inboxes.
+
+### DMARC (2026-11-28 ~09:25 UTC, owner-approved)
+Why: Hostinger webmail put the company's own messages (info@ ↔ rokas@, form e-mails) into spam although the headers
+showed `spf=pass dkim=pass`; the missing piece was `dmarc=none`. Added **one** record in the IV manual zone (no existing
+DMARC record, no conflict; snapshot `backups/dns/stonava.lt-zone-before-dmarc-20261128-092130.txt`):
+| Name | Type | Value |
+|---|---|---|
+| `_dmarc` | TXT | `"v=DMARC1; p=none; rua=mailto:info@stonava.lt"` |
+`p=none` = monitoring only (nothing is quarantined or rejected). MX, SPF, DKIM, website records and nameservers unchanged.
+**Reports (rua):** aggregate reports arrive at `info@stonava.lt`, usually once a day per large receiver (Google,
+Microsoft, Yahoo …), only on days they saw mail from stonava.lt. Format: e-mail with a `.zip` or `.xml.gz` attachment
+holding XML (`<feedback>` → per sending IP: count, SPF/DKIM result, disposition). Subject like
+`Report domain: stonava.lt Submitter: google.com Report-ID: …`. They can be read with a free DMARC report viewer or
+ignored; tip: a mail rule moving them into a "DMARC" folder keeps the inbox clean (each is a few KB).
+Next step (later, after ~2–4 weeks of clean reports and once IV no longer sends): consider `p=quarantine` — owner decision.
+Rollback: delete the `_dmarc` row in the IV zone editor (empty value).
+
+### Clean-up after the switch (2026-11-28 ~09:35 UTC, owner: "tvarkyk viską")
+Snapshot `backups/dns/stonava.lt-zone-before-cleanup-20261128-092853.txt` (incl. the removed rows for rollback).
+- SPF → `v=spf1 include:_spf.mail.hostinger.com ~all` (IV include removed: mail is sent only via Hostinger now;
+  a device still using the IV SMTP would soft-fail SPF → reconfigure it to `smtp.hostinger.com:465`).
+- Removed the old IV DKIM rows `x._domainkey` and `_domainkey "o=~;"` (IV no longer signs stonava.lt mail).
+- Added `autodiscover CNAME autodiscover.mail.hostinger.com.` and `autoconfig CNAME autoconfig.mail.hostinger.com.`
+  (Outlook / Thunderbird / phones now find imap.hostinger.com:993 + smtp.hostinger.com:465 automatically;
+  verified the Hostinger autoconfig answers for info@stonava.lt).
+- Form e-mail (v1.1.4): sender name "UAB STONAVA – užklausų forma", headers `Auto-Submitted: auto-generated`,
+  `Content-Language: lt`.
+Still open: final IMAP sync of info@ and rokas@ from IV (owner types the IV passwords); IV plan ends 2026-12-17.

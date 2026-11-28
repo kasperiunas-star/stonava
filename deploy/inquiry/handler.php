@@ -181,12 +181,14 @@ function inq_smtp_send(array $cfg, $to, string $subject, $body, ?string $replyTo
     $cmd('DATA', [354]);
     $headers = [
         'Date: ' . date('r'),
-        'From: ' . inq_header_value('STONAVA svetainė') . " <{$cfg['from']}>",
+        'From: ' . inq_header_value('UAB STONAVA – užklausų forma') . " <{$cfg['from']}>",
         'To: ' . implode(', ', array_map(fn($r) => "<$r>", $rcpts)),
         'Subject: ' . inq_header_value($subject),
         'Message-ID: <' . bin2hex(random_bytes(12)) . '@stonava.lt>',
         'MIME-Version: 1.0',
         'X-Mailer: stonava-inquiry',
+        'Auto-Submitted: auto-generated',
+        'Content-Language: lt',
     ];
     if ($replyTo) $headers[] = "Reply-To: <$replyTo>";
     $b64 = fn(string $s): string => rtrim(chunk_split(base64_encode($s), 76, "\r\n"));

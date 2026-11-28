@@ -51,3 +51,10 @@ TTL of the changed records is 15 min.
 
 ### Change 2026-11-28 ~07:55 UTC — e-mail to Hostinger (owner-approved)
 MX → 5 mx1.hostinger.com. / 10 mx2.hostinger.com.; SPF → "v=spf1 include:_spf.mail.hostinger.com include:spf.serveriai.lt ~all"; added hostingermail-{a,b,c}._domainkey CNAME → hostingermail-{a,b,c}.dkim.mail.hostinger.com. Snapshot backups/dns/stonava.lt-zone-before-mx-20261128-074240.txt (+ .iv-editor.txt for rollback). Website records untouched. Details: EMAIL-MIGRATION.md.
+
+### Change 2026-11-28 ~09:25 UTC — DMARC (owner-approved)
+Added `_dmarc TXT "v=DMARC1; p=none; rua=mailto:info@stonava.lt"` (monitoring only). Nothing else changed.
+Snapshot `backups/dns/stonava.lt-zone-before-dmarc-20261128-092130.txt`. Details: EMAIL-MIGRATION.md → DMARC.
+
+### Change 2026-11-28 ~09:35 UTC — mail clean-up
+SPF Hostinger-only; old IV DKIM rows removed; autodiscover/autoconfig CNAME → Hostinger. Snapshot backups/dns/stonava.lt-zone-before-cleanup-20261128-092853.txt.
