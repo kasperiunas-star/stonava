@@ -168,6 +168,8 @@
   transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease), background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 .social__link:hover { border-color: var(--c-bronze-light); color: var(--c-paper); background: rgba(176, 141, 87, 0.1); transform: translateY(-2px); }
+.social__link--soon { cursor: default; opacity: 0.55; }
+.social__link--soon:hover { transform: none; background: none; color: var(--c-bronze-light); border-color: var(--line-bronze-strong); }
 .social--compact { gap: 8px; }
 
 .contact__social { margin-top: var(--s5); }

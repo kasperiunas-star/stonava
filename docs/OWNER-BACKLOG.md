@@ -62,3 +62,5 @@ Status v1.0.1 (2026-11-27). Items are ordered by importance.
 12. Logo/animation are the approved v1.4 registered rasters. Favicon / 512 px icons are upscaled from the
     184 px symbol; a vector or high-resolution master of the S symbol would give sharper icons.
 13. Social media: no profiles are shown. Provide URLs if they exist.
+
+- **Social links (v1.1.6):** icons shown inactive until you send the real Facebook / Instagram / Google Maps / WhatsApp / YouTube URLs (set them in src/config/site.ts → social).

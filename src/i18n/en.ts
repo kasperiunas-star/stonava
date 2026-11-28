@@ -159,6 +159,7 @@ const en: Dictionary = {
     },
   },
   footer: {
+    soon: 'coming soon',
     followTitle: 'Follow us',
     contactsTitle: 'Contact',
     cookies: 'No cookies used',

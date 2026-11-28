@@ -56,5 +56,5 @@ export function langFromPath(pathname: string): Lang {
   return (LANGS as readonly string[]).includes(seg) ? (seg as Lang) : DEFAULT_LANG;
 }
 
-/** Real social profiles only (entries with a URL; Rekvizitai.lt is a company record, shown with the company details). */
-export const socialProfiles = () => site.social.filter((s) => s.url && s.id !== 'rekvizitai');
+/** Social / company profile icons incl. Rekvizitai.lt (owner, v1.1.6). Entries without a URL are shown inactive. */
+export const socialProfiles = () => site.social;

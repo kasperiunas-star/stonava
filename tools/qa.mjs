@@ -207,12 +207,14 @@ if (mode === 'checks') {
     await page.locator('input[name=phone]').fill('+370 600 00000');
     await page.locator('input[name=email]').fill('jonas@example.com');
     await page.locator('textarea[name=message]').fill('Vonios kambario remontas, apie 6 m2.');
+    // live: the endpoint is intercepted in the browser → QA never sends a real enquiry; success must follow the server's ok
+    if (!/localhost|127.0.0.1/.test(base)) await page.route('**/api/inquiry.php', (r) => setTimeout(() => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }), 400));
     await page.locator('form button[type=submit]').click();
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(1200);
     const status = await page.locator('.form__status').getAttribute('class').catch(() => '');
     // local preview has no backend → must never show success; the live site has a real endpoint (submission < 3 s is dropped as spam server-side, nothing is sent)
     const local = /localhost|127.0.0.1/.test(base);
-    log(local ? /not-configured|mailto|error/.test(status || '') && !/success/.test(status || '') : /success/.test(status || ''), local ? 'form never fakes success without a working backend' : 'live form answers (fast QA submit is dropped as spam, nothing sent)', status);
+    log(local ? /not-configured|mailto|error/.test(status || '') && !/success/.test(status || '') : /success/.test(status || ''), local ? 'form never fakes success without a working backend' : 'live form shows success only after the (intercepted) server ok — nothing sent', status);
     log(page.errors.length === 0, 'checks console/network clean', page.errors.join(' | '));
     await ctx.close();
   }

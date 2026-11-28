@@ -158,6 +158,7 @@ const lt = {
     },
   },
   footer: {
+    soon: 'netrukus',
     followTitle: 'Sekite mus',
     contactsTitle: 'Kontaktai',
     cookies: 'Slapukai nenaudojami',
