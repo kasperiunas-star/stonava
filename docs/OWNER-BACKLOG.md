@@ -26,6 +26,11 @@ Status v1.0.1 (2026-11-27). Items are ordered by importance.
 - **Service pages:** per-service content (docs/SEO-SERVICES.md).
 - **Trust content:** real projects, area served, guarantees/contract principles, real reviews.
 
+## Phase III (2026-11-28)
+- **Light palette** (#F7F6F2 …): evaluated and not applied — see docs/AUDIT.md P3-07. Say if you want a light-section preview.
+- **Deploy v1.1.0** (24 h intro rule, 44 px title, nav order/indicator, service preselect, privacy page, enquiry
+  form code) — needs your separate permission; the form becomes active only after the SMTP setup.
+
 ## Content to confirm
 7. **Service scope** — confirm every listed item, or tell us what to remove/add:
    - Statyba: individualių namų statyba; mūro ir stogo konstrukcijos; rekonstrukcija ir priestatai

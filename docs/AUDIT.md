@@ -78,3 +78,21 @@ Rollback: `private/backups/releases/public_html-20261127-200230.tgz` = v1.0.7 (d
 | ST-04.1 | P3 | HERO title: at 1440 px it is **36.7 px** (2.55vw), 46 px only from ~1800 px. 56/64 px → 2 lines (EN breaks "We build. We / renovate."), CTA ~45 px lower; mobile 40–46 px → 3 lines | NEEDS OWNER APPROVAL | docs/review/v1.0.9/hero-title-*.jpg |
 | ST-10.1 | P2 | Graphics: v1.7 has 4 stages. A 6-stage sequence (plot → foundation → structure → roof → facade → finished) needs **two new drawings of the same model**: "roof" (frame + roof covering, no walls) and "facade" (walls + windows, roof done, no landscaping) — transparent SVG, same axonometric camera and 10×6.4 m footprint, 340×250 viewBox, 0.5–1.2 px strokes | BLOCKED (asset) | 04-ARCHITECTURE-v1.7 README |
 | ST-15.2 | P2 | Service pages not created (would be thin); URL plan + needed info | NEEDS OWNER INPUT | docs/SEO-SERVICES.md |
+
+## Phase III (2026-11-28) — develop only (v1.1.0), WWW stays v1.0.8
+Scope per owner: design/UX/performance; mail infrastructure and the enquiry backend untouched.
+
+| ID | P | Finding (evidence) | Decision / change | Status |
+|---|---|---|---|---|
+| P3-01 | P1 | Intro replayed once per browser session (sessionStorage) | Gate in index.html decides once per load: first visit, then only after ≥ 24 h without a visit; localStorage holds only the last-visit time (shared by LT/EN/RU, also written on privacy pages); never with a #section link, reduced motion or unavailable storage; module only executes the decision | DONE — qa: 23 h → no, 25 h → yes, #contact → no, language switch → no, reload → no |
+| P3-02 | P2 | Title at 1440 px was 36.7 px (2.55vw); 48 px breaks EN, 52 px breaks all languages | clamp(30px, 3.05vw, 46px) → 39 / 44 / 46 px at 1280 / 1440 / 1920, one line in LT/EN/RU; mobile unchanged (31 px at 390) | DONE |
+| P3-03 | P2 | Nav order (About, Services…) differed from section order (Services, About…) | nav in page order + active-section indicator (bronze underline, aria-current="location") | DONE |
+| P3-04 | P2 | Service CTA only scrolled to the form | CTA preselects the matching type of work (custom event; no-JS fallback = plain anchor) | DONE — form E2E 13/13 ×3 browsers |
+| P3-05 | P2 | Optional field not marked | "Darbų sritis (neprivaloma)" in LT/EN/RU | DONE |
+| P3-06 | P1 | Inactive social icons shown (no real profiles) | only profiles with a real URL are rendered (none today); Rekvizitai.lt link moved to the company details | DONE |
+| P3-07 | P3 | Light palette proposed (#F7F6F2 …) | **Evaluated, not applied:** the approved MONOLITH logo (stone + metallic wordmark + bronze) and the photography are built for the graphite stage the owner approved in v1.0.4; a light theme would be a redesign and weakens the logo. Possible later as light *sections* (e.g. process/contact) after owner review | NEEDS OWNER APPROVAL |
+| P3-08 | P3 | Scroll reveal animations | not added: adds motion to every section, risks hiding content, little value for a short page | DECIDED (no) |
+| P3-09 | P2 | 6-stage construction graphic | still needs two drawings (roof, facade) of the v1.7 model — see ST-10.1 | BLOCKED (asset) |
+| P3-10 | — | Typography check | H2 36.7 px desktop / 26 px mobile, H3 22 px, body 16 px, nav 15 px, labels 13 px — within the requested ranges; Inter kept (variable WOFF2, self-hosted, subsets via unicode-range) | DONE |
+
+Verification (local production build): qa checks 23/23; layout audit 0 FAIL / 0 WARN at 320–2560 px incl. 375 and 720 (= 1440 px at 200 % zoom) × LT/EN/RU in **Chromium, Firefox, WebKit**; form E2E 13/13 in all three; CSP 0 violations; Lighthouse (local vite preview, no brotli/CDN): mobile 90 · 100 · 100 · 100 (LCP 3.4 s = intro logo on a first visit), desktop 99 · 100 · 100 · 100 (LCP 0.8 s), CLS 0, TBT ≤ 20 ms. Real-user Core Web Vitals: not available.

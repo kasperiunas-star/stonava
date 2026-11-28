@@ -7,6 +7,8 @@ custom CSS, static prerender, LT/EN/RU, Hostinger target. Version: see `package.
 - **Brand is approved (MONOLITH v1.4)**: never redraw the S, never render the STONAVA wordmark as text,
   never swap logo layers, geometry, textures, proportions or the bronze insert. Logo = files in
   `public/stonava/logo/` (sources in `design/brand-v1.4/logo/`).
+- **Intro replay rule** (owner, 2026-11-28): first visit, then only after ≥ 24 h without a visit — decided by the gate
+  script in `index.html` (localStorage last-visit time only). Do not move this logic into React.
 - **Signature intro is approved**: `src/hero/monolithMotion.ts` is a 1:1 port of the v1.4 module. Do not
   change paths/timings/docking or replace with WebGL/video. See `docs/MONOLITH-ANIMATION.md`.
 - **No invented facts**: no years, project counts, reviews, awards, guarantees, prices, territory,

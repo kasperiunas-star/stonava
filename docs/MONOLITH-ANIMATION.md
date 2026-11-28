@@ -28,7 +28,9 @@ archive. Recording of the integrated site: `docs/review/v1.0.1/31-intro-desktop.
 | 4.5 s | settle: transforms removed, RAF cancelled, nothing keeps rendering |
 
 ## Behaviour
-- Plays **once per browser session** (`sessionStorage['stonava-monolith-v14-played']`).
+- Plays on the **first visit and again only after ≥ 24 h without a visit** (v1.1.0). The gate script in
+  `index.html` decides once per page load and sets `data-intro="play"`; `localStorage['stonava-last-visit']` holds only
+  the time of the last visit (all languages, all pages). Never with a `#section` link, reduced motion or blocked storage.
 - **Gate:** an inline script in `index.html` adds `html.intro-pending` before first paint when the intro
   will play, hiding the prerendered final HERO → no flash of the assembled logo. Released by the motion
   module as soon as the t=0 state is painted; 2.5 s safety timeout if JS fails.
