@@ -60,10 +60,19 @@ export function Footer() {
         <nav aria-labelledby="footer-nav-title">
           <h2 className="site-footer__title" id="footer-nav-title">{t.footer.navTitle}</h2>
           <ul className="site-footer__links">
-            <li><a href={`${home}#${SECTION_IDS.services}`}>{t.nav.services}</a></li>
-            {SERVICE_IDS.map((id) => (
-              <li key={id} className="site-footer__sub"><a href={servicePath(id, lang)}>{t.services.items.find((s) => s.id === id)?.title}</a></li>
-            ))}
+            {/* service pages collapsed under "Paslaugos" (owner): opens on click, no JS; links stay in the HTML for crawlers */}
+            <li>
+              <details className="site-footer__group">
+                <summary>
+                  {t.nav.services}
+                </summary>
+                <ul>
+                  {SERVICE_IDS.map((id) => (
+                    <li key={id} className="site-footer__sub"><a href={servicePath(id, lang)}>{t.services.items.find((s) => s.id === id)?.title}</a></li>
+                  ))}
+                </ul>
+              </details>
+            </li>
             <li><a href={`${home}#${SECTION_IDS.about}`}>{t.nav.about}</a></li>
             <li><a href={`${home}#${SECTION_IDS.work}`}>{t.nav.work}</a></li>
             <li><a href={`${home}#${SECTION_IDS.contact}`}>{t.nav.contact}</a></li>

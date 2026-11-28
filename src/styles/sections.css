@@ -372,3 +372,13 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 .work__tool--1 { --src-h: 84; } .work__tool--2 { --src-h: 88; } .work__tool--3 { --src-h: 107; }
 .work__tool--4 { --src-h: 95; } .work__tool--5 { --src-h: 102; } .work__tool--6 { --src-h: 79; }
 @media (max-width: 1199px) { .work__tools { display: none; } }
+
+/* footer: service pages collapsed under "Paslaugos" (<details>, no JS) */
+.site-footer__group summary { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; cursor: pointer; list-style: none; color: inherit; }
+.site-footer__group summary::-webkit-details-marker { display: none; }
+.site-footer__group summary::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border-right: 1.5px solid var(--c-bronze-light); border-bottom: 1.5px solid var(--c-bronze-light); transform: rotate(45deg); transition: transform var(--dur) var(--ease); }
+.site-footer__group[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
+.site-footer__group summary:hover { color: var(--c-paper); }
+.site-footer__group summary:focus-visible { outline: 2px solid var(--c-bronze-light); outline-offset: 3px; border-radius: 2px; }
+.site-footer__group ul { display: grid; margin: 2px 0 4px; padding: 0; list-style: none; }
+.site-footer__group ul a { display: inline-flex; min-height: 30px; align-items: center; }
