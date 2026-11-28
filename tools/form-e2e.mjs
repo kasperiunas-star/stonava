@@ -61,6 +61,15 @@ await scenario('server validation mapped to fields', () => ({ status: 422, body:
   await submit(p).click(); await p.waitForTimeout(900);
   log((await p.locator('#' + (await p.locator('input[name=contact]').getAttribute('aria-describedby'))).count()) === 1, 'server field error shown on the contact field');
 });
+// service card CTA preselects the type of work
+{
+  const page = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(`${base}/?intro=off`, { waitUntil: 'networkidle' });
+  await page.locator('#service-apdaila .service__more').click();
+  await page.waitForTimeout(600);
+  log((await page.inputValue('select[name=service]')) === 'apdaila', 'service card CTA preselects "Apdaila" in the form');
+  await page.close();
+}
 await b.close();
 console.log(`\n${engine}: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

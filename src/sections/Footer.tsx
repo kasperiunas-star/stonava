@@ -2,7 +2,7 @@ import { SECTION_IDS } from '../config/sections';
 import { Lockup } from '../components/Logo';
 import { Icon } from '../components/Icon';
 import { SocialLinks } from '../components/SocialLinks';
-import { langPath, privacyPath, site } from '../config/site';
+import { langPath, privacyPath, site, socialProfiles } from '../config/site';
 import { useI18n } from '../i18n';
 
 export function Footer() {
@@ -11,16 +11,19 @@ export function Footer() {
   const c = site.company;
   const d = t.contact.details;
   const home = langPath(lang);
+  const rekvizitai = site.social.find((s) => s.id === 'rekvizitai')?.url;
   return (
     <footer className="site-footer">
       <div className="container site-footer__grid">
         <div className="site-footer__brand">
           <Lockup className="site-footer__logo" />
           <p>{t.footer.tagline}</p>
-          <div>
-            <h2 className="site-footer__title">{t.footer.followTitle}</h2>
-            <SocialLinks className="social--compact" />
-          </div>
+          {socialProfiles().length > 0 && (
+            <div>
+              <h2 className="site-footer__title">{t.footer.followTitle}</h2>
+              <SocialLinks className="social--compact" />
+            </div>
+          )}
         </div>
 
         <div>
@@ -28,6 +31,12 @@ export function Footer() {
           <p className="site-footer__legal">
             {c.companyCode && <>{d.code} {c.companyCode}<br /></>}
             {c.vatCode && <>{d.vat} {c.vatCode}</>}
+            {rekvizitai && (
+              <>
+                <br />
+                <a href={rekvizitai} target="_blank" rel="noopener noreferrer">Rekvizitai.lt ↗</a>
+              </>
+            )}
           </p>
         </div>
 

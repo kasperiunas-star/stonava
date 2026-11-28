@@ -116,6 +116,7 @@ const lt = {
       name: 'Vardas',
       contact: 'Telefonas arba el. paštas',
       service: 'Darbų sritis',
+      optional: 'neprivaloma',
       serviceAny: 'Dar nežinau',
       serviceOther: 'Kita',
       message: 'Trumpai apie projektą',

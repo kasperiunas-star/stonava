@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { SECTION_IDS } from '../config/sections';
+import { SECTION_IDS, SELECT_SERVICE_EVENT } from '../config/sections';
 import { Icon, type IconName } from '../components/Icon';
 import { privacyPath, site } from '../config/site';
 import { SocialLinks } from '../components/SocialLinks';
@@ -27,7 +27,14 @@ export function Contact() {
   const startedRef = useRef(0);
   useEffect(() => {
     startedRef.current = Date.now();
-  }, []);
+    // a service card CTA preselects the type of work (keeps everything else the visitor typed)
+    const onSelect = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (t.services.items.some((s) => s.id === id)) setValues((v) => ({ ...v, service: id }));
+    };
+    window.addEventListener(SELECT_SERVICE_EVENT, onSelect);
+    return () => window.removeEventListener(SELECT_SERVICE_EVENT, onSelect);
+  }, [t]);
   const statusRef = useRef<HTMLDivElement>(null);
 
   const validate = (v: Values): Errors => {
@@ -178,7 +185,9 @@ export function Contact() {
           </div>
 
           <div className="field">
-            <label htmlFor={id('service')}>{f.service}</label>
+            <label htmlFor={id('service')}>
+              {f.service} <span className="field__optional">({f.optional})</span>
+            </label>
             <select id={id('service')} name="service" value={values.service} onChange={(e) => update('service', e.target.value)}>
               <option value="">{f.serviceAny}</option>
               {t.services.items.map((s) => (

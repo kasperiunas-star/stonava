@@ -117,6 +117,7 @@ const ru: Dictionary = {
       name: 'Имя',
       contact: 'Телефон или эл. почта',
       service: 'Вид работ',
+      optional: 'необязательно',
       serviceAny: 'Пока не знаю',
       serviceOther: 'Другое',
       message: 'Коротко о проекте',

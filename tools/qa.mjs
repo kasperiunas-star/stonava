@@ -187,7 +187,7 @@ if (mode === 'checks') {
     await page.keyboard.press('Escape');
     log((await toggle.getAttribute('aria-expanded')) === 'false', 'mobile menu closes on Escape');
     await toggle.click();
-    await page.locator('.site-nav__link').nth(1).click();
+    await page.locator('.site-nav__link[href$="#services"]').click();
     await page.waitForTimeout(900);
     const top = await page.evaluate(() => document.getElementById('services').getBoundingClientRect().top);
     log(Math.abs(top - 68) < 30 && (await toggle.getAttribute('aria-expanded')) === 'false', 'menu anchor navigates to #services and closes menu', `top ${top}`);

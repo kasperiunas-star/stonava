@@ -1,4 +1,4 @@
-import { SECTION_IDS } from '../config/sections';
+import { SECTION_IDS, SELECT_SERVICE_EVENT } from '../config/sections';
 import { useI18n } from '../i18n';
 import { ABOUT_IMAGE, SERVICE_IMAGES, WORK_IMAGES } from '../config/media';
 import { Icon, type IconName } from '../components/Icon';
@@ -84,7 +84,9 @@ export function Services() {
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
-                <a className="service__more" href={`#${SECTION_IDS.contact}`} aria-label={`${t.services.more}: ${s.title}`}>
+                <a className="service__more" href={`#${SECTION_IDS.contact}`} aria-label={`${t.services.more}: ${s.title}`}
+                  onClick={() => window.dispatchEvent(new CustomEvent(SELECT_SERVICE_EVENT, { detail: s.id }))}
+                >
                   <span>{t.services.more}</span>
                   <Icon name="arrow-right" size={18} />
                 </a>

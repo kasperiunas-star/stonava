@@ -117,6 +117,7 @@ const en: Dictionary = {
       name: 'Name',
       contact: 'Phone or email',
       service: 'Type of work',
+      optional: 'optional',
       serviceAny: 'Not sure yet',
       serviceOther: 'Other',
       message: 'About your project',

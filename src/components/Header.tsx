@@ -11,6 +11,26 @@ export function Header({ langHref = langPath }: { langHref?: (l: Lang) => string
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const [active, setActive] = useState('');
+
+  // active section indicator (home page only; no effect where the sections do not exist)
+  useEffect(() => {
+    const ids = [SECTION_IDS.services, SECTION_IDS.about, SECTION_IDS.work, SECTION_IDS.process, SECTION_IDS.contact];
+    const els = ids.map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    const visible = new Map<string, number>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) visible.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
+        const best = [...visible.entries()].sort((a, b) => b[1] - a[1])[0];
+        // the process section belongs to "Darbai/Our work" in the navigation
+        setActive(best && best[1] > 0 ? (best[0] === SECTION_IDS.process ? SECTION_IDS.work : best[0]) : '');
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: [0, 0.01, 0.5, 1] },
+    );
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -40,8 +60,9 @@ export function Header({ langHref = langPath }: { langHref?: (l: Lang) => string
   }, [open]);
 
   const links = [
-    { id: SECTION_IDS.about, label: t.nav.about },
+    // same order as the sections on the page
     { id: SECTION_IDS.services, label: t.nav.services },
+    { id: SECTION_IDS.about, label: t.nav.about },
     { id: SECTION_IDS.work, label: t.nav.work },
     { id: SECTION_IDS.contact, label: t.nav.contact },
   ];
@@ -57,7 +78,7 @@ export function Header({ langHref = langPath }: { langHref?: (l: Lang) => string
           <ul className="site-nav__list">
             {links.map((l) => (
               <li key={l.id}>
-                <a className="site-nav__link" href={`${langPath(lang)}#${l.id}`} onClick={() => setOpen(false)}>
+                <a className={`site-nav__link${active === l.id ? ' is-active' : ''}`} href={`${langPath(lang)}#${l.id}`} aria-current={active === l.id ? 'location' : undefined} onClick={() => setOpen(false)}>
                   {l.label}
                 </a>
               </li>

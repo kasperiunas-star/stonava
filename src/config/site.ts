@@ -55,3 +55,6 @@ export function langFromPath(pathname: string): Lang {
   const seg = pathname.split('/').filter(Boolean)[0];
   return (LANGS as readonly string[]).includes(seg) ? (seg as Lang) : DEFAULT_LANG;
 }
+
+/** Real social profiles only (entries with a URL; Rekvizitai.lt is a company record, shown with the company details). */
+export const socialProfiles = () => site.social.filter((s) => s.url && s.id !== 'rekvizitai');

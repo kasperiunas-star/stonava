@@ -4,7 +4,8 @@ import fs from 'node:fs/promises';
 import pw from '@playwright/test';
 
 const [base = 'http://localhost:4173', engine = 'chromium', shotsFlag] = process.argv.slice(2);
-const WIDTHS = [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920, 2560];
+// 720 = a 1440 px window at 200 % browser zoom
+const WIDTHS = [320, 360, 375, 390, 430, 720, 768, 1024, 1280, 1440, 1920, 2560];
 const LANGS = ['', 'en/', 'ru/'];
 const shots = shotsFlag === '--shots';
 if (shots) await fs.mkdir('tools/shots/audit', { recursive: true });
