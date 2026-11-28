@@ -119,16 +119,6 @@ export function Services() {
   );
 }
 
-/** Bronze line icons [file, source width, source height] — cut from one approved mock-up, so they share one scale. */
-const WORK_ICONS: [string, number, number][] = [
-  ['01-tiles', 157, 84],
-  ['02-notched-trowel', 133, 88],
-  ['03-wall', 142, 107],
-  ['04-paint-roller', 129, 95],
-  ['05-ceiling-lighting', 202, 102],
-  ['06-roof-tiles', 181, 79],
-];
-
 export function Work() {
   const { t } = useI18n();
   const items = Object.keys(WORK_IMAGES)
@@ -168,12 +158,6 @@ export function Work() {
           <div>
             <p className="eyebrow"><span className="eyebrow__num" aria-hidden="true">03</span>{t.work.eyebrow}</p>
             <h2 id="work-title">{t.work.title}</h2>
-          </div>
-          {/* bronze icon composition (decorative): six icons, evenly spaced, no lines (owner) — desktop only, lazy */}
-          <div className="work__tools" aria-hidden="true">
-            {WORK_ICONS.map(([file, w, h], i) => (
-                <img key={file} className={`work__tool work__tool--${i + 1}`} src={`/stonava/work/icons/${file}.webp`} alt="" width={w} height={h} loading="lazy" decoding="async" />
-            ))}
           </div>
           <p className="gallery__swipe" aria-hidden="true">
             {t.work.swipe} <Icon name="arrow-right" size={16} />

@@ -76,8 +76,10 @@ architectural drawing, gentle light).
 |---|---|---|---|
 | HERO | photo + MONOLITH logo | n/a (approved) | — |
 | 01 Paslaugos | 3 small bronze drawings (house frame / plastered wall + roller / interior) | **Partly** — the line style and light match, but as three small separate items they read as floating icons; the house frame repeats the house motif | One wide **building section-cut** in the contact style: one continuous drawing whose left part is structure (frame/masonry), middle a wall being finished, right a finished interior — "three directions" in one building, ~700 × 140 px, right of the heading |
-| 03 Darbai iš arti | 6 bronze mini-icons | **No** — exactly the "separate floating icons" to avoid | Remove them, or replace with one **close-up construction detail**: axonometric floor/wall build-up (tiles · adhesive · screed · insulation · slab; clinker corner), thin lines, no house |
+| 03 Darbai iš arti | 6 bronze mini-icons — **removed 2026-11-28 (owner)** | **No** — exactly the "separate floating icons" to avoid | Remove them, or replace with one **close-up construction detail**: axonometric floor/wall build-up (tiles · adhesive · screed · insulation · slab; clinker corner), thin lines, no house |
 | 04 Kaip dirbame | 4-stage construction sequence (SVG) | **Yes** — closest to the reference (thin lines, perspective, light) | Keep |
 | 05 Kontaktai | modern house drawing | Reference | Do not change |
 | Service pages | the matching small drawing above the eyebrow | **Partly** — same floating-icon concern | Later: one wide drawing per service (structure / renovation / finishing scenes), each different |
 | Footer | none | ✓ | — |
+
+Art briefs for the replacement drawings: docs/ART-BRIEFS.md (owner generates, developer integrates).

@@ -404,20 +404,6 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
   .svc__cta .btn { width: 100%; justify-content: space-between; }
 }
 
-/* "03 Darbai iš arti": bronze icon composition right of the heading (v1.1.10). One row read as a single architectural
-   strip: icons share one scale (tallest ≈ 58 px, never taller than the heading block), bottom-aligned, evenly spaced,
-   no separators or base line (owner: laconic). No glow, no box. Hidden < 1200 px
-   (display:none → the lazy icons are never fetched). */
-.work__tools {
-  position: relative; flex: 0 1 auto; margin-left: auto; padding-bottom: 6px;
-  display: flex; align-items: flex-end; justify-content: flex-end; gap: clamp(20px, 2.1vw, 32px);
-}
-@media (min-width: 1200px) { .section-head--split:has(> .work__tools) { flex-wrap: nowrap; } } /* never wrap under the title */
-.work__tool { display: block; flex: none; width: auto; height: calc(var(--src-h) * min(0.365px, 0.0255vw)); opacity: 0.9; }
-/* source heights (px) — classes, not inline styles: the strict CSP blocks style attributes */
-.work__tool--1 { --src-h: 84; } .work__tool--2 { --src-h: 88; } .work__tool--3 { --src-h: 107; }
-.work__tool--4 { --src-h: 95; } .work__tool--5 { --src-h: 102; } .work__tool--6 { --src-h: 79; }
-@media (max-width: 1199px) { .work__tools { display: none; } }
 
 /* "01 Paslaugos": three service-direction drawings right of the heading (v1.1.13, styled like section 03: no line,
    compact right-aligned group, even gaps, bottom aligned with the title). ≥1200 px the header is a grid: eyebrow + title |
