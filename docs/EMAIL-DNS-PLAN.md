@@ -35,3 +35,6 @@ Risk: if an unknown service sends as @stonava.lt from an IP only matched by `a`/
 | `_dmarc` | TXT | `"v=DMARC1; p=none; rua=mailto:info@stonava.lt; fo=1"` → after 2–4 clean weeks `p=quarantine` |
 | `x._domainkey`, `_domainkey` | TXT | remove once IV no longer sends |
 Website form: `bash deploy/inquiry/setup-mail.sh hostinger` (switches SMTP to smtp.hostinger.com).
+
+## Status 2026-11-28
+MX/SPF/DKIM switched to Hostinger for info@stonava.lt — details, values and rollback in docs/EMAIL-MIGRATION.md (Migration log). DMARC still not published (owner decision).

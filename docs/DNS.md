@@ -48,3 +48,6 @@ nameservers answer 92.112.182.80 for @ (ns3/ns4 still report the old SOA serial 
   the "Before" table), or
 - edit the manual zone: `@` A back to 79.98.24.85 and delete the `www` row (empty value).
 TTL of the changed records is 15 min.
+
+### Change 2026-11-28 ~07:55 UTC — e-mail to Hostinger (owner-approved)
+MX → 5 mx1.hostinger.com. / 10 mx2.hostinger.com.; SPF → "v=spf1 include:_spf.mail.hostinger.com include:spf.serveriai.lt ~all"; added hostingermail-{a,b,c}._domainkey CNAME → hostingermail-{a,b,c}.dkim.mail.hostinger.com. Snapshot backups/dns/stonava.lt-zone-before-mx-20261128-074240.txt (+ .iv-editor.txt for rollback). Website records untouched. Details: EMAIL-MIGRATION.md.

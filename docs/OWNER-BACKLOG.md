@@ -28,8 +28,8 @@ Status v1.0.1 (2026-11-27). Items are ordered by importance.
 
 ## Phase III (2026-11-28)
 - **Light palette** (#F7F6F2 …): evaluated and not applied — see docs/AUDIT.md P3-07. Say if you want a light-section preview.
-- **v1.1.1 deployed 2026-11-28.** The enquiry form still opens the e-mail app (mailto) until the SMTP setup
-  (`deploy/inquiry/setup-mail.sh`) is done.
+- **v1.1.2 (2026-11-28):** enquiry form goes to info@ and rokas@ via Hostinger SMTP once the owner has run
+  `bash deploy/inquiry/setup-mail.sh` (info@ Hostinger password, typed by the owner) and the site is redeployed.
 
 ## Phase III close-out decisions (2026-11-28)
 - **Mobile action bar:** owner approved keeping the Call / Enquiry bar on mobile and tablet; it appears after

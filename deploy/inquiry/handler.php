@@ -10,7 +10,7 @@
  * - delivery: authenticated SMTP (implicit TLS) to the company mailbox; Reply-To = customer e-mail if given
  * - logs: month file with time, result, language, hashed-IP prefix — no names, contacts or messages
  * Config (0600, written by deploy/inquiry/setup-mail.sh, never in Git): config.php returning
- *   ['smtp_host','smtp_port','smtp_user','smtp_pass','from','to','salt']
+ *   ['smtp_host','smtp_port','smtp_user','smtp_pass','from','to','salt'] — 'to' = one address or a list of addresses
  */
 declare(strict_types=1);
 
@@ -86,8 +86,10 @@ function inq_header_value(string $s): string
 }
 
 /** Minimal SMTP client (implicit TLS, AUTH LOGIN). Throws RuntimeException on failure. */
-function inq_smtp_send(array $cfg, string $to, string $subject, string $body, ?string $replyTo): void
+function inq_smtp_send(array $cfg, $to, string $subject, string $body, ?string $replyTo): void
 {
+    $rcpts = array_values(array_filter(array_map('trim', (array)$to), fn($a) => (bool)filter_var($a, FILTER_VALIDATE_EMAIL)));
+    if (!$rcpts) throw new RuntimeException('no recipient');
     $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
     $s = @stream_socket_client("ssl://{$cfg['smtp_host']}:{$cfg['smtp_port']}", $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $ctx);
     if (!$s) throw new RuntimeException("connect: $errstr");
@@ -112,12 +114,12 @@ function inq_smtp_send(array $cfg, string $to, string $subject, string $body, ?s
     $cmd(base64_encode($cfg['smtp_user']), [334]);
     $cmd(base64_encode($cfg['smtp_pass']), [235]);
     $cmd("MAIL FROM:<{$cfg['from']}>", [250]);
-    $cmd("RCPT TO:<$to>", [250, 251]);
+    foreach ($rcpts as $r) $cmd("RCPT TO:<$r>", [250, 251]);
     $cmd('DATA', [354]);
     $headers = [
         'Date: ' . date('r'),
         'From: ' . inq_header_value('STONAVA svetainė') . " <{$cfg['from']}>",
-        "To: <$to>",
+        'To: ' . implode(', ', array_map(fn($r) => "<$r>", $rcpts)),
         'Subject: ' . inq_header_value($subject),
         'Message-ID: <' . bin2hex(random_bytes(12)) . '@stonava.lt>',
         'MIME-Version: 1.0',
@@ -218,7 +220,7 @@ if (PHP_SAPI === 'cli' && realpath($argv[0] ?? '') === __FILE__) {
         if ($mode === 'test') {
             inq_smtp_send($cfg, $cfg['to'], '[TEST] stonava.lt užklausų forma', "Tai bandomasis laiškas iš stonava.lt užklausų sistemos.\nAtsakyti nereikia.\n", null);
             inq_log('sent-test-cli');
-            echo "TEST e-mail accepted by {$cfg['smtp_host']} for {$cfg['to']}\n";
+            echo "TEST e-mail accepted by {$cfg['smtp_host']} for " . implode(', ', (array)$cfg['to']) . "\n";
         } else {
             $s = @stream_socket_client("ssl://{$cfg['smtp_host']}:{$cfg['smtp_port']}", $no, $err, 15);
             if (!$s) throw new RuntimeException("connect: $err");
