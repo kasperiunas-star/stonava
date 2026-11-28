@@ -26,6 +26,13 @@ No AAAA, CAA, DMARC, SRV.
 | `_domainkey` | default | TXT | "o=~;" |
 | `x._domainkey` | default | TXT | unchanged IV DKIM key |
 
+### Change 2026-11-28 ~05:45 UTC (owner request) — Google Search Console domain verification
+Added one row in the IV manual zone; all other rows unchanged (snapshot `backups/dns/stonava.lt-zone-before-20261128-053843.txt`):
+| Name | TTL | Type | Value |
+|---|---|---|---|
+| `@` | default | TXT | "google-site-verification=EkwcskzmZRz2V128fS0yGlzqdbkFbxOa4jdJWNIWzXM" |
+Keep this record — removing it un-verifies the Search Console property. It is separate from the SPF TXT record.
+
 Hostinger suggested `www CNAME stonava.lt`; an A record with the same IP was used (same result, matches the AN24
 pattern). Canonical address: `https://www.stonava.lt`; the bare domain is redirected by `.htaccess` once SSL is valid.
 
