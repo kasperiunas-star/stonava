@@ -172,7 +172,6 @@
 .social__link--soon:hover { transform: none; background: none; color: var(--c-bronze-light); border-color: var(--line-bronze-strong); }
 .social--compact { gap: 8px; }
 
-.contact__social { margin-top: var(--s5); }
 
 /* ---------- mobile action bar (src/components/MobileActions.tsx) ---------- */
 .mobile-actions { display: none; }
