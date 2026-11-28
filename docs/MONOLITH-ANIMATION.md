@@ -37,7 +37,8 @@ archive. Recording of the integrated site: `docs/review/v1.0.1/31-intro-desktop.
 - **Gate:** an inline script in `index.html` adds `html.intro-pending` before first paint when the intro
   will play, hiding the prerendered final HERO → no flash of the assembled logo. Released by the motion
   module as soon as the t=0 state is painted; 2.5 s safety timeout if JS fails.
-- Images get a 700 ms decode window; slow/failed assets → static final HERO immediately.
+- Images get a 700 ms decode window; slow/failed assets → static final HERO immediately. **Owner decision
+  2026-11-28: keep 700 ms** (protects loading on slow connections; on typical 4G the intro plays every time).
 - Skip button (`Praleisti animaciją`), clicks/focus in the header navigation or CTA, tab hidden, or a
   switch to reduced motion all finalize instantly. After skip, focus moves to the CTA.
 - `prefers-reduced-motion: reduce` → static HERO, no motion.

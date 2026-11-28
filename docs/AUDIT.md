@@ -106,3 +106,6 @@ Verification (local production build): qa checks 23/23; layout audit 0 FAIL / 0 
 | P3-14 | Contact not reachable while scrolling on phones | mobile action bar (Call + Enquiry) < 900 px, only after the HERO, hidden at contact/footer, fixed (no layout shift), inert when hidden | DONE |
 | P3-15 | AGENTS.md re-created by another tool and committed | removed again, added to .gitignore | DONE |
 | P3-16 | Lighthouse simulated vs real throttling disagree for the intro | documented with measurements; no metric manipulation | DOCUMENTED |
+
+Owner decisions 2026-11-28: mobile action bar kept (P3-14 DONE), 700 ms intro readiness window kept (P3-12/P3-16).
+WWW stays v1.0.8 (`1a3e220`); develop v1.1.1 awaits a deployment approval.

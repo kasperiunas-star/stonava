@@ -97,3 +97,9 @@ slow phones ~2 s of an empty stage. It now starts from a separate 0.26 KB boot m
 motion, timings and look are unchanged. **Owner decision:** on slow connections the v1.4 rule shows the static HERO
 when the logo layers are not ready within 700 ms; a longer window would show the intro to more slow phones at the
 cost of LCP.
+
+## Owner decisions (2026-11-28)
+- Mobile action bar "Paskambinti / Užklausa" — **kept**.
+- 700 ms readiness window for the intro assets — **kept** (static HERO on slow connections).
+- Graphite palette, 44 px title, no social icons until real profiles exist, 24 h intro rule — kept.
+- WWW stays v1.0.8; v1.1.1 remains on `develop` until a separate deployment approval.
