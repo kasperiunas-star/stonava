@@ -89,3 +89,4 @@ Total 141 = 141 (+ welcome); Hostinger 597.5 MB / 1 GB; dates 2026-07-31 … 202
 ### Enquiry form after the migration (v1.1.2)
 SMTP smtp.hostinger.com:465 as info@stonava.lt; recipients info@ + rokas@ (config.php 'to' list on the server, written by
 `deploy/inquiry/setup-mail.sh`, password typed by the owner, never in Git). The SPF record already includes Hostinger.
+Live since 2026-11-28 08:48 UTC — test + real enquiry delivered to both inboxes.
