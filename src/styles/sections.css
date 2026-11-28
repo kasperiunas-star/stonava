@@ -142,7 +142,7 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 
 /* ================= ABOUT (photo · text · audience) ================= */
 .about { background: var(--c-ink); }
-.services::before, .process::before, .contact::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--hairline); z-index: 1; }
+.services::before, .work::before, .process::before, .contact::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--hairline); z-index: 1; }
 .about__grid { display: grid; grid-template-columns: 4.2fr 5fr 2.6fr; gap: clamp(24px, 3.5vw, 56px); align-items: center; }
 .about__media { aspect-ratio: 4 / 3; }
 .about__media img { object-position: 40% 50%; }
@@ -165,7 +165,8 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 }
 
 /* ================= WORK (gallery, one row on desktop) ================= */
-.work { background: var(--c-ink); padding-top: 0; }
+/* v1.2.0: own top spacing + the shared hairline, so About and Work no longer run together as one long dark block */
+.work { position: relative; background: var(--c-ink); padding-top: clamp(48px, 2rem + 2.5vw, 80px); }
 .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(10px, 1.2vw, 18px); }
 .gallery__item figure { display: grid; gap: 10px; }
 .gallery__media { aspect-ratio: 4 / 5; }
@@ -252,7 +253,7 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 
 /* ================= FOOTER ================= */
 /* ================= FOOTER (v1.1.14) — three levels in normal flow: columns / social row / bottom ================= */
-.site-footer { position: relative; background: #0c0d0e; padding-top: clamp(40px, 4.5vw, 60px); color: var(--c-muted); font-size: var(--fs-sm); }
+.site-footer { position: relative; background: var(--c-footer); padding-top: clamp(40px, 4.5vw, 60px); color: var(--c-muted); font-size: var(--fs-sm); }
 .site-footer::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--hairline); }
 .site-footer a { text-decoration: none; transition: color var(--dur-fast) var(--ease); }
 .site-footer a:hover { color: var(--c-paper); }
@@ -285,7 +286,7 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 .site-footer__group summary:focus-visible { outline: 2px solid var(--c-bronze-light); outline-offset: 3px; }
 .site-footer__group::details-content { block-size: 0; overflow: hidden; transition: block-size 280ms var(--ease), content-visibility 280ms allow-discrete; }
 .site-footer__group[open]::details-content { block-size: auto; }
-.site-footer__sublist { display: grid; margin: 2px 0 6px 2px !important; padding-left: 14px !important; border-left: 1px solid rgba(201, 160, 107, 0.35); }
+.site-footer ul.site-footer__sublist { display: grid; margin: 2px 0 6px 2px; padding-left: 14px; border-left: 1px solid var(--line-bronze); }
 .site-footer__sublist a { display: inline-flex; align-items: center; min-height: 28px; }
 
 /* level 2: social row between two fading bronze hairlines */
@@ -299,7 +300,7 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 /* level 3 */
 .site-footer__bottom {
   position: relative; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); flex-wrap: wrap;
-  margin-top: clamp(22px, 2.4vw, 30px); padding-block: 14px; font-size: var(--fs-xs); color: #8f8c87;
+  margin-top: clamp(22px, 2.4vw, 30px); padding-block: 14px; font-size: var(--fs-xs); color: var(--c-subtle);
 }
 .site-footer__bottom::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--c-line); }
 .site-footer__bottom p { margin: 0; }
@@ -356,8 +357,9 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 /* ================= SERVICE PAGES (SEO, v1.1.7) ================= */
 .service__links { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
 .service__links .service__more { margin-top: 0; }
-.service__detail { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-paper); font-weight: 600; font-size: var(--fs-sm); text-decoration: underline; text-decoration-color: var(--line-bronze-strong); text-underline-offset: 4px; }
-.service__detail:hover { text-decoration-color: var(--c-bronze-light); }
+/* secondary link: quieter than the bronze primary CTA next to it (v1.2.0) */
+.service__detail { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-text); font-weight: 500; font-size: var(--fs-sm); text-decoration: underline; text-decoration-color: var(--link-line); text-underline-offset: 5px; }
+.service__detail:hover { color: var(--c-paper); text-decoration-color: var(--c-bronze-light); }
 
 .svc-page { padding: calc(var(--header-h) + clamp(20px, 3vw, 40px)) 0 var(--section-y); background: var(--c-ink); }
 .svc__crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 clamp(18px, 2.5vw, 32px); padding: 0; list-style: none; font-size: var(--fs-sm); color: var(--c-muted); }
@@ -374,7 +376,7 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 .svc__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px) clamp(28px, 5vw, 80px); padding: clamp(36px, 5vw, 64px) 0; }
 .svc__block h2 { font-size: clamp(20px, 1.6vw, 24px); margin: 0 0 14px; }
 .svc__block p { color: var(--c-paper); line-height: 1.6; margin: 0 0 12px; }
-.svc__where-title { margin-top: 28px !important; }
+.svc__block h2.svc__where-title { margin-top: 28px; }
 .svc__list, .svc__bullets, .svc__steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--c-paper); line-height: 1.55; }
 .svc__list li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; }
 .svc__list svg { margin-top: 3px; color: var(--c-bronze-light); }
@@ -390,7 +392,7 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 .svc__others h2 { font-size: clamp(20px, 1.6vw, 24px); margin: 0 0 16px; }
 .svc__others ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .svc__other { text-decoration: none; display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 18px 20px; border: 1px solid var(--c-line); border-radius: var(--radius); color: var(--c-paper); transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease); }
-.svc__other:hover { border-color: var(--line-bronze-strong); background: rgba(176, 141, 87, 0.06); }
+.svc__other:hover { border-color: var(--line-bronze-strong); background: var(--tint-bronze); }
 .svc__other strong { display: block; font-size: 17px; }
 .svc__other span span { display: block; color: var(--c-muted); font-size: var(--fs-sm); margin-top: 2px; }
 @media (max-width: 899px) {
@@ -430,3 +432,5 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
   /* source heights (px) — classes, not inline styles (strict CSP) */
   .services__art-img--1 { --src-h: 105; } .services__art-img--2 { --src-h: 107; } .services__art-img--3 { --src-h: 120; }
 }
+/* service pages: the direction's bronze drawing above the eyebrow (v1.2.0) */
+.svc__drawing { display: block; width: auto; height: clamp(52px, 4.4vw, 68px); margin: 0 0 18px; opacity: 0.92; }

@@ -7,6 +7,9 @@ import { useI18n } from '../i18n';
 import { Icon, type IconName } from '../components/Icon';
 import { Photo } from './Content';
 
+const SERVICE_DRAWINGS: Record<ServiceId, string> = { statyba: '01-statyba', remontas: '02-remontas', apdaila: '03-apdaila' };
+const SERVICE_DRAWING_SIZE: Record<ServiceId, [number, number]> = { statyba: [238, 105], remontas: [166, 107], apdaila: [196, 120] };
+
 /** Dedicated service page (SEO): what we do, how the work goes, what affects the price, where we work, enquiry CTA. */
 export function ServicePage({ id }: { id: ServiceId }) {
   const { t, lang } = useI18n();
@@ -30,8 +33,10 @@ export function ServicePage({ id }: { id: ServiceId }) {
 
         <header className="svc__head">
           <div className="svc__lead">
+            {/* this direction's bronze drawing (same set as the home "01 Paslaugos" header) — each page its own */}
+            <img className="svc__drawing" src={`/stonava/services/${SERVICE_DRAWINGS[id]}.webp`} alt="" width={SERVICE_DRAWING_SIZE[id][0]} height={SERVICE_DRAWING_SIZE[id][1]} decoding="async" />
             <p className="eyebrow">
-              <Icon name={card.icon as IconName} size={20} /> {c.services}
+              {c.services}
             </p>
             <h1 id="svc-title">{p.h1}</h1>
             <p className="svc__intro">{p.intro}</p>

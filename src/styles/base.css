@@ -39,8 +39,8 @@ p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 figure { margin: 0; }
 
-a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.2em; }
-a:hover { color: var(--c-paper); }
+a { color: inherit; text-decoration-color: var(--link-line); text-decoration-thickness: 1px; text-underline-offset: 0.22em; transition: color var(--dur-fast) var(--ease), text-decoration-color var(--dur-fast) var(--ease); }
+a:hover { color: var(--c-paper); text-decoration-color: var(--c-bronze-light); }
 
 :focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; border-radius: 2px; }
 main:focus { outline: none; }
