@@ -26,7 +26,7 @@
 .hero__content {
   position: relative; z-index: 2; width: 100%; margin: 0 auto;
   max-width: calc(var(--container) + 2 * var(--gutter));
-  padding: calc(var(--header-h) + clamp(28px, 5vh, 64px)) var(--gutter) clamp(64px, 9vh, 104px);
+  padding: calc(var(--header-h) + clamp(28px, 5vh, 64px)) var(--gutter) calc(clamp(64px, 9vh, 104px) + 40px); /* +40 px: block sits ~20 px higher (v1.1.5) */
 }
 .hero__logo {
   position: relative; width: clamp(320px, 35vw, 540px); aspect-ratio: 740 / 255;
@@ -87,8 +87,12 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 }
 @media (max-width: 650px) {
   .hero { min-height: max(620px, 100svh); justify-content: flex-end; }
-  .hero__content { padding: clamp(100px, 26vh, 250px) 20px 84px; }
-  .hero__logo { width: min(100%, 440px); margin-left: -1%; margin-bottom: 16px; }
+  /* the free height above the copy is split 85 / 15: the logo centre lands at ~40 % of the HERO (owner, v1.1.5); on short
+     screens the gaps shrink first, so the logo never overlaps the title. Layout only — the intro docks to this box. */
+  .hero__content { flex: 1; display: flex; flex-direction: column; padding: calc(var(--header-h) + 8px) 20px 84px; }
+  .hero__content::before { content: ""; flex: 0.85 1 0; }
+  .hero__copy { flex: 0.15 1 auto; display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero__logo { flex: none; width: min(100%, 440px); margin-left: -1%; margin-bottom: 16px; }
   .hero__building { bottom: auto; height: 66%; mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%); }
   .hero__building img { object-position: 45% 50%; }
   .hero__shade { background: linear-gradient(0deg, #111416 5%, rgba(17, 20, 22, 0.67) 46%, transparent 78%); }
