@@ -211,6 +211,8 @@ export function Contact() {
               </div>
             ))}
           </dl>
+          {/* decorative architecture illustration (generated concept, not a STONAVA project) — desktop only, lazy */}
+          <img className="contact__art" src="/stonava/contact/contact-architecture.webp" alt="" width={714} height={230} loading="lazy" decoding="async" />
         </div>
 
         <form className="form" noValidate onSubmit={onSubmit}>

@@ -233,6 +233,8 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 .contact__grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 4.5vw, 72px); align-items: start; }
 .contact__lead { margin-top: var(--s4); color: var(--c-muted); max-width: 28rem; }
 .contact__details { margin: var(--s6) 0 0; display: grid; }
+/* decorative architecture drawing under the company details (v1.1.9): transparent WebP, no frame — melts into the graphite */
+.contact__art { display: block; width: 100%; max-width: 560px; height: auto; margin: clamp(18px, 1.8vw, 26px) 0 0 -2%; opacity: 0.88; pointer-events: none; user-select: none; }
 .contact__detail { display: grid; grid-template-columns: 8rem 1fr; gap: var(--s4); padding: 12px 0; border-top: 1px solid var(--c-line); font-size: var(--fs-sm); }
 .contact__detail:last-child { border-bottom: 1px solid var(--c-line); }
 .contact__detail dt { display: flex; align-items: center; gap: 10px; color: var(--c-muted); }
@@ -243,6 +245,7 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 .contact .field textarea { min-height: 112px; }
 @media (max-width: 899px) {
   .contact__grid { grid-template-columns: 1fr; }
+  .contact__art { display: none; } /* stacked layout: keep the form close; display:none → the lazy image is never fetched */
   .contact__detail { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (max-width: 599px) { .contact .form { padding: 20px 16px; margin-inline: -4px; } }
