@@ -363,11 +363,11 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
    no separators or base line (owner: laconic). No glow, no box. Hidden < 1200 px
    (display:none → the lazy icons are never fetched). */
 .work__tools {
-  position: relative; flex: 0 1 clamp(480px, 52vw, 780px); margin-left: auto; padding-bottom: 4px;
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+  position: relative; flex: 0 1 auto; margin-left: auto; padding-bottom: 6px;
+  display: flex; align-items: flex-end; justify-content: flex-end; gap: clamp(24px, 2.5vw, 38px);
 }
 @media (min-width: 1200px) { .section-head--split:has(> .work__tools) { flex-wrap: nowrap; } } /* never wrap under the title */
-.work__tool { display: block; flex: none; width: auto; height: calc(var(--src-h) * min(0.54px, 0.0375vw)); opacity: 0.9; }
+.work__tool { display: block; flex: none; width: auto; height: calc(var(--src-h) * min(0.43px, 0.03vw)); opacity: 0.9; }
 /* source heights (px) — classes, not inline styles: the strict CSP blocks style attributes */
 .work__tool--1 { --src-h: 84; } .work__tool--2 { --src-h: 88; } .work__tool--3 { --src-h: 107; }
 .work__tool--4 { --src-h: 95; } .work__tool--5 { --src-h: 102; } .work__tool--6 { --src-h: 79; }
