@@ -2,9 +2,9 @@ import type { Dictionary } from './lt';
 
 const en: Dictionary = {
   meta: {
-    title: 'STONAVA — construction, renovation and finishing works',
+    title: 'Construction, renovation and finishing in Vilnius | STONAVA',
     description:
-      'STONAVA carries out construction, renovation and finishing works in apartments, private houses and commercial premises — from small refurbishments to larger projects.',
+      'Construction, renovation and finishing in Vilnius and the surrounding area – apartments, private houses and commercial premises, from small jobs to larger projects.',
     ogAlt: 'STONAVA logo and a modern house in the evening light',
     notFoundTitle: 'Page not found — STONAVA',
   },
@@ -54,7 +54,8 @@ const en: Dictionary = {
     eyebrow: 'Services',
     more: 'Discuss a project',
     title: 'Three areas of work',
-    lead: 'Get in touch about a single job or a whole project — from the foundations to the last skirting board.',
+    lead: 'We work in Vilnius and the surrounding area. Get in touch about a single job or a whole project — from the foundations to the last skirting board.',
+    detail: 'Learn more',
     items: [
       {
         id: 'statyba',

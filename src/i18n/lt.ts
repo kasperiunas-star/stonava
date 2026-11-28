@@ -1,9 +1,9 @@
 /** Lithuanian — default language and source of truth for the dictionary shape. */
 const lt = {
   meta: {
-    title: 'STONAVA — statybos, remonto ir apdailos darbai',
+    title: 'Statybos, remonto ir apdailos darbai Vilniuje | STONAVA',
     description:
-      'STONAVA atlieka statybos, remonto ir apdailos darbus butuose, individualiuose namuose ir komercinėse patalpose — nuo nedidelių atnaujinimų iki didesnių projektų.',
+      'Statybos, remonto ir apdailos darbai Vilniuje ir apylinkėse: butai, individualūs namai, komercinės patalpos – nuo nedidelių atnaujinimų iki didesnių projektų.',
     ogAlt: 'STONAVA logotipas ir šiuolaikinis namas vakaro šviesoje',
     notFoundTitle: 'Puslapis nerastas — STONAVA',
   },
@@ -53,7 +53,8 @@ const lt = {
     eyebrow: 'Paslaugos',
     more: 'Aptarti projektą',
     title: 'Trys darbų kryptys',
-    lead: 'Galite kreiptis dėl vieno darbo arba viso projekto – nuo pamatų iki paskutinės grindjuostės.',
+    lead: 'Dirbame Vilniuje ir apylinkėse. Galite kreiptis dėl vieno darbo arba viso projekto – nuo pamatų iki paskutinės grindjuostės.',
+    detail: 'Plačiau',
     items: [
       {
         id: 'statyba',

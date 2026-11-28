@@ -3,6 +3,8 @@ import { I18nProvider, useI18n } from './i18n';
 import type { Lang } from './config/site';
 import { langPath, privacyPath } from './config/site';
 import { PrivacyPage } from './sections/PrivacyPage';
+import { ServicePage } from './sections/ServicePage';
+import { servicePath, type ServiceId } from './config/servicePages';
 import { Hero } from './sections/Hero';
 import { About, Process, Services, Work } from './sections/Content';
 import { IconDefs } from './components/Icon';
@@ -77,6 +79,21 @@ export function Privacy({ lang }: { lang: Lang }) {
         <PrivacyPage />
       </main>
       <Footer />
+    </I18nProvider>
+  );
+}
+
+export function Service({ lang, id }: { lang: Lang; id: ServiceId }) {
+  return (
+    <I18nProvider lang={lang}>
+      <IconDefs />
+      <SkipLink />
+      <Header langHref={(l) => servicePath(id, l)} />
+      <main id="main" tabIndex={-1} className="svc-page">
+        <ServicePage id={id} />
+      </main>
+      <Footer />
+      <MobileActions />
     </I18nProvider>
   );
 }

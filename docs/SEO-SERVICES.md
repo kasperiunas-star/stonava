@@ -25,3 +25,6 @@ LT/EN/RU, correct hreflang, JSON-LD and the privacy page is the right state toda
 1. Confirm or remove each bullet. 2. Area served (cities/regions). 3. 3–5 real projects with photos (before/after
    only from the same viewpoint). 4. How estimates are made and what affects price (no prices required).
 5. Guarantee / contract principles if they exist.
+
+## Status 2026-11-28 (v1.1.7)
+Owner approved general service pages (Vilnius and surroundings) built from the confirmed scope and process; see docs/SEO.md. Owner can refine the wording; real projects/photos remain the next step.

@@ -51,6 +51,10 @@ export function Contact() {
   const startedRef = useRef(0);
   useEffect(() => {
     startedRef.current = Date.now();
+    // a service page links here with ?service=<id>: preselect the type of work
+    const fromUrl = new URLSearchParams(location.search).get('service');
+    // (after hydration, so the prerendered markup still matches)
+    if (fromUrl && t.services.items.some((s) => s.id === fromUrl)) queueMicrotask(() => setValues((v) => ({ ...v, service: fromUrl })));
     // a service card CTA preselects the type of work (keeps everything else the visitor typed)
     const onSelect = (e: Event) => {
       const id = (e as CustomEvent<string>).detail;

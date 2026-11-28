@@ -4,10 +4,11 @@ import { useI18n } from '../i18n';
 import { ABOUT_IMAGE, SERVICE_IMAGES, WORK_IMAGES } from '../config/media';
 import { Icon, type IconName } from '../components/Icon';
 import { ProcessIllustration } from '../components/ProcessIllustration';
+import { servicePath, type ServiceId } from '../config/servicePages';
 
 const srcset = (base: string) => `${base}-480.webp 480w, ${base}-800.webp 800w, ${base}-1200.webp 1200w`;
 
-function Photo({ base, alt, sizes, className }: { base: string; alt: string; sizes: string; className?: string }) {
+export function Photo({ base, alt, sizes, className }: { base: string; alt: string; sizes: string; className?: string }) {
   return (
     <img
       className={className}
@@ -57,7 +58,7 @@ export function About() {
 }
 
 export function Services() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   return (
     <section className="section services" id={SECTION_IDS.services} aria-labelledby="services-title">
       <div className="container">
@@ -85,12 +86,17 @@ export function Services() {
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
+                <div className="service__links">
+                <a className="service__detail" href={servicePath(s.id as ServiceId, lang)}>
+                  {t.services.detail} <span className="visually-hidden">– {s.title}</span>
+                </a>
                 <a className="service__more" href={`#${SECTION_IDS.contact}`} aria-label={`${t.services.more}: ${s.title}`}
                   onClick={() => window.dispatchEvent(new CustomEvent(SELECT_SERVICE_EVENT, { detail: s.id }))}
                 >
                   <span>{t.services.more}</span>
                   <Icon name="arrow-right" size={18} />
                 </a>
+                </div>
               </div>
             </article>
           ))}

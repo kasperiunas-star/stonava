@@ -4,6 +4,7 @@ import { Icon } from '../components/Icon';
 import { SocialLinks } from '../components/SocialLinks';
 import { langPath, privacyPath, site } from '../config/site';
 import { useI18n } from '../i18n';
+import { SERVICE_IDS, servicePath } from '../config/servicePages';
 
 export function Footer() {
   const { t, lang } = useI18n();
@@ -60,6 +61,9 @@ export function Footer() {
           <h2 className="site-footer__title" id="footer-nav-title">{t.footer.navTitle}</h2>
           <ul className="site-footer__links">
             <li><a href={`${home}#${SECTION_IDS.services}`}>{t.nav.services}</a></li>
+            {SERVICE_IDS.map((id) => (
+              <li key={id} className="site-footer__sub"><a href={servicePath(id, lang)}>{t.services.items.find((s) => s.id === id)?.title}</a></li>
+            ))}
             <li><a href={`${home}#${SECTION_IDS.about}`}>{t.nav.about}</a></li>
             <li><a href={`${home}#${SECTION_IDS.work}`}>{t.nav.work}</a></li>
             <li><a href={`${home}#${SECTION_IDS.contact}`}>{t.nav.contact}</a></li>

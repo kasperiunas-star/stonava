@@ -1,7 +1,9 @@
 import { DEFAULT_LANG, LANGS, langPath, privacyPath, site, type Lang } from './config/site';
 import { privacy } from './i18n/privacy';
 import { dictionaries } from './i18n/dictionaries';
-import { HERO_IMAGE } from './config/media';
+import { HERO_IMAGE, SERVICE_IMAGES } from './config/media';
+import { SERVICE_IDS, servicePath, type ServiceId } from './config/servicePages';
+import { servicePages, servicePagesCommon } from './i18n/servicePages';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const OG_LOCALE: Record<Lang, string> = { lt: 'lt_LT', en: 'en_GB', ru: 'ru_RU' };
@@ -70,7 +72,19 @@ function structuredData(lang: Lang) {
   }
   const sameAs = site.social.map((x) => x.url).filter(Boolean);
   if (sameAs.length) org.sameAs = sameAs;
-  return org;
+  // service area confirmed by the owner (2026-11-28); the three service pages as an offer catalogue
+  org.areaServed = { '@type': 'City', name: servicePagesCommon[lang].areaName };
+  org.knowsLanguage = ['lt', 'en', 'ru'];
+  org.hasOfferCatalog = {
+    '@type': 'OfferCatalog',
+    name: t.services.title,
+    itemListElement: SERVICE_IDS.map((id) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: t.services.items.find((s) => s.id === id)!.title, url: site.url + servicePath(id, lang) },
+    })),
+  };
+  const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, name: 'STONAVA', url: site.url + '/', inLanguage: lang, publisher: { '@id': `${site.url}/#organization` } };
+  return [org, website];
 }
 
 export function notFoundHead(lang: Lang): string {
@@ -88,5 +102,59 @@ export function privacyHead(lang: Lang): string {
     `<link rel="canonical" href="${url}" />`,
     ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url + privacyPath(l)}" />`),
     `<link rel="alternate" hreflang="x-default" href="${site.url + privacyPath(DEFAULT_LANG)}" />`,
+  ].join('\n    ');
+}
+
+/** <head> for a service page: own title/description, canonical, hreflang across the 3 languages, Open Graph,
+ *  Service + BreadcrumbList structured data (provider = the Organization on the landing page). */
+export function serviceHead(lang: Lang, id: ServiceId): string {
+  const p = servicePages[lang][id];
+  const c = servicePagesCommon[lang];
+  const t = dictionaries[lang];
+  const url = site.url + servicePath(id, lang);
+  const card = t.services.items.find((s) => s.id === id)!;
+  const image = `${site.url}${SERVICE_IMAGES[id]}-1200.webp`;
+  const ld = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: card.title,
+      serviceType: card.title,
+      description: p.metaDescription,
+      url,
+      image,
+      inLanguage: lang,
+      provider: { '@id': `${site.url}/#organization` },
+      areaServed: { '@type': 'City', name: c.areaName },
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: p.scopeTitle, itemListElement: p.scope.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.replace(/[.;]$/, '') } })) },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: c.home, item: site.url + langPath(lang) },
+        { '@type': 'ListItem', position: 2, name: c.services, item: `${site.url}${langPath(lang)}#services` },
+        { '@type': 'ListItem', position: 3, name: card.title, item: url },
+      ],
+    },
+  ];
+  return [
+    `<title>${esc(p.metaTitle)}</title>`,
+    `<meta name="description" content="${esc(p.metaDescription)}" />`,
+    `<meta name="robots" content="${site.allowIndexing ? 'index, follow' : 'noindex, nofollow'}" />`,
+    `<link rel="canonical" href="${url}" />`,
+    ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url + servicePath(id, l)}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${site.url + servicePath(id, DEFAULT_LANG)}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="STONAVA" />`,
+    `<meta property="og:title" content="${esc(p.metaTitle)}" />`,
+    `<meta property="og:description" content="${esc(p.metaDescription)}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:image" content="${image}" />`,
+    `<meta property="og:image:alt" content="${esc(card.imageAlt)}" />`,
+    `<meta property="og:locale" content="${OG_LOCALE[lang]}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
   ].join('\n    ');
 }

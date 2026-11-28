@@ -1,10 +1,11 @@
 /* eslint-disable react-refresh/only-export-components -- server entry, not hot-reloaded */
 import { renderToString } from 'react-dom/server';
-import { App, NotFound, Privacy } from './App';
+import { App, NotFound, Privacy, Service } from './App';
+import { SERVICE_IDS, servicePath, type ServiceId } from './config/servicePages';
 import { LANGS, langPath, privacyPath, site, type Lang } from './config/site';
-import { headTags, notFoundHead, privacyHead } from './seo';
+import { headTags, notFoundHead, privacyHead, serviceHead } from './seo';
 
-export { LANGS, langPath, privacyPath, site };
+export { LANGS, langPath, privacyPath, site, SERVICE_IDS, servicePath };
 export type { Lang };
 
 export function render(lang: Lang) {
@@ -17,4 +18,8 @@ export function render404(lang: Lang) {
 
 export function renderPrivacy(lang: Lang) {
   return { html: renderToString(<Privacy lang={lang} />), head: privacyHead(lang) };
+}
+
+export function renderService(lang: Lang, id: ServiceId) {
+  return { html: renderToString(<Service lang={lang} id={id} />), head: serviceHead(lang, id) };
 }
