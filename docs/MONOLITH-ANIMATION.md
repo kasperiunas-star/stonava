@@ -28,7 +28,7 @@ archive. Recording of the integrated site: `docs/review/v1.0.1/31-intro-desktop.
 | 4.5 s | settle: transforms removed, RAF cancelled, nothing keeps rendering |
 
 ## Behaviour
-- Plays on the **first visit and again only after ≥ 24 h without a visit** (v1.1.0). The gate script in
+- Plays on the **first visit and again only after ≥ 5 working days (Mon–Fri) without a visit** (owner, v1.1.14; was 24 h since v1.1.0). On localhost / 127.0.0.1 / *.local it **always** plays (owner: review convenience), unless navigator.webdriver is set (Playwright QA keeps testing the WWW rule). The gate script in
   `index.html` decides once per page load and sets `data-intro="play"`; `localStorage['stonava-last-visit']` holds only
   the time of the last visit (all languages, all pages). Never with a `#section` link, reduced motion or blocked storage.
 - **Early start (v1.1.1):** `src/hero/boot.ts` is a separate Vite entry injected by `scripts/prerender.mjs` before the React

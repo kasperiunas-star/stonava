@@ -10,9 +10,11 @@
     <!--app-head-->
     <script>
       /* MONOLITH intro gate: the single place that decides whether the intro plays on this page load.
-         Plays on the first visit and again only after ≥ 24 h without a visit (localStorage keeps just the
-         time of the last visit, shared by LT/EN/RU). Never on reload/language switch/back within 24 h, never
-         with a #section link, reduced motion or unavailable storage. Before first paint it hides the
+         WWW (owner 2026-11-28): first visit, then again only after ≥ 5 working days (Mon–Fri) without a visit
+         (localStorage keeps just the time of the last visit, shared by LT/EN/RU). Never on reload/language
+         switch/back within that period, never with a #section link, reduced motion or unavailable storage.
+         Local development/preview (localhost, 127.0.0.1, *.local): always plays (owner), except in automated
+         tests (navigator.webdriver), which keep exercising the real WWW rule. Before first paint it hides the
          prerendered final HERO so the assembled logo never flashes; released by src/hero/monolithMotion.ts
          (2.5 s safety timeout if JavaScript fails). ?intro=on / ?intro=off are review overrides. */
       (function () {
@@ -20,7 +22,11 @@
         try {
           var q = location.search, last = Number(localStorage.getItem(key)) || 0;
           var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-          play = /[?&]intro=on\b/.test(q) || (!/[?&]intro=off\b/.test(q) && !reduced && location.hash.length < 2 && now - last >= 864e5);
+          // working days (Mon–Fri) elapsed since the last visit; stops counting at 5
+          var wd = 0, t = new Date(last);
+          if (last) { while (wd < 5) { t.setDate(t.getDate() + 1); if (t.getTime() > now) break; if (t.getDay() % 6) wd++; } }
+          var local = /^(localhost|127\.0\.0\.1|\[::1\])$|\.local$/.test(location.hostname) && !navigator.webdriver;
+          play = /[?&]intro=on\b/.test(q) || (!/[?&]intro=off\b/.test(q) && !reduced && location.hash.length < 2 && (local || !last || wd >= 5));
           localStorage.setItem(key, String(now));
         } catch (e) { play = false; }
         if (play) {

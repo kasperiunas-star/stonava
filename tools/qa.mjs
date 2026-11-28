@@ -123,7 +123,9 @@ if (mode === 'checks') {
     log(page.errors.length === 0, 'intro console/network clean', page.errors.join(' | '));
     await ctx.close();
   }
-  // 1b. 24 h rule: 23 h ago → no intro; 25 h ago → intro; #section link → no intro
+  // 1b. replay rule (WWW, owner 2026-11-28): 5 working days. 4 working days ago → no intro; 7 calendar days
+  //     (always ≥ 5 working days) → intro; #section link → no intro. Playwright sets navigator.webdriver, so the
+  //     local "always play" mode is off here and the real rule is tested.
   {
     const { ctx, page } = await newPage();
     const probe = async (agoH, url = '/') => {
@@ -133,9 +135,10 @@ if (mode === 'checks') {
       await page.waitForTimeout(300);
       return page.evaluate(() => document.documentElement.getAttribute('data-intro') === 'play');
     };
-    log(!(await probe(23)), 'no intro 23 h after the last visit');
-    log(await probe(25), 'intro again 25 h after the last visit');
-    log(!(await probe(25, '/#contact')), 'no intro when opening a #section link');
+    log(!(await probe(24)), 'no intro 1 day after the last visit');
+    log(!(await probe(4 * 24 - 1)), 'no intro < 4 calendar days after the last visit (< 5 working days)');
+    log(await probe(7 * 24 + 1), 'intro again after a full week (≥ 5 working days)');
+    log(!(await probe(7 * 24 + 1, '/#contact')), 'no intro when opening a #section link');
     await page.goto(`${base}/en/`, { waitUntil: 'domcontentloaded' });
     log(!(await page.evaluate(() => document.documentElement.getAttribute('data-intro') === 'play')), 'no intro after switching language');
     await ctx.close();

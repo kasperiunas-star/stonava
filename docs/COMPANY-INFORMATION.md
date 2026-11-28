@@ -20,3 +20,13 @@ Not used (unverified generated mockup text): code 306440195, phone +370 686 1234
 
 Open point for the owner: directories still describe the company as a parking business; updating the activity
 description at rekvizitai.lt ("Papildyti informaciją") would make the public record consistent with the website.
+
+## Contacts update 2026-11-28 (owner)
+- Phones (public): +370 640 15551 (primary), +370 683 90736.
+- E-mails (public): info@stonava.lt (primary — form fallback, structured data, privacy contact), rokas@stonava.lt.
+- Single source: `src/config/site.ts` → `company.phones` / `company.emails` (+ `phone`/`email` = primary); rendered by `src/components/ContactList.tsx` (contact section, footer). SMTP and enquiry recipients unchanged.
+
+## Contacts update 2026-11-28 (owner)
+- Phones (public): +370 640 15551 (primary), +370 683 90736.
+- E-mails (public): info@stonava.lt (primary — form fallback, structured data, privacy contact), rokas@stonava.lt.
+- Single source: `src/config/site.ts` → `company.phones` / `company.emails` (+ `phone`/`email` = primary); rendered by `src/components/ContactList.tsx` (contact section, footer). SMTP and enquiry recipients unchanged.

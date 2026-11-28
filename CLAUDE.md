@@ -7,7 +7,7 @@ custom CSS, static prerender, LT/EN/RU, Hostinger target. Version: see `package.
 - **Brand is approved (MONOLITH v1.4)**: never redraw the S, never render the STONAVA wordmark as text,
   never swap logo layers, geometry, textures, proportions or the bronze insert. Logo = files in
   `public/stonava/logo/` (sources in `design/brand-v1.4/logo/`).
-- **Intro replay rule** (owner, 2026-11-28): first visit, then only after ≥ 24 h without a visit — decided by the gate
+- **Intro replay rule** (owner, 2026-11-28, updated v1.1.14): WWW — first visit, then only after ≥ 5 working days (Mon–Fri) without a visit; localhost/preview — always (automated tests keep the WWW rule) — decided by the gate
   script in `index.html` (localStorage last-visit time only). Do not move this logic into React.
 - **Signature intro is approved**: `src/hero/monolithMotion.ts` is a 1:1 port of the v1.4 module. Do not
   change paths/timings/docking or replace with WebGL/video. See `docs/MONOLITH-ANIMATION.md`.
@@ -29,7 +29,7 @@ custom CSS, static prerender, LT/EN/RU, Hostinger target. Version: see `package.
 - `npm run qa` (needs preview running) · `node tools/qa.mjs pages|intro|compare|checks <url>`
 - `node tools/audit.mjs <url>` (10 widths × 3 languages) · `node tools/csp-check.mjs` (after build) · `node tools/unused.mjs`
 - Performance: `node tools/serve-br.mjs` (dist with brotli, :4180) · `node tools/perf-scenarios.mjs <url> 3 slow4g|4g`
-  (first/repeat/24 h/reduced-motion LCP) — report Lighthouse simulated AND devtools-throttled (docs/DESIGN-REVIEW.md)
+  (first/repeat/after-24h/reduced-motion LCP) — report Lighthouse simulated AND devtools-throttled (docs/DESIGN-REVIEW.md)
 - Audit/task register: `docs/AUDIT.md` (ST-01…ST-22) · form E2E: `node tools/form-e2e.mjs <url> [chromium|firefox|webkit]`
   (build with `MSYS_NO_PATHCONV=1 VITE_FORM_ENDPOINT=/api/inquiry.php`) · `QA_BROWSER=firefox node tools/qa.mjs checks <url>`
 - `npm run assets:images|assets:brand|assets:icons` — regenerate derived assets

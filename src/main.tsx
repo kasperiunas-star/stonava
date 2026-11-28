@@ -8,7 +8,7 @@ import { isPrivacyPath, langFromPath } from './config/site';
 import { privacy } from './i18n/privacy';
 import { dictionaries } from './i18n/dictionaries';
 
-// last-visit time for the 24 h intro rule (pages without the intro gate, e.g. privacy, also count as a visit)
+// last-visit time for the intro replay rule (5 working days) (pages without the intro gate, e.g. privacy, also count as a visit)
 try {
   localStorage.setItem('stonava-last-visit', String(Date.now()));
 } catch {

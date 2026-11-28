@@ -2,10 +2,18 @@ import { SECTION_IDS } from '../config/sections';
 import { Lockup } from '../components/Logo';
 import { Icon } from '../components/Icon';
 import { SocialLinks } from '../components/SocialLinks';
+import { ContactList } from '../components/ContactList';
 import { langPath, privacyPath, site } from '../config/site';
 import { useI18n } from '../i18n';
 import { SERVICE_IDS, servicePath } from '../config/servicePages';
 
+/**
+ * Footer (v1.1.14): three horizontal levels in normal document flow —
+ *  1) four top-aligned columns: brand · company details · contacts · navigation (services open in place, <details>);
+ *  2) social row: "Follow us" + icons on one line between two fading bronze hairlines;
+ *  3) copyright / privacy / back to top.
+ * Opening "Services" only grows level 1; levels 2–3 move down with it (no absolute positions, no fixed heights, no JS).
+ */
 export function Footer() {
   const { t, lang } = useI18n();
   const year = new Date().getFullYear();
@@ -16,16 +24,12 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container site-footer__grid">
-        <div className="site-footer__brand">
+        <div className="site-footer__col site-footer__brand">
           <Lockup className="site-footer__logo" />
           <p>{t.footer.tagline}</p>
-          <div>
-            <h2 className="site-footer__title">{t.footer.followTitle}</h2>
-            <SocialLinks className="social--compact" />
-          </div>
         </div>
 
-        <div>
+        <div className="site-footer__col">
           <h2 className="site-footer__title">{c.legalName}</h2>
           <p className="site-footer__legal">
             {c.companyCode && <>{d.code} {c.companyCode}<br /></>}
@@ -39,36 +43,29 @@ export function Footer() {
           </p>
         </div>
 
-        <div>
+        <div className="site-footer__col">
           <h2 className="site-footer__title">{t.footer.contactsTitle}</h2>
           <ul className="site-footer__contacts">
-            {c.phone && (
-              <li>
-                <Icon name="phone" size={18} />
-                <a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a>
-              </li>
-            )}
-            {c.email && (
-              <li>
-                <Icon name="email" size={18} />
-                <a href={`mailto:${c.email}`}>{c.email}</a>
-              </li>
-            )}
+            <li>
+              <Icon name="phone" size={18} />
+              <ContactList kind="phone" />
+            </li>
+            <li>
+              <Icon name="email" size={18} />
+              <ContactList kind="email" />
+            </li>
           </ul>
         </div>
 
-        <nav aria-labelledby="footer-nav-title">
+        <nav className="site-footer__col" aria-labelledby="footer-nav-title">
           <h2 className="site-footer__title" id="footer-nav-title">{t.footer.navTitle}</h2>
           <ul className="site-footer__links">
-            {/* service pages collapsed under "Paslaugos" (owner): opens on click, no JS; links stay in the HTML for crawlers */}
             <li>
               <details className="site-footer__group">
-                <summary>
-                  {t.nav.services}
-                </summary>
-                <ul>
+                <summary>{t.nav.services}</summary>
+                <ul className="site-footer__sublist">
                   {SERVICE_IDS.map((id) => (
-                    <li key={id} className="site-footer__sub"><a href={servicePath(id, lang)}>{t.services.items.find((s) => s.id === id)?.title}</a></li>
+                    <li key={id}><a href={servicePath(id, lang)}>{t.services.items.find((s) => s.id === id)?.title}</a></li>
                   ))}
                 </ul>
               </details>
@@ -78,6 +75,13 @@ export function Footer() {
             <li><a href={`${home}#${SECTION_IDS.contact}`}>{t.nav.contact}</a></li>
           </ul>
         </nav>
+      </div>
+
+      <div className="container site-footer__social">
+        <span className="site-footer__rule" aria-hidden="true" />
+        <h2 className="site-footer__title site-footer__social-title">{t.footer.followTitle}</h2>
+        <SocialLinks className="social--footer" />
+        <span className="site-footer__rule" aria-hidden="true" />
       </div>
 
       <div className="container site-footer__bottom">

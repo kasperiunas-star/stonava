@@ -22,9 +22,12 @@ export const site = {
   company: {
     legalName: 'UAB STONAVA',
     brandName: 'STONAVA',
-    // verified 2026-11-27: rekvizitai.vz.lt/imone/uab_stonava (owner-provided source)
+    // primary contacts (form fallback, structured data, "Call" buttons): verified 2026-11-27 (rekvizitai.vz.lt) / owner
     phone: '+370 640 15551' as string | null,
-    email: 'info@stonava.lt' as string | null, // owner-provided 2026-11-27 (mailbox at IV)
+    email: 'info@stonava.lt' as string | null,
+    // all public contacts, shown one under another (owner 2026-11-28); the first entry is the primary one above
+    phones: ['+370 640 15551', '+370 683 90736'],
+    emails: ['info@stonava.lt', 'rokas@stonava.lt'],
     companyCode: '122040728' as string | null,
     vatCode: 'LT220407219' as string | null,
   },
@@ -58,3 +61,7 @@ export function langFromPath(pathname: string): Lang {
 
 /** Social / company profile icons incl. Rekvizitai.lt (owner, v1.1.6). Entries without a URL are shown inactive. */
 export const socialProfiles = () => site.social;
+
+/** Clickable contact hrefs (single source for every contact block). */
+export const telHref = (phone: string) => `tel:${phone.replace(/\s/g, '')}`;
+export const mailHref = (email: string) => `mailto:${email}`;

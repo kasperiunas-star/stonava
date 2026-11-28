@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { SECTION_IDS, SELECT_SERVICE_EVENT } from '../config/sections';
 import { Icon, type IconName } from '../components/Icon';
+import { ContactList } from '../components/ContactList';
 import { privacyPath, site } from '../config/site';
 import { useI18n } from '../i18n';
 
@@ -180,9 +181,9 @@ export function Contact() {
 
   const c = site.company;
   const d = t.contact.details;
-  const details: { icon: IconName; label: string; value: string | null; href?: string }[] = [
-    { icon: 'phone', label: d.phone, value: c.phone, href: c.phone ? `tel:${c.phone.replace(/\s/g, '')}` : undefined },
-    { icon: 'email', label: d.email, value: c.email, href: c.email ? `mailto:${c.email}` : undefined },
+  const details: { icon: IconName; label: string; value: string | null; list?: 'phone' | 'email' }[] = [
+    { icon: 'phone', label: d.phone, value: c.phones[0] ?? null, list: 'phone' },
+    { icon: 'email', label: d.email, value: c.emails[0] ?? null, list: 'email' },
     { icon: 'document', label: d.company, value: [c.legalName, c.companyCode && `${d.code} ${c.companyCode}`, c.vatCode && `${d.vat} ${c.vatCode}`].filter(Boolean).join('\n') },
   ];
   const errorCount = Object.keys(errors).length;
@@ -203,7 +204,7 @@ export function Contact() {
                 </dt>
                 <dd>
                   {x.value ? (
-                    x.href ? <a href={x.href}>{x.value}</a> : x.value
+                    x.list ? <ContactList kind={x.list} /> : x.value
                   ) : (
                     <span className="placeholder" data-placeholder="owner-backlog">{d.pending}</span>
                   )}
