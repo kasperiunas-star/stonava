@@ -210,7 +210,9 @@ if (mode === 'checks') {
     await page.locator('form button[type=submit]').click();
     await page.waitForTimeout(300);
     const status = await page.locator('.form__status').getAttribute('class').catch(() => '');
-    log(/not-configured|mailto|error/.test(status || '') && !/success/.test(status || ''), 'form never fakes success without a working backend', status);
+    // local preview has no backend → must never show success; the live site has a real endpoint (submission < 3 s is dropped as spam server-side, nothing is sent)
+    const local = /localhost|127.0.0.1/.test(base);
+    log(local ? /not-configured|mailto|error/.test(status || '') && !/success/.test(status || '') : /success/.test(status || ''), local ? 'form never fakes success without a working backend' : 'live form answers (fast QA submit is dropped as spam, nothing sent)', status);
     log(page.errors.length === 0, 'checks console/network clean', page.errors.join(' | '));
     await ctx.close();
   }
