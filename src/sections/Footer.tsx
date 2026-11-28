@@ -3,7 +3,7 @@ import { Lockup } from '../components/Logo';
 import { Icon } from '../components/Icon';
 import { SocialLinks } from '../components/SocialLinks';
 import { ContactList } from '../components/ContactList';
-import { langPath, privacyPath, site, socialProfiles } from '../config/site';
+import { langPath, privacyPath, site } from '../config/site';
 import { useI18n } from '../i18n';
 import { SERVICE_IDS, servicePath } from '../config/servicePages';
 
@@ -77,14 +77,10 @@ export function Footer() {
         </nav>
       </div>
 
-      {socialProfiles().length > 0 && (
-        <div className="container site-footer__social">
-          <span className="site-footer__rule" aria-hidden="true" />
-          <h2 className="site-footer__title site-footer__social-title">{t.footer.followTitle}</h2>
-          <SocialLinks className="social--footer" />
-          <span className="site-footer__rule" aria-hidden="true" />
-        </div>
-      )}
+      <div className="container site-footer__social">
+        <h2 className="site-footer__title site-footer__social-title">{t.footer.followTitle}</h2>
+        <SocialLinks className="social--footer" />
+      </div>
 
       <div className="container site-footer__bottom">
         <p>© {year} {c.legalName}. {t.footer.rights}</p>

@@ -59,9 +59,8 @@ export function langFromPath(pathname: string): Lang {
   return (LANGS as readonly string[]).includes(seg) ? (seg as Lang) : DEFAULT_LANG;
 }
 
-/** Real social profiles only (owner v1.1.14: no inactive icons). Rekvizitai.lt is a company record → shown with the
- *  company details, not here. The footer "Follow us" row appears automatically once at least one URL is filled in. */
-export const socialProfiles = () => site.social.filter((x) => x.url && x.id !== 'rekvizitai');
+/** Social / company profile icons incl. Rekvizitai.lt (owner: keep the icons; inactive until the URL is set). */
+export const socialProfiles = () => site.social;
 
 /** Clickable contact hrefs (single source for every contact block). */
 export const telHref = (phone: string) => `tel:${phone.replace(/\s/g, '')}`;

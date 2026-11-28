@@ -63,4 +63,4 @@ Status v1.0.1 (2026-11-27). Items are ordered by importance.
     184 px symbol; a vector or high-resolution master of the S symbol would give sharper icons.
 13. Social media: no profiles are shown. Provide URLs if they exist.
 
-- **Social links (v1.1.14):** the footer "Sekite mus" row is hidden until at least one real Facebook / Instagram / Google Maps / WhatsApp / YouTube URL is set in src/config/site.ts → social; it then appears automatically with only working icons.
+- **Social links:** icons shown (inactive until you send the real Facebook / Instagram / Google Maps / WhatsApp / YouTube URLs — set them in src/config/site.ts → social).

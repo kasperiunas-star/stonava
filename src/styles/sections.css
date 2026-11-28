@@ -289,9 +289,8 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 .site-footer__sublist a { display: inline-flex; align-items: center; min-height: 28px; }
 
 /* level 2: social row between two fading bronze hairlines */
-.site-footer__social { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 22px); margin-top: clamp(32px, 3.4vw, 48px); }
-.site-footer__rule { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201, 160, 107, 0.38)); }
-.site-footer__rule:last-child { background: linear-gradient(90deg, rgba(201, 160, 107, 0.38), transparent); }
+.site-footer__social { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: clamp(32px, 3.4vw, 48px); }
+/* "Follow us" + icons: one unit, exactly centred, no hairlines (owner) */
 .site-footer__social-title { margin: 0; white-space: nowrap; }
 .social--footer { gap: 10px; flex-wrap: nowrap; }
 .social--footer .social__link { width: 40px; height: 40px; }
@@ -324,8 +323,7 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
   .site-footer__col:nth-child(3) { grid-column: 1 / -1; order: -1; grid-row: 2; }
   .site-footer__brand { order: -2; }
   .site-footer__social { flex-wrap: wrap; justify-content: center; row-gap: 14px; }
-  .site-footer__rule { display: none; }
-  .site-footer__social-title { flex-basis: 100%; text-align: center; }
+  .site-footer__social-title { flex-basis: 100%; text-align: center; margin: 0; }
   .social--footer { justify-content: center; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
