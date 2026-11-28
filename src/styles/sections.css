@@ -360,17 +360,15 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 
 /* "03 Darbai iš arti": bronze icon composition right of the heading (v1.1.10). One row read as a single architectural
    strip: icons share one scale (tallest ≈ 58 px, never taller than the heading block), bottom-aligned, evenly spaced,
-   thin diagonal separators and a 1 px bronze base line that fades at both ends. No glow, no box. Hidden < 1200 px
+   no separators or base line (owner: laconic). No glow, no box. Hidden < 1200 px
    (display:none → the lazy icons are never fetched). */
 .work__tools {
-  position: relative; flex: 0 1 clamp(480px, 52vw, 780px); margin-left: auto; padding-bottom: 8px;
+  position: relative; flex: 0 1 clamp(480px, 52vw, 780px); margin-left: auto; padding-bottom: 4px;
   display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
 }
 @media (min-width: 1200px) { .section-head--split:has(> .work__tools) { flex-wrap: nowrap; } } /* never wrap under the title */
-.work__tools::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(201, 160, 107, 0.42) 12%, rgba(201, 160, 107, 0.42) 88%, transparent); }
 .work__tool { display: block; flex: none; width: auto; height: calc(var(--src-h) * min(0.54px, 0.0375vw)); opacity: 0.9; }
 /* source heights (px) — classes, not inline styles: the strict CSP blocks style attributes */
 .work__tool--1 { --src-h: 84; } .work__tool--2 { --src-h: 88; } .work__tool--3 { --src-h: 107; }
 .work__tool--4 { --src-h: 95; } .work__tool--5 { --src-h: 102; } .work__tool--6 { --src-h: 79; }
-.work__sep { flex: none; align-self: center; width: 1px; height: calc(46 * min(0.54px, 0.0375vw)); background: rgba(201, 160, 107, 0.32); transform: rotate(24deg); }
 @media (max-width: 1199px) { .work__tools { display: none; } }

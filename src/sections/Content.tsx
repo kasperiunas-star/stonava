@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SECTION_IDS, SELECT_SERVICE_EVENT } from '../config/sections';
 import { useI18n } from '../i18n';
 import { ABOUT_IMAGE, SERVICE_IMAGES, WORK_IMAGES } from '../config/media';
@@ -156,13 +156,10 @@ export function Work() {
             <p className="eyebrow"><span className="eyebrow__num" aria-hidden="true">03</span>{t.work.eyebrow}</p>
             <h2 id="work-title">{t.work.title}</h2>
           </div>
-          {/* bronze icon composition (decorative): six icons, thin diagonal separators and a fading bronze base line (CSS) — desktop only, lazy */}
+          {/* bronze icon composition (decorative): six icons, evenly spaced, no lines (owner) — desktop only, lazy */}
           <div className="work__tools" aria-hidden="true">
             {WORK_ICONS.map(([file, w, h], i) => (
-              <Fragment key={file}>
-                {i > 0 && <i className="work__sep" />}
-                <img className={`work__tool work__tool--${i + 1}`} src={`/stonava/work/icons/${file}.webp`} alt="" width={w} height={h} loading="lazy" decoding="async" />
-              </Fragment>
+                <img key={file} className={`work__tool work__tool--${i + 1}`} src={`/stonava/work/icons/${file}.webp`} alt="" width={w} height={h} loading="lazy" decoding="async" />
             ))}
           </div>
           <p className="gallery__swipe" aria-hidden="true">
