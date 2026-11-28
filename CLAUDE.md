@@ -4,6 +4,9 @@ Corporate landing page for UAB STONAVA (construction · renovation · finishing)
 custom CSS, static prerender, LT/EN/RU, Hostinger target. Version: see `package.json` (live: `https://www.stonava.lt/version.json`), live at **https://www.stonava.lt** (Hostinger, static).
 
 ## Non-negotiable
+- **Design benchmark (owner, 2026-11-28)**: section "05 KONTAKTAI" is final — never change it; all other sections follow its
+  aesthetic (docs/DESIGN-SYSTEM.md → "Design reference"). Avoid floating mini-icons, toy 3D, bright gold, glow, stone
+  textures, repeating the house motif.
 - **Brand is approved (MONOLITH v1.4)**: never redraw the S, never render the STONAVA wordmark as text,
   never swap logo layers, geometry, textures, proportions or the bronze insert. Logo = files in
   `public/stonava/logo/` (sources in `design/brand-v1.4/logo/`).

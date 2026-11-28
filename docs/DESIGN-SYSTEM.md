@@ -52,3 +52,32 @@ All transitions are short and disabled by `prefers-reduced-motion`.
 
 ## Background (v1.0.4)
 No stone/granite textures. HERO = one continuous graphite layer (`--graphite-0..3` + soft warm key light); other sections use graphite gradients, bronze hairlines and photography for depth.
+
+## Design reference — "05 KONTAKTAI" (owner-approved, 2026-11-28) — DO NOT CHANGE
+The contact section ("05 Kontaktai – Aptarkime jūsų projektą": heading, lead, details with hairlines, the architecture
+drawing under the company details, the form panel) is **final**. Its design must not be changed. It is the aesthetic
+benchmark for every other section.
+
+**Every section aims for the same level:**
+- one graphite + muted-bronze palette; subtle architectural / engineering graphics;
+- thin, precise lines; graphics melting into the background (transparent, no boxes);
+- realistic proportions and perspective; subtle warm light accents;
+- symmetric layout, balanced empty space, clear typographic hierarchy;
+- minimalism, solidity, individuality.
+
+**Avoid:** separate floating mini-icons, toy-like 3D, over-bright gold, neon glow, granite/stone textures, surplus
+decoration, repeating the same house motif in every section.
+
+**Each section gets its own thematic graphic, all sharing one artistic style** (fine bronze linework on graphite,
+architectural drawing, gentle light).
+
+### Audit of the integrated graphics against the reference (2026-11-28)
+| Section | Graphic | Matches the reference? | Proposal |
+|---|---|---|---|
+| HERO | photo + MONOLITH logo | n/a (approved) | — |
+| 01 Paslaugos | 3 small bronze drawings (house frame / plastered wall + roller / interior) | **Partly** — the line style and light match, but as three small separate items they read as floating icons; the house frame repeats the house motif | One wide **building section-cut** in the contact style: one continuous drawing whose left part is structure (frame/masonry), middle a wall being finished, right a finished interior — "three directions" in one building, ~700 × 140 px, right of the heading |
+| 03 Darbai iš arti | 6 bronze mini-icons | **No** — exactly the "separate floating icons" to avoid | Remove them, or replace with one **close-up construction detail**: axonometric floor/wall build-up (tiles · adhesive · screed · insulation · slab; clinker corner), thin lines, no house |
+| 04 Kaip dirbame | 4-stage construction sequence (SVG) | **Yes** — closest to the reference (thin lines, perspective, light) | Keep |
+| 05 Kontaktai | modern house drawing | Reference | Do not change |
+| Service pages | the matching small drawing above the eyebrow | **Partly** — same floating-icon concern | Later: one wide drawing per service (structure / renovation / finishing scenes), each different |
+| Footer | none | ✓ | — |
