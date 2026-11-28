@@ -133,7 +133,10 @@
 .field input:hover, .field select:hover, .field textarea:hover { border-color: #6d7174; }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--c-bronze-light); box-shadow: 0 0 0 3px rgba(211, 177, 132, 0.25); }
 .field [aria-invalid='true'] { border-color: var(--c-error); }
-.field__error { display: flex; gap: 6px; align-items: center; color: var(--c-error); font-size: var(--fs-sm); }
+.field__error { display: flex; gap: 6px; align-items: flex-start; color: var(--c-error); font-size: var(--fs-sm); line-height: 1.45; }
+.field__error svg { flex: none; margin-top: 2px; }
+/* focus() after a failed submit scrolls the field below the fixed header */
+.form input, .form select, .form textarea, .form__summary { scroll-margin-top: calc(var(--header-h, 72px) + 24px); }
 .field--hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s5); }
 .form__note { flex: 1 1 16rem; font-size: var(--fs-xs); color: var(--c-muted); line-height: 1.5; }
@@ -144,6 +147,11 @@
 }
 .form__summary svg, .form__status svg { flex: none; margin-top: 2px; }
 .form__summary { border-color: var(--c-error); color: var(--c-error); background: rgba(255, 177, 167, 0.06); }
+.form__summary-title { margin: 0 0 4px; font-weight: 600; }
+.form__summary-list { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; }
+.form__summary-list a { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.field__hint--split { display: flex; justify-content: space-between; gap: 12px; }
+.field__count { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .form__status--success { border-color: var(--c-success); color: var(--c-success); background: rgba(163, 216, 176, 0.06); }
 .form__status--error { border-color: var(--c-error); color: var(--c-error); background: rgba(255, 177, 167, 0.06); }
 .form__status--not-configured { border-color: var(--c-bronze); color: var(--c-bronze-light); background: rgba(176, 141, 87, 0.08); }

@@ -85,6 +85,9 @@ const en: Dictionary = {
   work: {
     eyebrow: 'Up close',
     title: 'From floor tiles to the roof',
+    swipe: 'Swipe',
+    slide: 'Photo {i} of {n}',
+    gallery: 'Work photos',
     items: [
       { id: 'tiles', title: 'Floor tiling', alt: 'A tradesman laying large floor tiles' },
       { id: 'bathroom', title: 'Bathroom', alt: 'A renovated bathroom with a walk-in shower and wood-tone furniture' },
@@ -129,6 +132,7 @@ const en: Dictionary = {
       namePh: 'First and last name',
       phonePh: '+370 6XX XXXXX',
       emailPh: 'name@gmail.com',
+      messageMin: 'At least 10 characters',
       phoneHint: 'Lithuanian number: +370 and 8 digits; other countries with their code',
       submit: 'Send enquiry',
       submitMail: 'Prepare e-mail',
@@ -140,8 +144,8 @@ const en: Dictionary = {
         name: 'Please enter your name.',
         phone: 'Please enter a phone number like +370 6XX XXXXX (8 digits after +370) or an international number with its country code.',
         email: 'Please enter a valid email address, e.g. name@gmail.com.',
-        message: 'Please write a short message (at least 10 characters).',
-        summary: 'Please check the highlighted fields.',
+        message: 'Please enter at least 10 characters — currently {n}.',
+        summary: 'The enquiry was not sent. Please correct:',
       },
       status: {
         success: 'Thank you! Your enquiry has been sent. We will be in touch shortly.',

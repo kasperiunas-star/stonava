@@ -12,6 +12,9 @@ type Errors = Partial<Record<Field, string>>;
 type Status = 'idle' | 'sending' | 'success' | 'error' | 'rate' | 'not-configured' | 'mailto';
 
 const LT_PREFIX = '+370 ';
+const MESSAGE_MIN = 10;
+/** characters as the server counts them: PHP mb_strlen(trim(...)) = code points */
+const len = (s: string) => Array.from(s.trim()).length;
 const EMPTY: Values = { name: '', phone: LT_PREFIX, email: '', service: '', message: '', website: '' };
 // local part @ domain labels . TLD (letters, ≥ 2); no spaces, no consecutive dots — the server re-checks and also looks up MX
 const EMAIL_RE = /^(?!.*\.\.)[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,24}$/;
@@ -58,19 +61,41 @@ export function Contact() {
   }, [t]);
   const statusRef = useRef<HTMLDivElement>(null);
 
+  const id = (name: string) => `${uid}-${name}`;
+  // same rules as the server (handler.php inq_validate); lengths in code points like PHP mb_strlen(trim(...))
+  const fieldError = (k: Field, v: Values): string | undefined => {
+    if (k === 'name') return len(v.name) < 2 ? f.errors.name : undefined;
+    if (k === 'phone') return validPhone(v.phone) ? undefined : f.errors.phone;
+    if (k === 'email') return EMAIL_RE.test(v.email.trim()) && v.email.trim().length <= 254 ? undefined : f.errors.email;
+    const n = len(v.message);
+    return n < MESSAGE_MIN ? f.errors.message.replace('{n}', String(n)) : undefined;
+  };
   const validate = (v: Values): Errors => {
     const e: Errors = {};
-    if (v.name.trim().length < 2) e.name = f.errors.name;
-    if (!validPhone(v.phone)) e.phone = f.errors.phone;
-    if (!EMAIL_RE.test(v.email.trim()) || v.email.trim().length > 254) e.email = f.errors.email;
-    if (v.message.trim().length < 10) e.message = f.errors.message;
+    for (const k of FIELDS) {
+      const msg = fieldError(k, v);
+      if (msg) e[k] = msg;
+    }
     return e;
+  };
+  const focusFirstError = (e: Errors) => {
+    const first = FIELDS.find((k) => e[k]);
+    if (first) requestAnimationFrame(() => document.getElementById(id(first))?.focus());
   };
 
   const update = <K extends keyof Values>(key: K, value: Values[K]) => {
     const next = { ...values, [key]: value };
     setValues(next);
-    if (submitted) setErrors(validate(next));
+    // after a failed submit only the edited field is re-checked; the other messages stay until those fields are edited
+    if (submitted && (FIELDS as string[]).includes(key)) {
+      setErrors((prev) => {
+        const e = { ...prev };
+        const msg = fieldError(key as Field, next);
+        if (msg) e[key as Field] = msg;
+        else delete e[key as Field];
+        return e;
+      });
+    }
     if (status !== 'idle' && status !== 'sending') setStatus('idle');
   };
 
@@ -80,7 +105,7 @@ export function Contact() {
     const errs = validate(values);
     setErrors(errs);
     if (Object.keys(errs).length) {
-      requestAnimationFrame(() => summaryRef.current?.focus());
+      focusFirstError(errs); // the summary (role=alert) is announced; focus goes straight to the field to fix
       return;
     }
     if (values.website) return; // honeypot: silently ignore bots
@@ -120,10 +145,11 @@ export function Contact() {
         startedRef.current = Date.now();
       } else if (res.status === 422 && data.fields) {
         const e: Errors = {};
-        for (const k of Object.keys(data.fields)) if ((FIELDS as string[]).includes(k)) e[k as Field] = f.errors[k as Field];
+        for (const k of Object.keys(data.fields)) if ((FIELDS as string[]).includes(k)) e[k as Field] = fieldError(k as Field, values) ?? f.errors[k as Field].replace('{n}', String(len(values.message)));
         setErrors(e);
+        setSubmitted(true);
         setStatus('idle');
-        requestAnimationFrame(() => summaryRef.current?.focus());
+        focusFirstError(e);
         return;
       } else {
         setStatus(res.status === 429 ? 'rate' : 'error'); // values stay in the form
@@ -136,8 +162,12 @@ export function Contact() {
     requestAnimationFrame(() => statusRef.current?.focus());
   };
 
-  const id = (name: string) => `${uid}-${name}`;
-  const invalid = (name: Field) => (errors[name] ? { 'aria-invalid': true as const, 'aria-describedby': id(`${name}-err`) } : {});
+  const invalid = (name: Field, hint?: string) => {
+    const describedBy = [errors[name] ? id(`${name}-err`) : '', hint ?? ''].filter(Boolean).join(' ') || undefined;
+    return errors[name] ? { 'aria-invalid': true as const, 'aria-describedby': describedBy } : { 'aria-describedby': describedBy };
+  };
+  const labels: Record<Field, string> = { name: f.name, phone: f.phone, email: f.email, message: f.message };
+  const messageLen = len(values.message);
   const errorText = (name: Field) =>
     errors[name] ? (
       <p className="field__error" id={id(`${name}-err`)}>
@@ -184,7 +214,26 @@ export function Contact() {
         <form className="form" noValidate onSubmit={onSubmit}>
           {submitted && errorCount > 0 && (
             <div className="form__summary" role="alert" tabIndex={-1} ref={summaryRef}>
-              <Icon name="alert" size={18} /> {f.errors.summary}
+              <Icon name="alert" size={18} />
+              <div>
+                <p className="form__summary-title">{f.errors.summary}</p>
+                <ul className="form__summary-list">
+                  {FIELDS.filter((k) => errors[k]).map((k) => (
+                    <li key={k}>
+                      <a
+                        href={`#${id(k)}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          document.getElementById(id(k))?.focus();
+                        }}
+                      >
+                        {labels[k]}
+                      </a>
+                      : {errors[k]}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           )}
 
@@ -252,12 +301,21 @@ export function Contact() {
               id={id('message')}
               name="message"
               rows={5}
+              maxLength={4000}
               required
               placeholder={f.messageHint}
               value={values.message}
               onChange={(e) => update('message', e.target.value)}
-              {...invalid('message')}
+              {...invalid('message', id('message-min'))}
             />
+            <p className="field__hint field__hint--split" id={id('message-min')}>
+              <span>{f.messageMin}</span>
+              {messageLen < MESSAGE_MIN && (
+                <span className="field__count" aria-hidden="true">
+                  {messageLen}/{MESSAGE_MIN}
+                </span>
+              )}
+            </p>
             {errorText('message')}
           </div>
 

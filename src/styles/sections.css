@@ -167,8 +167,30 @@ html.intro-pending main > section:not(.hero), main:has(> .hero.monolith-active) 
 .gallery__media { aspect-ratio: 4 / 5; }
 .gallery__item:hover img { transform: scale(1.04); }
 .gallery__title { font-weight: 600; font-size: var(--fs-sm); color: var(--c-paper); }
-@media (max-width: 1099px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 599px) { .gallery { grid-template-columns: repeat(2, 1fr); } .gallery__media { aspect-ratio: 1; } }
+@media (max-width: 1099px) and (min-width: 768px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+.gallery__swipe, .gallery__dots { display: none; }
+/* phones: horizontal swipe strip — the next photo peeks in so it is obvious there is more */
+@media (max-width: 767px) {
+  .gallery {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 74%; grid-template-columns: none; gap: 12px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1); padding: 2px var(--gutter) 6px; scrollbar-width: none;
+  }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery:focus-visible { outline: 2px solid var(--c-bronze-light); outline-offset: 4px; }
+  .gallery__item { scroll-snap-align: start; }
+  .gallery__media { aspect-ratio: 4 / 5; }
+  .gallery__item:hover img { transform: none; }
+  .section-head--split:has(.gallery__swipe) { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .gallery__swipe { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; color: var(--c-bronze-light); font-size: var(--fs-sm); white-space: nowrap; }
+  .gallery__swipe svg { animation: swipe-hint 1.6s var(--ease) 3; }
+  .gallery__dots { display: flex; justify-content: center; gap: 4px; margin-top: 14px; }
+  .gallery__dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+  .gallery__dots button::after { content: ""; position: absolute; inset: 10px 6px; border-radius: 2px; background: rgba(255, 255, 255, 0.22); transition: background var(--dur) var(--ease), inset var(--dur) var(--ease); }
+  .gallery__dots button.is-active::after { background: var(--c-bronze-light); inset: 10px 2px; }
+}
+@keyframes swipe-hint { 0%, 100% { transform: none; } 50% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .gallery__swipe svg { animation: none; } }
 
 /* ================= PROCESS (connected stages) ================= */
 .process {

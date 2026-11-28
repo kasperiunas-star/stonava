@@ -84,6 +84,9 @@ const lt = {
   work: {
     eyebrow: 'Darbai iš arti',
     title: 'Nuo plytelių iki stogo',
+    swipe: 'Braukite',
+    slide: 'Nuotrauka {i} iš {n}',
+    gallery: 'Darbų nuotraukos',
     items: [
       { id: 'tiles', title: 'Grindų plytelės', alt: 'Meistras kloja dideles grindų plyteles' },
       { id: 'bathroom', title: 'Vonios kambarys', alt: 'Atnaujintas vonios kambarys su dušu ir medžio spalvos baldais' },
@@ -128,6 +131,7 @@ const lt = {
       namePh: 'Vardas Pavardė',
       phonePh: '+370 6XX XXXXX',
       emailPh: 'vardas@gmail.com',
+      messageMin: 'Ne mažiau kaip 10 simbolių',
       phoneHint: 'Lietuvos numeris: +370 ir 8 skaitmenys; kitų šalių – su jų kodu',
       submit: 'Siųsti užklausą',
       submitMail: 'Paruošti el. laišką',
@@ -139,8 +143,8 @@ const lt = {
         name: 'Įveskite vardą.',
         phone: 'Įveskite telefono numerį formatu +370 6XX XXXXX (8 skaitmenys po +370).',
         email: 'Įveskite teisingą el. pašto adresą, pvz. vardas@gmail.com.',
-        message: 'Parašykite bent trumpą žinutę (ne mažiau kaip 10 simbolių).',
-        summary: 'Patikrinkite pažymėtus laukus.',
+        message: 'Įrašykite bent 10 simbolių – dabar {n}.',
+        summary: 'Užklausa neišsiųsta. Pataisykite:',
       },
       status: {
         success: 'Ačiū! Užklausa išsiųsta. Susisieksime artimiausiu metu.',

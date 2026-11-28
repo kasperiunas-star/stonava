@@ -33,7 +33,7 @@ for (const lang of LANGS) {
         const cs = getComputedStyle(el);
         if (cs.display === 'none' || cs.visibility === 'hidden' || el.closest('.visually-hidden,.field--hp,[hidden]')) continue;
         const b = el.getBoundingClientRect();
-        if (b.width && (b.right > vw + 1 || b.left < -1) && !el.closest('.hero__logo,.process,.site-nav,.skip-link')) out.outside.push(el.tagName + '.' + el.className);
+        if (b.width && (b.right > vw + 1 || b.left < -1) && !el.closest('.hero__logo,.process,.site-nav,.skip-link,.gallery') /* .gallery = phone swipe strip (scrolls horizontally by design) */) out.outside.push(el.tagName + '.' + el.className);
         if (['H1', 'H2', 'H3', 'P', 'A', 'BUTTON', 'LI', 'LABEL', 'SPAN', 'DD', 'DT'].includes(el.tagName) && el.scrollWidth > el.clientWidth + 2 && cs.overflow !== 'visible') out.clipped.push(el.tagName + ':' + el.textContent.trim().slice(0, 30));
         if ((el.tagName === 'A' || el.tagName === 'BUTTON' || el.tagName === 'SELECT' || el.tagName === 'INPUT') && b.width && (b.width < 24 || b.height < 24) && !el.closest('.site-footer__links,.contact__detail,.site-footer__contacts')) out.small.push(el.tagName + ':' + (el.textContent.trim() || el.getAttribute('aria-label') || el.className).slice(0, 25) + ` ${Math.round(b.width)}x${Math.round(b.height)}`);
       }

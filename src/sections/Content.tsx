@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { SECTION_IDS, SELECT_SERVICE_EVENT } from '../config/sections';
 import { useI18n } from '../i18n';
 import { ABOUT_IMAGE, SERVICE_IMAGES, WORK_IMAGES } from '../config/media';
@@ -101,6 +102,36 @@ export function Services() {
 
 export function Work() {
   const { t } = useI18n();
+  const items = Object.keys(WORK_IMAGES)
+    .map((id) => ({ p: t.work.items.find((x) => x.id === id), img: WORK_IMAGES[id] }))
+    .filter((x): x is { p: (typeof t.work.items)[number]; img: (typeof WORK_IMAGES)[string] } => !!x.p && !!x.img);
+  // phones (< 768 px): the list becomes a horizontal swipe strip (CSS scroll-snap); the dots show the position
+  const listRef = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const ul = listRef.current;
+    if (!ul) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const first = ul.firstElementChild as HTMLElement | null;
+        if (!first) return;
+        const step = first.offsetWidth + parseFloat(getComputedStyle(ul).columnGap || '0');
+        const atEnd = ul.scrollLeft + ul.clientWidth >= ul.scrollWidth - 4;
+        setActive(atEnd ? ul.children.length - 1 : Math.round(ul.scrollLeft / step));
+      });
+    };
+    ul.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      ul.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+  const goTo = (i: number) => {
+    const el = listRef.current?.children[i] as HTMLElement | undefined;
+    el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'start' });
+  };
   return (
     <section className="section work" id={SECTION_IDS.work} aria-labelledby="work-title">
       <div className="container">
@@ -109,25 +140,34 @@ export function Work() {
             <p className="eyebrow"><span className="eyebrow__num" aria-hidden="true">03</span>{t.work.eyebrow}</p>
             <h2 id="work-title">{t.work.title}</h2>
           </div>
+          <p className="gallery__swipe" aria-hidden="true">
+            {t.work.swipe} <Icon name="arrow-right" size={16} />
+          </p>
         </header>
-        <ul className="gallery">
-          {Object.keys(WORK_IMAGES).map((id) => {
-            const p = t.work.items.find((x) => x.id === id);
-            const img = WORK_IMAGES[id];
-            if (!p) return null;
-            if (!img) return null;
-            return (
-              <li className="gallery__item" key={p.id}>
-                <figure>
-                  <div className="gallery__media frame">
-                    <Photo base={img.base} alt={p.alt} sizes="(max-width: 599px) 50vw, (max-width: 1099px) 33vw, 16vw" />
-                  </div>
-                  <figcaption className="gallery__title">{p.title}</figcaption>
-                </figure>
-              </li>
-            );
-          })}
+        <ul className="gallery" ref={listRef} tabIndex={0} aria-label={t.work.gallery}>
+          {items.map(({ p, img }) => (
+            <li className="gallery__item" key={p.id}>
+              <figure>
+                <div className="gallery__media frame">
+                  <Photo base={img.base} alt={p.alt} sizes="(max-width: 767px) 74vw, (max-width: 1099px) 33vw, 16vw" />
+                </div>
+                <figcaption className="gallery__title">{p.title}</figcaption>
+              </figure>
+            </li>
+          ))}
         </ul>
+        <div className="gallery__dots">
+          {items.map(({ p }, i) => (
+            <button
+              key={p.id}
+              type="button"
+              className={i === active ? 'is-active' : undefined}
+              aria-label={t.work.slide.replace('{i}', String(i + 1)).replace('{n}', String(items.length))}
+              aria-current={i === active ? 'true' : undefined}
+              onClick={() => goTo(i)}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
