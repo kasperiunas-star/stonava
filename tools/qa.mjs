@@ -202,9 +202,10 @@ if (mode === 'checks') {
     await page.goto(`${base}/?intro=off#contact`, { waitUntil: 'networkidle' });
     await page.locator('form button[type=submit]').click();
     const errs = await page.locator('.field__error').count();
-    log(errs === 3, 'form validation shows 3 field errors on empty submit', String(errs));
+    log(errs === 4, 'form validation shows 4 field errors on empty submit (name, phone, email, message)', String(errs));
     await page.locator('input[name=name]').fill('Jonas');
-    await page.locator('input[name=contact]').fill('+370 600 00000');
+    await page.locator('input[name=phone]').fill('+370 600 00000');
+    await page.locator('input[name=email]').fill('jonas@example.com');
     await page.locator('textarea[name=message]').fill('Vonios kambario remontas, apie 6 m2.');
     await page.locator('form button[type=submit]').click();
     await page.waitForTimeout(300);

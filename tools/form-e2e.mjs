@@ -21,7 +21,8 @@ async function scenario(name, respond, check) {
   await page.goto(`${base}/?intro=off#contact`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(3100); // human-like fill time (server requires ≥ 3 s)
   await page.fill('input[name=name]', 'Jonas');
-  await page.fill('input[name=contact]', 'jonas@example.com');
+  await page.fill('input[name=phone]', '+370 600 00000');
+  await page.fill('input[name=email]', 'jonas@example.com');
   await page.selectOption('select[name=service]', 'remontas');
   await page.fill('textarea[name=message]', 'Vonios kambario remontas, apie 6 m2.');
   await check(page, calls);
@@ -57,9 +58,9 @@ await scenario('rate limit', () => ({ status: 429, body: { ok: false, error: 'ra
   await submit(p).click(); await p.waitForTimeout(900);
   log(/form__status--rate/.test(await status(p)), 'rate-limit message shown');
 });
-await scenario('server validation mapped to fields', () => ({ status: 422, body: { ok: false, error: 'validation', fields: { contact: 'contact' } } }), async (p) => {
+await scenario('server validation mapped to fields', () => ({ status: 422, body: { ok: false, error: 'validation', fields: { email: 'email' } } }), async (p) => {
   await submit(p).click(); await p.waitForTimeout(900);
-  log((await p.locator('#' + (await p.locator('input[name=contact]').getAttribute('aria-describedby'))).count()) === 1, 'server field error shown on the contact field');
+  log((await p.locator('#' + (await p.locator('input[name=email]').getAttribute('aria-describedby'))).count()) === 1, 'server field error shown on the email field');
 });
 // service card CTA preselects the type of work
 {

@@ -5,14 +5,35 @@ import { privacyPath, site } from '../config/site';
 import { SocialLinks } from '../components/SocialLinks';
 import { useI18n } from '../i18n';
 
-type Field = 'name' | 'contact' | 'message';
-type Values = { name: string; contact: string; service: string; message: string; website: string };
+type Field = 'name' | 'phone' | 'email' | 'message';
+const FIELDS: Field[] = ['name', 'phone', 'email', 'message'];
+type Values = { name: string; phone: string; email: string; service: string; message: string; website: string };
 type Errors = Partial<Record<Field, string>>;
 type Status = 'idle' | 'sending' | 'success' | 'error' | 'rate' | 'not-configured' | 'mailto';
 
-const EMPTY: Values = { name: '', contact: '', service: '', message: '', website: '' };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_RE = /^\+?[\d\s()-]{7,}$/;
+const LT_PREFIX = '+370 ';
+const EMPTY: Values = { name: '', phone: LT_PREFIX, email: '', service: '', message: '', website: '' };
+// local part @ domain labels . TLD (letters, ≥ 2); no spaces, no consecutive dots — the server re-checks and also looks up MX
+const EMAIL_RE = /^(?!.*\.\.)[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,24}$/;
+
+/** "861234567", "370 612 34567", "+37061234567" → "+370 612 34567"; foreign numbers keep their own country code. */
+function formatPhone(raw: string): string {
+  let d = raw.replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '');
+  if (/^8\d{8}$/.test(d)) d = '+370' + d.slice(1);
+  else if (/^370/.test(d)) d = '+' + d;
+  else if (d && !d.startsWith('+')) d = '+370' + d;
+  if (d.startsWith('+370')) {
+    // the national trunk "8" (8 6XX XXXXX) never follows +370 → drop it while the visitor types
+    const n = d.slice(4).replace(/^8/, '').slice(0, 8);
+    return (LT_PREFIX + n.slice(0, 3) + (n.length > 3 ? ' ' + n.slice(3) : '')).trimEnd();
+  }
+  return d.slice(0, 16);
+}
+/** Lithuania: +370 and exactly 8 digits; other countries: + country code, 8–15 digits in total (E.164). */
+function validPhone(v: string): boolean {
+  const d = v.replace(/\s/g, '');
+  return /^\+370\d{8}$/.test(d) || (/^\+[1-9]\d{7,14}$/.test(d) && !d.startsWith('+370'));
+}
 
 export function Contact() {
   const { t, lang } = useI18n();
@@ -39,9 +60,9 @@ export function Contact() {
 
   const validate = (v: Values): Errors => {
     const e: Errors = {};
-    const c = v.contact.trim();
-    if (!v.name.trim()) e.name = f.errors.name;
-    if (!EMAIL_RE.test(c) && !(PHONE_RE.test(c) && c.replace(/\D/g, '').length >= 7)) e.contact = f.errors.contact;
+    if (v.name.trim().length < 2) e.name = f.errors.name;
+    if (!validPhone(v.phone)) e.phone = f.errors.phone;
+    if (!EMAIL_RE.test(v.email.trim()) || v.email.trim().length > 254) e.email = f.errors.email;
     if (v.message.trim().length < 10) e.message = f.errors.message;
     return e;
   };
@@ -67,7 +88,7 @@ export function Contact() {
       // No delivery backend: hand the enquiry to the visitor's own e-mail app (never simulate sending).
       if (site.company.email) {
         const service = t.services.items.find((s) => s.id === values.service)?.title ?? (values.service ? f.serviceOther : f.serviceAny);
-        const body = [`${f.name}: ${values.name.trim()}`, `${f.contact}: ${values.contact.trim()}`, `${f.service}: ${service}`, '', values.message.trim()].join('\n');
+        const body = [`${f.name}: ${values.name.trim()}`, `${f.phone}: ${values.phone.trim()}`, `${f.email}: ${values.email.trim()}`, `${f.service}: ${service}`, '', values.message.trim()].join('\n');
         window.location.href = `mailto:${site.company.email}?subject=${encodeURIComponent(f.mailSubject)}&body=${encodeURIComponent(body)}`;
         setStatus('mailto');
         requestAnimationFrame(() => statusRef.current?.focus());
@@ -99,7 +120,7 @@ export function Contact() {
         startedRef.current = Date.now();
       } else if (res.status === 422 && data.fields) {
         const e: Errors = {};
-        for (const k of Object.keys(data.fields)) if (k === 'name' || k === 'contact' || k === 'message') e[k] = f.errors[k];
+        for (const k of Object.keys(data.fields)) if ((FIELDS as string[]).includes(k)) e[k as Field] = f.errors[k as Field];
         setErrors(e);
         setStatus('idle');
         requestAnimationFrame(() => summaryRef.current?.focus());
@@ -172,18 +193,41 @@ export function Contact() {
               <label htmlFor={id('name')}>
                 {f.name} <span className="field__req" aria-hidden="true">*</span>
               </label>
-              <input id={id('name')} name="name" type="text" autoComplete="name" required value={values.name} onChange={(e) => update('name', e.target.value)} {...invalid('name')} />
+              <input id={id('name')} name="name" type="text" autoComplete="name" required maxLength={100} placeholder={f.namePh} value={values.name} onChange={(e) => update('name', e.target.value)} {...invalid('name')} />
               {errorText('name')}
             </div>
             <div className="field">
-              <label htmlFor={id('contact')}>
-                {f.contact} <span className="field__req" aria-hidden="true">*</span>
+              <label htmlFor={id('phone')}>
+                {f.phone} <span className="field__req" aria-hidden="true">*</span>
               </label>
-              <input id={id('contact')} name="contact" type="text" autoComplete="email" required value={values.contact} onChange={(e) => update('contact', e.target.value)} {...invalid('contact')} />
-              {errorText('contact')}
+              <input
+                id={id('phone')}
+                name="phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                required
+                maxLength={20}
+                placeholder={f.phonePh}
+                value={values.phone}
+                onFocus={() => { if (!values.phone.trim()) update('phone', LT_PREFIX); }}
+                onChange={(e) => update('phone', e.target.value === '' || e.target.value === '+' ? e.target.value : formatPhone(e.target.value))}
+                {...invalid('phone')}
+                aria-describedby={errors.phone ? id('phone-err') : id('phone-hint')}
+              />
+              {!errors.phone && <p className="field__hint" id={id('phone-hint')}>{f.phoneHint}</p>}
+              {errorText('phone')}
             </div>
           </div>
 
+          <div className="form__row">
+            <div className="field">
+              <label htmlFor={id('email')}>
+                {f.email} <span className="field__req" aria-hidden="true">*</span>
+              </label>
+              <input id={id('email')} name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} required maxLength={254} placeholder={f.emailPh} value={values.email} onChange={(e) => update('email', e.target.value.trim())} {...invalid('email')} />
+              {errorText('email')}
+            </div>
           <div className="field">
             <label htmlFor={id('service')}>
               {f.service} <span className="field__optional">({f.optional})</span>
@@ -197,6 +241,7 @@ export function Contact() {
               ))}
               <option value="kita">{f.serviceOther}</option>
             </select>
+          </div>
           </div>
 
           <div className="field">

@@ -63,17 +63,29 @@ function inq_state(string $name, callable $fn)
     return $result;
 }
 
+/** The e-mail domain must be able to receive mail (MX, or A as the SMTP fallback). DNS unavailable → do not block. */
+function inq_mail_domain_ok(string $email): bool
+{
+    if (getenv('INQ_SKIP_DNS') === '1' || !function_exists('checkdnsrr')) return true;
+    $domain = substr(strrchr($email, '@') ?: '', 1);
+    if ($domain === '') return false;
+    $ascii = function_exists('idn_to_ascii') ? (idn_to_ascii($domain) ?: $domain) : $domain;
+    return checkdnsrr($ascii . '.', 'MX') || checkdnsrr($ascii . '.', 'A');
+}
+
 /** @return array<string,string> field => error code */
 function inq_validate(array $in): array
 {
     $e = [];
     $name = trim((string)($in['name'] ?? ''));
-    $contact = trim((string)($in['contact'] ?? ''));
+    $phone = trim((string)($in['phone'] ?? ''));
+    $email = trim((string)($in['email'] ?? ''));
     $message = trim((string)($in['message'] ?? ''));
-    if ($name === '' || mb_strlen($name) > 100) $e['name'] = 'name';
-    $isEmail = (bool)filter_var($contact, FILTER_VALIDATE_EMAIL);
-    $isPhone = (bool)preg_match('/^\+?[\d\s()\-]{7,25}$/', $contact) && strlen(preg_replace('/\D/', '', $contact)) >= 7;
-    if (!$isEmail && !$isPhone) $e['contact'] = 'contact';
+    if (mb_strlen($name) < 2 || mb_strlen($name) > 100) $e['name'] = 'name';
+    // Lithuania: +370 and exactly 8 digits; other countries: + country code, 8–15 digits (E.164)
+    $p = preg_replace('/[\s()\-]/', '', $phone);
+    if (!preg_match('/^\+370\d{8}$/', $p) && !(preg_match('/^\+[1-9]\d{7,14}$/', $p) && strncmp($p, '+370', 4) !== 0)) $e['phone'] = 'phone';
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254 || !inq_mail_domain_ok($email)) $e['email'] = 'email';
     if (mb_strlen($message) < 10 || mb_strlen($message) > 4000) $e['message'] = 'message';
     if (!in_array((string)($in['service'] ?? ''), INQ_SERVICES, true)) $e['service'] = 'service';
     return $e;
@@ -86,7 +98,58 @@ function inq_header_value(string $s): string
 }
 
 /** Minimal SMTP client (implicit TLS, AUTH LOGIN). Throws RuntimeException on failure. */
-function inq_smtp_send(array $cfg, $to, string $subject, string $body, ?string $replyTo): void
+/**
+ * Company-facing e-mail for one enquiry: plain text + business HTML (inline styles, tables, no external images,
+ * graphite/bronze like the website). Every value is HTML-escaped; the customer can be answered or called in one tap.
+ * @return array{text:string,html:string}
+ */
+function inq_message(array $d): array
+{
+    $h = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $tel = preg_replace('/[^\d+]/', '', $d['phone']);
+    $re = 'mailto:' . rawurlencode($d['email']) . '?subject=' . rawurlencode('Dėl Jūsų užklausos — UAB STONAVA');
+    $text = ($d['test'] ? "[TEST]\n" : '') . "NAUJA UŽKLAUSA IŠ WWW.STONAVA.LT\n" . str_repeat('=', 34) . "\n\n"
+        . "Vardas:        {$d['name']}\n"
+        . "Telefonas:     {$d['phone']}\n"
+        . "El. paštas:    {$d['email']}\n"
+        . "Darbų sritis:  {$d['service']}\n"
+        . "Kalba:         {$d['lang']}\n"
+        . "Gauta:         {$d['received']}\n\n"
+        . "Žinutė:\n{$d['message']}\n\n"
+        . "—\nAtsakykite klientui: mygtukas „Atsakyti“ siunčia tiesiai {$d['email']}.\n"
+        . "Laiškas sugeneruotas www.stonava.lt užklausų formos; svetainės serveryje jo turinys nesaugomas.\n";
+    $row = fn(string $k, string $v): string => '<tr><td style="padding:10px 0;border-bottom:1px solid #e7e2da;color:#7a7268;font-size:13px;width:130px;vertical-align:top">' . $k
+        . '</td><td style="padding:10px 0;border-bottom:1px solid #e7e2da;color:#1b1d20;font-size:15px;font-weight:600;vertical-align:top">' . $v . '</td></tr>';
+    $link = 'color:#8a6a3f;text-decoration:none';
+    $btn = fn(string $href, string $label, bool $primary): string => '<a href="' . $h($href) . '" style="display:inline-block;padding:12px 22px;margin:0 8px 8px 0;border-radius:4px;font-size:14px;font-weight:600;text-decoration:none;'
+        . ($primary ? 'background:#a9834f;color:#ffffff' : 'background:#ffffff;color:#1b1d20;border:1px solid #cfc7bb') . '">' . $label . '</a>';
+    $html = '<!doctype html><html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . $h('Nauja užklausa') . '</title></head>'
+        . '<body style="margin:0;padding:0;background:#f2efea;font-family:Segoe UI,Helvetica,Arial,sans-serif">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2efea;padding:24px 12px"><tr><td align="center">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:6px;overflow:hidden;border:1px solid #e2dcd2">'
+        . '<tr><td style="background:#16191c;padding:22px 28px;border-bottom:3px solid #a9834f">'
+        . '<div style="color:#c9a878;font-size:11px;letter-spacing:2px;text-transform:uppercase">' . ($d['test'] ? 'TEST · ' : '') . 'www.stonava.lt · užklausų forma</div>'
+        . '<div style="color:#ffffff;font-size:22px;font-weight:600;margin-top:6px">Nauja užklausa</div>'
+        . '<div style="color:#b9b2a8;font-size:14px;margin-top:4px">' . $h($d['service']) . ' · ' . $h($d['received']) . '</div></td></tr>'
+        . '<tr><td style="padding:24px 28px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+        . $row('Vardas', $h($d['name']))
+        . $row('Telefonas', '<a href="tel:' . $h($tel) . '" style="' . $link . '">' . $h($d['phone']) . '</a>')
+        . $row('El. paštas', '<a href="mailto:' . $h($d['email']) . '" style="' . $link . '">' . $h($d['email']) . '</a>')
+        . $row('Darbų sritis', $h($d['service']))
+        . $row('Svetainės kalba', $h($d['lang']))
+        . '</table></td></tr>'
+        . '<tr><td style="padding:16px 28px 4px"><div style="color:#7a7268;font-size:13px;margin-bottom:8px">Žinutė</div>'
+        . '<div style="background:#f7f5f1;border-left:3px solid #a9834f;padding:14px 16px;color:#1b1d20;font-size:15px;line-height:1.55">' . nl2br($h($d['message'])) . '</div></td></tr>'
+        . '<tr><td style="padding:20px 28px 8px">' . $btn($re, 'Atsakyti el. paštu', true) . $btn('tel:' . $tel, 'Skambinti ' . $h($d['phone']), false) . '</td></tr>'
+        . '<tr><td style="padding:12px 28px 22px;color:#9a9288;font-size:12px;line-height:1.5;border-top:1px solid #eee9e1">'
+        . 'UAB STONAVA · statyba, remontas, apdaila · <a href="https://www.stonava.lt" style="' . $link . '">www.stonava.lt</a><br>'
+        . 'Laiškas sugeneruotas svetainės užklausų formos. Mygtukas „Atsakyti“ atsako tiesiai klientui; svetainės serveryje turinys nesaugomas.</td></tr>'
+        . '</table></td></tr></table></body></html>';
+    return ['text' => $text, 'html' => $html];
+}
+
+/** @param string|array{text:string,html:string} $body plain text, or both parts for multipart/alternative */
+function inq_smtp_send(array $cfg, $to, string $subject, $body, ?string $replyTo): void
 {
     $rcpts = array_values(array_filter(array_map('trim', (array)$to), fn($a) => (bool)filter_var($a, FILTER_VALIDATE_EMAIL)));
     if (!$rcpts) throw new RuntimeException('no recipient');
@@ -123,12 +186,22 @@ function inq_smtp_send(array $cfg, $to, string $subject, string $body, ?string $
         'Subject: ' . inq_header_value($subject),
         'Message-ID: <' . bin2hex(random_bytes(12)) . '@stonava.lt>',
         'MIME-Version: 1.0',
-        'Content-Type: text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding: base64',
         'X-Mailer: stonava-inquiry',
     ];
     if ($replyTo) $headers[] = "Reply-To: <$replyTo>";
-    $data = implode("\r\n", $headers) . "\r\n\r\n" . rtrim(chunk_split(base64_encode($body), 76, "\r\n")) . "\r\n.";
+    $b64 = fn(string $s): string => rtrim(chunk_split(base64_encode($s), 76, "\r\n"));
+    if (is_array($body)) {
+        $bd = 'b' . bin2hex(random_bytes(12));
+        $headers[] = "Content-Type: multipart/alternative; boundary=\"$bd\"";
+        $payload = "--$bd\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . $b64($body['text'])
+            . "\r\n--$bd\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . $b64($body['html'])
+            . "\r\n--$bd--";
+    } else {
+        $headers[] = 'Content-Type: text/plain; charset=UTF-8';
+        $headers[] = 'Content-Transfer-Encoding: base64';
+        $payload = $b64($body);
+    }
+    $data = implode("\r\n", $headers) . "\r\n\r\n" . $payload . "\r\n.";
     $cmd($data, [250]);
     @fwrite($s, "QUIT\r\n");
     fclose($s);
@@ -184,20 +257,18 @@ function stonava_inquiry_main(?string $raw = null, ?array $srv = null): void
     if ($limited) { inq_log('ratelimit', $lang, $ipHash); inq_respond(429, ['ok' => false, 'error' => 'rate']); return; }
 
     $name = trim((string)$in['name']);
-    $contact = trim((string)$in['contact']);
+    $phone = trim((string)$in['phone']);
+    $email = trim((string)$in['email']);
     $service = (string)($in['service'] ?? '');
     $message = trim((string)$in['message']);
-    $labels = ['' => 'nenurodyta', 'statyba' => 'Statyba', 'remontas' => 'Remontas', 'apdaila' => 'Apdaila', 'kita' => 'Kita'];
+    $labels = ['' => 'Nenurodyta', 'statyba' => 'Statyba', 'remontas' => 'Remontas', 'apdaila' => 'Apdaila', 'kita' => 'Kita'];
     $test = !empty($in['test']);
-    $subject = ($test ? '[TEST] ' : '') . 'Užklausa iš stonava.lt — ' . $labels[$service] . ' — ' . $name;
-    $body = "Nauja užklausa iš www.stonava.lt\n\n"
-        . "Vardas: $name\n"
-        . "Telefonas / el. paštas: $contact\n"
-        . "Darbų sritis: {$labels[$service]}\n"
-        . "Svetainės kalba: " . strtoupper($lang) . "\n"
-        . "Gauta: " . date('Y-m-d H:i') . " (" . date_default_timezone_get() . ")\n\n"
-        . "Žinutė:\n$message\n\n— \nAtsakykite tiesiogiai klientui. Šis laiškas nėra saugomas svetainės serveryje.\n";
-    $replyTo = filter_var($contact, FILTER_VALIDATE_EMAIL) ? $contact : null;
+    $subject = ($test ? '[TEST] ' : '') . 'Nauja užklausa: ' . $labels[$service] . ' — ' . $name;
+    $body = inq_message([
+        'name' => $name, 'phone' => $phone, 'email' => $email, 'service' => $labels[$service],
+        'lang' => strtoupper($lang), 'received' => date('Y-m-d H:i'), 'message' => $message, 'test' => $test,
+    ]);
+    $replyTo = $email;
 
     try {
         inq_smtp_send($cfg, $cfg['to'], $subject, $body, $replyTo);
@@ -218,7 +289,10 @@ if (PHP_SAPI === 'cli' && realpath($argv[0] ?? '') === __FILE__) {
     $mode = $argv[1] ?? 'check';
     try {
         if ($mode === 'test') {
-            inq_smtp_send($cfg, $cfg['to'], '[TEST] stonava.lt užklausų forma', "Tai bandomasis laiškas iš stonava.lt užklausų sistemos.\nAtsakyti nereikia.\n", null);
+            inq_smtp_send($cfg, $cfg['to'], '[TEST] Nauja užklausa: Remontas — Bandomasis klientas', inq_message([
+                'name' => 'Bandomasis klientas', 'phone' => '+370 600 00000', 'email' => $cfg['from'], 'service' => 'Remontas',
+                'lang' => 'LT', 'received' => date('Y-m-d H:i'), 'message' => "Tai bandomasis laiškas iš stonava.lt užklausų sistemos.\nAtsakyti nereikia.", 'test' => true,
+            ]), null);
             inq_log('sent-test-cli');
             echo "TEST e-mail accepted by {$cfg['smtp_host']} for " . implode(', ', (array)$cfg['to']) . "\n";
         } else {
