@@ -24,6 +24,9 @@ const lt = {
     work: 'Darbai',
     contact: 'Kontaktai',
   },
+  mobileActions: {
+    enquiry: 'Užklausa',
+  },
   hero: {
     titleLead: 'Statome. Atnaujiname.',
     titleAccent: 'Kuriame.',
@@ -145,7 +148,6 @@ const lt = {
     },
   },
   footer: {
-    soon: 'netrukus',
     followTitle: 'Sekite mus',
     contactsTitle: 'Kontaktai',
     cookies: 'Slapukai nenaudojami',

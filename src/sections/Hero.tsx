@@ -16,12 +16,17 @@ export function Hero() {
   const ref = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
-    if (!ref.current) return;
-    // ?intro=on replays the intro, ?intro=off shows the static final HERO (review / QA helpers)
+    // Prerendered pages: src/hero/boot.ts already started the intro before React loaded — keep that instance.
+    if (!ref.current || window.__stonavaMonolith) return;
+    // dev / client-only render: mount here. ?intro=on replays, ?intro=off shows the static final HERO.
     const replay = /[?&]intro=on\b/.test(location.search);
     const off = /[?&]intro=off\b/.test(location.search);
     const m = mountMonolith(ref.current, { replay, manual: off, navSelector: '.site-header' });
-    return () => m.destroy();
+    window.__stonavaMonolith = m;
+    return () => {
+      m.destroy();
+      window.__stonavaMonolith = undefined;
+    };
   }, []);
 
   return (

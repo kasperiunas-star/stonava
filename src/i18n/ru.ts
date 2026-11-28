@@ -25,6 +25,9 @@ const ru: Dictionary = {
     work: 'Работы',
     contact: 'Контакты',
   },
+  mobileActions: {
+    enquiry: 'Запрос',
+  },
   hero: {
     titleLead: 'Строим. Обновляем.',
     titleAccent: 'Создаём.',
@@ -146,7 +149,6 @@ const ru: Dictionary = {
     },
   },
   footer: {
-    soon: 'скоро',
     followTitle: 'Мы в сети',
     contactsTitle: 'Контакты',
     cookies: 'Cookie не используются',

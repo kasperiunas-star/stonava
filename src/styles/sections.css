@@ -5,7 +5,7 @@
 .hero {
   --reveal: 1; --copy-reveal: 1; --flash: 0;
   position: relative; isolation: isolate; overflow: hidden;
-  min-height: clamp(600px, 86svh, 860px);
+  min-height: max(600px, 100vh); min-height: max(600px, 100svh); /* full first screen: the intro stage and the photograph need the whole viewport */
   display: flex; flex-direction: column; justify-content: center;
   background: #111416; color: var(--c-paper);
 }

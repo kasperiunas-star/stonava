@@ -27,6 +27,13 @@ const PATHS: Record<string, PiecePath> = {
   bronze: [0.64, 0.22, 10, -10, 0.68, 2.3],
 };
 
+declare global {
+  interface Window {
+    /** the single running intro instance (started by boot.ts on prerendered pages, or by the Hero component) */
+    __stonavaMonolith?: MonolithHandle;
+  }
+}
+
 export interface MonolithHandle {
   setTime(seconds: number): void;
   finish(): void;

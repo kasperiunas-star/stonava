@@ -11,6 +11,22 @@ const { render, render404, renderPrivacy, LANGS, langPath, privacyPath, site } =
 
 const template = await fs.readFile(path.join(DIST, 'index.html'), 'utf8');
 
+// Separate intro boot chunk (vite.config.ts input "boot"): injected only into the landing pages, before the React
+// bundle, so the MONOLITH intro starts without waiting for React. Its imports are modulepreloaded.
+const manifest = JSON.parse(await fs.readFile(path.join(DIST, '.vite', 'manifest.json'), 'utf8'));
+const bootEntry = manifest['src/hero/boot.ts'];
+if (!bootEntry) throw new Error('boot entry missing from the Vite manifest');
+const bootTags = [
+  ...(bootEntry.imports || []).map((k) => `<link rel="modulepreload" crossorigin href="/${manifest[k].file}">`),
+  `<script type="module" crossorigin src="/${bootEntry.file}"></script>`,
+].join('\n    ');
+const mainScript = `<script type="module" crossorigin src="/${manifest['index.html'].file}"></script>`;
+const withBoot = (html) => {
+  if (!html.includes(mainScript)) throw new Error('main script tag not found for the boot injection');
+  const tags = bootTags.split('\n    ').filter((t) => !html.includes(t)).join('\n    '); // Vite may already preload shared chunks
+  return html.replace(mainScript, `${tags}\n    ${mainScript}`);
+};
+
 function page(lang, { html, head }, attrs = '') {
   return template
     .replace('<html lang="lt">', `<html lang="${lang}">`)
@@ -22,7 +38,7 @@ function page(lang, { html, head }, attrs = '') {
 for (const lang of LANGS) {
   const out = path.join(DIST, langPath(lang), 'index.html');
   await fs.mkdir(path.dirname(out), { recursive: true });
-  await fs.writeFile(out, page(lang, render(lang)));
+  await fs.writeFile(out, withBoot(page(lang, render(lang))));
   console.log('prerendered', path.relative(DIST, out));
 }
 
@@ -130,4 +146,5 @@ ${canonical}
 );
 
 await fs.rm(path.resolve('dist-ssr'), { recursive: true, force: true });
+await fs.rm(path.join(DIST, '.vite'), { recursive: true, force: true }); // build manifest is not a public file
 console.log('sitemap.xml, robots.txt, .htaccess written; indexing', site.allowIndexing ? 'ENABLED' : 'disabled');

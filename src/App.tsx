@@ -9,6 +9,7 @@ import { IconDefs } from './components/Icon';
 import { Contact } from './sections/Contact';
 import { Footer } from './sections/Footer';
 import { Lockup } from './components/Logo';
+import { MobileActions } from './components/MobileActions';
 
 function SkipLink() {
   const { t } = useI18n();
@@ -34,6 +35,7 @@ export function App({ lang }: { lang: Lang }) {
         <Contact />
       </main>
       <Footer />
+      <MobileActions />
     </I18nProvider>
   );
 }

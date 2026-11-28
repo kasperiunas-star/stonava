@@ -25,6 +25,9 @@ const en: Dictionary = {
     work: 'Our work',
     contact: 'Contact',
   },
+  mobileActions: {
+    enquiry: 'Enquiry',
+  },
   hero: {
     titleLead: 'We build. We renovate.',
     titleAccent: 'We create.',
@@ -146,7 +149,6 @@ const en: Dictionary = {
     },
   },
   footer: {
-    soon: 'coming soon',
     followTitle: 'Follow us',
     contactsTitle: 'Contact',
     cookies: 'No cookies used',
