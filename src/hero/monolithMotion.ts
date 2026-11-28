@@ -7,7 +7,8 @@
  * only typing, the session key, the gate class and the external-navigation hook were added.
  */
 export const DURATION = 4.5;
-export const SESSION_KEY = 'stonava-monolith-v14-played';
+/** Whether the intro plays is decided once per page load by the gate script in index.html (data-intro="play"). */
+export const PLAY_ATTR = 'data-intro';
 /** Set on <html> by the inline gate script in index.html; hides the final hero until JS takes over. */
 export const GATE_CLASS = 'intro-pending';
 
@@ -69,7 +70,7 @@ export function mountMonolith(
     const t = Math.max(0, Math.min(time, DURATION));
     elapsed = t;
     if (t >= DURATION) {
-      settle(false);
+      settle();
       return;
     }
     if (!box || !view) measure();
@@ -108,7 +109,7 @@ export function mountMonolith(
     root.style.setProperty('--flash', String(Math.sin(Math.PI * clamp((t - 2.22) / 0.63)) * 0.82));
   }
 
-  function settle(save = true) {
+  function settle() {
     cancelAnimationFrame(raf);
     active = false;
     root.classList.remove('monolith-active');
@@ -120,13 +121,6 @@ export function mountMonolith(
     logo!.style.removeProperty('transform');
     for (const k of ['--reveal', '--copy-reveal', '--flash']) root.style.removeProperty(k);
     if (skip) skip.hidden = true;
-    if (save) {
-      try {
-        sessionStorage.setItem(SESSION_KEY, '1');
-      } catch {
-        /* storage unavailable: intro may replay, harmless */
-      }
-    }
     elapsed = DURATION;
     releaseGate();
   }
@@ -143,13 +137,8 @@ export function mountMonolith(
   }
 
   async function begin() {
-    let played = false;
-    try {
-      played = sessionStorage.getItem(SESSION_KEY) === '1';
-    } catch {
-      /* ignore */
-    }
-    if (reduced.matches || (!replay && played) || document.hidden) {
+    const decided = document.documentElement.getAttribute(PLAY_ATTR) === 'play';
+    if (reduced.matches || (!replay && !decided) || document.hidden) {
       releaseGate();
       return;
     }
@@ -163,7 +152,7 @@ export function mountMonolith(
     );
     const ok = await Promise.race([ready, new Promise<boolean>((r) => setTimeout(() => r(false), 700))]);
     if (dead || !active || !ok || reduced.matches || document.hidden) {
-      if (active) settle(false);
+      if (active) settle();
       return;
     }
     measure();
@@ -214,7 +203,7 @@ export function mountMonolith(
     finish: () => settle(),
     destroy() {
       dead = true;
-      settle(false);
+      settle();
       removeEventListener('resize', resize);
       reduced.removeEventListener('change', motion);
       document.removeEventListener('visibilitychange', visibility);

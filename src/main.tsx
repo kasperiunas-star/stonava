@@ -6,6 +6,13 @@ import { isPrivacyPath, langFromPath } from './config/site';
 import { privacy } from './i18n/privacy';
 import { dictionaries } from './i18n/dictionaries';
 
+// last-visit time for the 24 h intro rule (pages without the intro gate, e.g. privacy, also count as a visit)
+try {
+  localStorage.setItem('stonava-last-visit', String(Date.now()));
+} catch {
+  /* storage unavailable: the intro simply never plays */
+}
+
 const container = document.getElementById('root')!;
 const isNotFound = document.body.dataset.page === '404';
 const lang = langFromPath(location.pathname);

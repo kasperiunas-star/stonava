@@ -9,20 +9,25 @@
     <link rel="manifest" href="/site.webmanifest" />
     <!--app-head-->
     <script>
-      /* MONOLITH intro gate (v1.4): before first paint, hide the prerendered final HERO when the intro
-         is going to play, so the assembled logo never flashes. Released by src/hero/monolithMotion.ts;
-         the timeout is a safety net if JavaScript fails to load. */
+      /* MONOLITH intro gate: the single place that decides whether the intro plays on this page load.
+         Plays on the first visit and again only after ≥ 24 h without a visit (localStorage keeps just the
+         time of the last visit, shared by LT/EN/RU). Never on reload/language switch/back within 24 h, never
+         with a #section link, reduced motion or unavailable storage. Before first paint it hides the
+         prerendered final HERO so the assembled logo never flashes; released by src/hero/monolithMotion.ts
+         (2.5 s safety timeout if JavaScript fails). ?intro=on / ?intro=off are review overrides. */
       (function () {
+        var d = document.documentElement, play = false, key = 'stonava-last-visit', now = Date.now();
         try {
-          var d = document.documentElement;
-          var force = /[?&]intro=on\b/.test(location.search), off = /[?&]intro=off\b/.test(location.search);
-          var played = sessionStorage.getItem('stonava-monolith-v14-played') === '1';
+          var q = location.search, last = Number(localStorage.getItem(key)) || 0;
           var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (force || (!played && !reduced && !off)) {
-            d.classList.add('intro-pending');
-            setTimeout(function () { d.classList.remove('intro-pending'); }, 2500);
-          }
-        } catch (e) {}
+          play = /[?&]intro=on\b/.test(q) || (!/[?&]intro=off\b/.test(q) && !reduced && location.hash.length < 2 && now - last >= 864e5);
+          localStorage.setItem(key, String(now));
+        } catch (e) { play = false; }
+        if (play) {
+          d.setAttribute('data-intro', 'play');
+          d.classList.add('intro-pending');
+          setTimeout(function () { d.classList.remove('intro-pending'); }, 2500);
+        }
       })();
     </script>
   </head>

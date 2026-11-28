@@ -108,11 +108,11 @@ if (mode === 'checks') {
     const after = await page.evaluate(() => ({
       active: document.querySelector('.hero').classList.contains('monolith-active'),
       transform: document.querySelector('.hero__logo').style.transform,
-      played: sessionStorage.getItem('stonava-monolith-v14-played'),
+      played: localStorage.getItem('stonava-last-visit'),
       gate: document.documentElement.classList.contains('intro-pending'),
     }));
     log(!after.active && !after.transform && !after.gate, 'intro settles, no residual transform/gate', JSON.stringify(after));
-    log(after.played === '1', 'session flag stored');
+    log(Number(after.played) > Date.now() - 60000, 'last-visit time stored (localStorage)');
     const finalBox = await page.locator('.hero__logo').boundingBox();
     const d = Math.max(...['x', 'y', 'width', 'height'].map((k) => Math.abs(finalBox[k] - staticBox[k])));
     log(d < 1, 'final docked logo == static HERO logo position', `max delta ${d.toFixed(2)}px`);
@@ -121,6 +121,23 @@ if (mode === 'checks') {
     const replay = await page.evaluate(() => document.querySelector('.hero').classList.contains('monolith-active') || document.documentElement.classList.contains('intro-pending'));
     log(!replay, 'no replay on reload within the same session');
     log(page.errors.length === 0, 'intro console/network clean', page.errors.join(' | '));
+    await ctx.close();
+  }
+  // 1b. 24 h rule: 23 h ago → no intro; 25 h ago → intro; #section link → no intro
+  {
+    const { ctx, page } = await newPage();
+    const probe = async (agoH, url = '/') => {
+      await page.goto(`${base}/?intro=off`, { waitUntil: 'domcontentloaded' });
+      await page.evaluate((h) => localStorage.setItem('stonava-last-visit', String(Date.now() - h * 3600e3)), agoH);
+      await page.goto(base + url, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(300);
+      return page.evaluate(() => document.documentElement.getAttribute('data-intro') === 'play');
+    };
+    log(!(await probe(23)), 'no intro 23 h after the last visit');
+    log(await probe(25), 'intro again 25 h after the last visit');
+    log(!(await probe(25, '/#contact')), 'no intro when opening a #section link');
+    await page.goto(`${base}/en/`, { waitUntil: 'domcontentloaded' });
+    log(!(await page.evaluate(() => document.documentElement.getAttribute('data-intro') === 'play')), 'no intro after switching language');
     await ctx.close();
   }
   // 2. skip button
