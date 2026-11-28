@@ -102,4 +102,17 @@ cost of LCP.
 - Mobile action bar "Paskambinti / Užklausa" — **kept**.
 - 700 ms readiness window for the intro assets — **kept** (static HERO on slow connections).
 - Graphite palette, 44 px title, no social icons until real profiles exist, 24 h intro rule — kept.
-- WWW stays v1.0.8; v1.1.1 remains on `develop` until a separate deployment approval.
+- Deployment of v1.1.1 approved and done 2026-11-28 ("DIEK").
+
+## Live WWW v1.1.1 (deployed 2026-11-28 05:26, commit 65eef8f)
+| Measurement | WWW v1.0.8 | WWW v1.1.1 |
+|---|---|---|
+| perf-scenarios slow 4G, first visit | LCP 4.72 s | **2.83 s** (intro played 3/3 — CDN delivers layers within 700 ms) |
+| perf-scenarios 4G, first visit / repeat | 2.30 / 2.26 s | **2.04 / 0.62 s** |
+| Lighthouse mobile simulated | 94, LCP 2.9 s | 93–95, LCP 2.6–2.9 s |
+| Lighthouse mobile devtools throttling | 71, LCP 7.0 s | **85, LCP 3.7 s** |
+| Lighthouse desktop | 100 | 100, LCP 0.6 s |
+| CLS | 0 | 0 |
+Note: Lighthouse desktop *simulated* on the landing pages fails with `NO_NAVSTART` over HTTP/3 (Hostinger CDN) in this
+Chromium build; with `--chrome-flags="--headless=new --disable-quic"` it runs normally (100). Tool issue, not the site
+(privacy page and local build are unaffected).

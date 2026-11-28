@@ -28,17 +28,15 @@ Status v1.0.1 (2026-11-27). Items are ordered by importance.
 
 ## Phase III (2026-11-28)
 - **Light palette** (#F7F6F2 …): evaluated and not applied — see docs/AUDIT.md P3-07. Say if you want a light-section preview.
-- **Deploy v1.1.1** (24 h intro rule, early intro start, full-screen HERO, 44 px title, nav order/indicator, service
-  preselect, mobile action bar, privacy page, enquiry form code) — needs your separate permission; the form becomes
-  active only after the SMTP setup.
+- **v1.1.1 deployed 2026-11-28.** The enquiry form still opens the e-mail app (mailto) until the SMTP setup
+  (`deploy/inquiry/setup-mail.sh`) is done.
 
 ## Phase III close-out decisions (2026-11-28)
 - **Mobile action bar:** owner approved keeping the Call / Enquiry bar on mobile and tablet; it appears after
   the HERO and hides when contacts or footer are visible.
 - **Slow-asset animation fallback:** owner approved keeping the 700 ms readiness limit. If animation assets
   are not ready, the static HERO is shown to protect page loading performance.
-- **WWW deployment:** v1.1.1 remains on `develop` at `54786d8`; production remains v1.0.8. No deployment
-  approval was given, and the owner previously directed that WWW not be updated yet.
+- **WWW deployment:** owner approved ("DIEK"); v1.1.1 live since 2026-11-28 05:26 (`65eef8f`).
 
 ## Content to confirm
 7. **Service scope** — confirm every listed item, or tell us what to remove/add:

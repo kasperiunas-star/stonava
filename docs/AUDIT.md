@@ -109,3 +109,5 @@ Verification (local production build): qa checks 23/23; layout audit 0 FAIL / 0 
 
 Owner decisions 2026-11-28: mobile action bar kept (P3-14 DONE), 700 ms intro readiness window kept (P3-12/P3-16).
 WWW stays v1.0.8 (`1a3e220`); develop v1.1.1 awaits a deployment approval.
+
+Deployed 2026-11-28: WWW v1.1.1 (`65eef8f`), backup of v1.0.8 at private/backups/releases/public_html-20261127-200230.tgz.
