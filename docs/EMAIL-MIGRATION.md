@@ -118,3 +118,7 @@ Snapshot `backups/dns/stonava.lt-zone-before-cleanup-20261128-092853.txt` (incl.
 - Form e-mail (v1.1.4): sender name "UAB STONAVA – užklausų forma", headers `Auto-Submitted: auto-generated`,
   `Content-Language: lt`.
 Still open: final IMAP sync of info@ and rokas@ from IV (owner types the IV passwords); IV plan ends 2026-12-17.
+**Do not use Hostinger webmail "Allow list" for own domains:** in Hostinger webmail (Settings → Allow / Block lists)
+the incoming *Allow list* means "only accept mail from these addresses/domains" — adding `stonava.lt` would block every
+customer. To stop own messages landing in Spam, mark them "Not spam" (trains the filter); DMARC + Hostinger-only SPF
+(2026-11-28) remove the technical cause.
