@@ -57,6 +57,13 @@ export function About() {
   );
 }
 
+/** Service-direction drawings [file, width, height] — cut from one approved mock-up (shared scale). */
+const SERVICE_ART: [string, number, number][] = [
+  ['01-statyba', 238, 105],
+  ['02-remontas', 166, 107],
+  ['03-apdaila', 196, 120],
+];
+
 export function Services() {
   const { t, lang } = useI18n();
   return (
@@ -68,6 +75,12 @@ export function Services() {
             <h2 id="services-title">{t.services.title}</h2>
           </div>
           <p className="section-head__lead">{t.services.lead}</p>
+          {/* three service-direction drawings (decorative), fading bronze base line in CSS — desktop ≥1200 only, lazy */}
+          <div className="services__art" aria-hidden="true">
+            {SERVICE_ART.map(([file, w, h], i) => (
+              <img key={file} className={`services__art-img services__art-img--${i + 1}`} src={`/stonava/services/${file}.webp`} alt="" width={w} height={h} loading="lazy" decoding="async" />
+            ))}
+          </div>
         </header>
         <div className="services__list">
           {t.services.items.map((s) => (
