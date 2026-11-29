@@ -8,7 +8,7 @@ import { Icon, type IconName } from '../components/Icon';
 import { Photo } from './Content';
 
 const SERVICE_DRAWINGS: Record<ServiceId, string> = { statyba: '01-statyba', remontas: '02-remontas', apdaila: '03-apdaila' };
-const SERVICE_DRAWING_SIZE: Record<ServiceId, [number, number]> = { statyba: [238, 105], remontas: [166, 107], apdaila: [196, 120] };
+const SERVICE_DRAWING_SIZE: Record<ServiceId, [number, number]> = { statyba: [326, 152], remontas: [245, 153], apdaila: [290, 173] };
 
 /** Dedicated service page (SEO): what we do, how the work goes, what affects the price, where we work, enquiry CTA. */
 export function ServicePage({ id }: { id: ServiceId }) {

@@ -4,7 +4,7 @@ const en: Dictionary = {
   meta: {
     title: 'Construction, renovation and finishing in Vilnius | STONAVA',
     description:
-      'Construction, renovation and finishing in Vilnius and the surrounding area – apartments, private houses and commercial premises, from small jobs to larger projects.',
+      'Construction, renovation and finishing in Vilnius and nearby – houses, apartments and commercial premises, complete projects from foundations to finish.',
     ogAlt: 'STONAVA logo and a modern house in the evening light',
     notFoundTitle: 'Page not found — STONAVA',
   },
@@ -31,7 +31,7 @@ const en: Dictionary = {
   hero: {
     titleLead: 'We build. We renovate.',
     titleAccent: 'We create.',
-    lead: 'Construction, renovation and finishing works — from small refurbishments to larger projects.',
+    lead: 'Construction, renovation and finishing works – complete projects from the foundations to the final finish.',
     cta: "Let's discuss your project",
     call: 'Call us',
   },
@@ -40,7 +40,7 @@ const en: Dictionary = {
     title: 'Construction, renovation and finishing — from one team.',
     body: [
       'STONAVA is a construction, renovation and finishing company. We work on apartments, private houses and commercial premises.',
-      'We take on small jobs — a bathroom, a kitchen or new flooring — as well as larger projects. Before we start, we agree clearly on what we will do, what it will cost and when it will be finished.',
+      'We deliver complete construction, renovation and finishing projects – from agreeing the scope to handing over the site. Before we start, we agree clearly on what we will do, what it will cost and when it will be finished.',
     ],
     imageAlt: 'A tradesman laying laminate flooring in a bright room',
     audienceTitle: 'Who we work with',
@@ -54,7 +54,7 @@ const en: Dictionary = {
     eyebrow: 'Services',
     more: 'Discuss a project',
     title: 'Three areas of work',
-    lead: 'We work in Vilnius and the surrounding area. Get in touch about a single job or a whole project — from the foundations to the last skirting board.',
+    lead: 'We work in Vilnius and the surrounding area. We deliver projects end to end – from the foundations to the last skirting board.',
     detail: 'Learn more',
     items: [
       {
@@ -69,7 +69,7 @@ const en: Dictionary = {
         id: 'remontas',
         icon: 'renovation',
         title: 'Renovation',
-        text: 'Renovation of apartments, houses and premises — from a single room to an entire home.',
+        text: 'Complete renovation of apartments, houses and premises – from preparatory works to finishing.',
         scope: ['Apartment and house renovation', 'Bathroom and kitchen refurbishment', 'Partial and full renovation'],
         imageAlt: 'An apartment room under renovation: plasterboard walls, tools and materials',
       },
@@ -129,7 +129,7 @@ const en: Dictionary = {
       serviceAny: 'Not sure yet',
       serviceOther: 'Other',
       message: 'About your project',
-      messageHint: 'E.g. bathroom renovation in Vilnius, about 6 m², we would like to start in March',
+      messageHint: 'E.g. complete renovation of a 3-room apartment in Vilnius, about 75 m², we plan to start in spring',
       namePh: 'First and last name',
       phonePh: '+370 6XX XXXXX',
       emailPh: 'name@gmail.com',

@@ -3,7 +3,7 @@ const lt = {
   meta: {
     title: 'Statybos, remonto ir apdailos darbai Vilniuje | STONAVA',
     description:
-      'Statybos, remonto ir apdailos darbai Vilniuje ir apylinkėse: butai, individualūs namai, komercinės patalpos – nuo nedidelių atnaujinimų iki didesnių projektų.',
+      'Statybos, remonto ir apdailos darbai Vilniuje ir apylinkėse: individualūs namai, butai ir komercinės patalpos – kompleksiniai projektai nuo pamatų iki apdailos.',
     ogAlt: 'STONAVA logotipas ir šiuolaikinis namas vakaro šviesoje',
     notFoundTitle: 'Puslapis nerastas — STONAVA',
   },
@@ -30,7 +30,7 @@ const lt = {
   hero: {
     titleLead: 'Statome. Atnaujiname.',
     titleAccent: 'Kuriame.',
-    lead: 'Statybos, remonto ir apdailos darbai – nuo nedidelių atnaujinimų iki didesnių projektų.',
+    lead: 'Statybos, remonto ir apdailos darbai – kompleksiniai projektai nuo pamatų iki galutinės apdailos.',
     cta: 'Aptarkime jūsų projektą',
     call: 'Paskambinti',
   },
@@ -39,7 +39,7 @@ const lt = {
     title: 'Statyba, remontas ir apdaila – vienose rankose.',
     body: [
       'STONAVA – statybos, remonto ir apdailos darbų įmonė. Dirbame su butais, individualiais namais ir komercinėmis patalpomis.',
-      'Imamės ir nedidelių darbų – vonios, virtuvės ar grindų atnaujinimo, – ir didesnių projektų. Prieš pradėdami aiškiai sutariame, ką darome, kiek tai kainuos ir kada baigsime.',
+      'Vykdome kompleksinius statybos, remonto ir apdailos projektus – nuo darbų apimties suderinimo iki objekto perdavimo. Prieš pradėdami aiškiai sutariame, ką darome, kiek tai kainuos ir kada baigsime.',
     ],
     imageAlt: 'Meistras kloja laminuotas grindis šviesiame kambaryje',
     audienceTitle: 'Su kuo dirbame',
@@ -53,7 +53,7 @@ const lt = {
     eyebrow: 'Paslaugos',
     more: 'Aptarti projektą',
     title: 'Trys darbų kryptys',
-    lead: 'Dirbame Vilniuje ir apylinkėse. Galite kreiptis dėl vieno darbo arba viso projekto – nuo pamatų iki paskutinės grindjuostės.',
+    lead: 'Dirbame Vilniuje ir apylinkėse. Projektus vykdome kompleksiškai – nuo pamatų iki paskutinės grindjuostės.',
     detail: 'Plačiau',
     items: [
       {
@@ -68,7 +68,7 @@ const lt = {
         id: 'remontas',
         icon: 'renovation',
         title: 'Remontas',
-        text: 'Butų, namų ir patalpų remontas – nuo vieno kambario iki viso būsto.',
+        text: 'Kompleksinis butų, namų ir patalpų remontas – nuo paruošiamųjų darbų iki apdailos.',
         scope: ['Butų ir namų remontas', 'Vonios ir virtuvės atnaujinimas', 'Dalinis ir kapitalinis remontas'],
         imageAlt: 'Remontuojamas buto kambarys: gipso kartono sienos, įrankiai ir medžiagos',
       },
@@ -128,7 +128,7 @@ const lt = {
       serviceAny: 'Dar nežinau',
       serviceOther: 'Kita',
       message: 'Trumpai apie projektą',
-      messageHint: 'Pvz.: vonios kambario remontas Vilniuje, apie 6 m², norėtume pradėti kovo mėn.',
+      messageHint: 'Pvz.: kompleksinis 3 kambarių buto remontas Vilniuje, apie 75 m², planuojame pradėti pavasarį.',
       namePh: 'Vardas Pavardė',
       phonePh: '+370 6XX XXXXX',
       emailPh: 'vardas@gmail.com',

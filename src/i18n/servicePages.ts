@@ -135,10 +135,10 @@ export const servicePages: Record<Lang, Record<ServiceId, ServicePageText>> = {
     remontas: {
       metaTitle: 'Butų ir namų remontas Vilniuje – vonios, virtuvės | STONAVA',
       metaDescription:
-        'Butų ir namų remontas Vilniuje ir apylinkėse: vonios ir virtuvės atnaujinimas, dalinis ir kapitalinis remontas – nuo vieno kambario iki viso būsto. STONAVA.',
+        'Kompleksinis butų ir namų remontas Vilniuje ir apylinkėse: vonios ir virtuvės, dalinis ir kapitalinis remontas – nuo paruošiamųjų darbų iki apdailos. STONAVA.',
       h1: 'Butų ir namų remontas Vilniuje',
       intro:
-        'Remontuojame butus, namus ir kitas patalpas – nuo vieno kambario atnaujinimo iki viso būsto kapitalinio remonto. Pradedame nuo pokalbio ir, jei reikia, apžiūros, kad darbų apimtis ir sąmata atitiktų jūsų lūkesčius.',
+        'Atliekame kompleksinį butų, namų ir komercinių patalpų remontą – nuo paruošiamųjų darbų iki galutinės apdailos. Pradedame nuo pokalbio ir, jei reikia, apžiūros, kad darbų apimtis ir sąmata atitiktų jūsų lūkesčius.',
       scopeTitle: 'Ką atliekame',
       scope: [
         'Butų ir namų remontas – kambariai, koridoriai, visas būstas.',
@@ -229,10 +229,10 @@ export const servicePages: Record<Lang, Record<ServiceId, ServicePageText>> = {
     remontas: {
       metaTitle: 'Apartment and house renovation in Vilnius | STONAVA',
       metaDescription:
-        'Apartment and house renovation in Vilnius and the surrounding area: bathrooms and kitchens, partial and full renovation – from one room to the whole home. STONAVA.',
+        'Comprehensive apartment and house renovation in Vilnius: bathrooms and kitchens, partial and full renovation – from preparation to the final finish. STONAVA.',
       h1: 'Apartment and house renovation in Vilnius',
       intro:
-        'We renovate apartments, houses and other premises – from refreshing a single room to a full renovation of the whole home. We start with a conversation and, if needed, a site visit, so that the scope and the estimate match your expectations.',
+        'We carry out comprehensive renovation of apartments, houses and commercial premises – from preparatory works to the final finish. We start with a conversation and, if needed, a site visit, so that the scope and the estimate match your expectations.',
       scopeTitle: 'What we do',
       scope: [
         'Apartment and house renovation – rooms, hallways, the whole home.',
@@ -323,10 +323,10 @@ export const servicePages: Record<Lang, Record<ServiceId, ServicePageText>> = {
     remontas: {
       metaTitle: 'Ремонт квартир и домов в Вильнюсе – ванные, кухни | STONAVA',
       metaDescription:
-        'Ремонт квартир и домов в Вильнюсе и окрестностях: ванные и кухни, частичный и капитальный ремонт – от одной комнаты до всего жилья. STONAVA.',
+        'Комплексный ремонт квартир и домов в Вильнюсе и окрестностях: ванные и кухни, частичный и капитальный ремонт – от подготовительных работ до финишной отделки. STONAVA.',
       h1: 'Ремонт квартир и домов в Вильнюсе',
       intro:
-        'Ремонтируем квартиры, дома и другие помещения – от обновления одной комнаты до капитального ремонта всего жилья. Начинаем с разговора и, при необходимости, осмотра, чтобы объём работ и смета соответствовали вашим ожиданиям.',
+        'Выполняем комплексный ремонт квартир, домов и коммерческих помещений – от подготовительных работ до финишной отделки. Начинаем с разговора и, при необходимости, осмотра, чтобы объём работ и смета соответствовали вашим ожиданиям.',
       scopeTitle: 'Что мы выполняем',
       scope: [
         'Ремонт квартир и домов – комнаты, коридоры, всё жильё.',
