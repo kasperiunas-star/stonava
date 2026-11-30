@@ -5,7 +5,7 @@
  */
 
 /** HERO building: v1.5 #02 compact home (selected; #01 comparison in docs/ASSET-INVENTORY.md). */
-export const HERO_IMAGE = '/images/hero/compact-home';
+export const HERO_IMAGE = '/images/hero/home-v2';
 
 export const ABOUT_IMAGE = '/images/about/laminate';
 

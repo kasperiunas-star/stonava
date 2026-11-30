@@ -10,10 +10,11 @@ const OUT = 'public/images';
 const PHOTO = [1200, 800, 480];
 
 const jobs = [
-  // HERO: v1.5 #02 compact home (selected after in-page comparison with #01, see docs/ASSET-INVENTORY.md)
-  { src: '02-hero-compact-home.png', out: 'hero/compact-home', widths: [1672, 1280, 960, 640], quality: 76 },
-  // HERO mobile: right part of #02 (house + lit windows), used below 650px via <picture>
-  { src: '02-hero-compact-home.png', out: 'hero/compact-home-mobile', widths: [800, 560], quality: 74, extract: { left: 720, top: 0, width: 952, height: 941 } },
+  // HERO: owner's 'Hero 2' (2026-11-30; same 1672×941 frame as v1.5 #02, which it replaces — see docs/ASSET-INVENTORY.md).
+  // New file names (home-v2) so browsers that cached the old photo for 30 days fetch the new one.
+  { src: '02b-hero-2.png', out: 'hero/home-v2', widths: [1672, 1280, 960, 640], quality: 76 },
+  // HERO mobile: right part (house + lit windows), used below 650px via <picture>
+  { src: '02b-hero-2.png', out: 'hero/home-v2-mobile', widths: [800, 560], quality: 74, extract: { left: 720, top: 0, width: 952, height: 941 } },
   // Header/footer lockup: downscaled copy of the approved v1.4 artwork (no changes) for small displays
   { src: '../brand-v1.4/logo/stonava-header.png', out: '../stonava/logo/stonava-header', widths: [400], quality: 90 },
   // About

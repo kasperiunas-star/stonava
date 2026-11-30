@@ -22,7 +22,7 @@ All are AI illustrations, labelled on the page. No upscaling beyond native 1672 
 
 | Location | v1.5 file | Why |
 |---|---|---|
-| HERO (desktop 640–1672 px) | 02-hero-compact-home | dark sky behind logo, house on the right, single-storey = attainable |
+| HERO (desktop 640–1672 px, mobile crop x≥720) | 02b-hero-2 (owner "Hero 2", 2026-11-30; replaces 02-hero-compact-home, same 1672×941 frame) | dark sky behind logo, house further right, no branches; files public/images/hero/home-v2-* (also the OG image) |
 | HERO (mobile ≤650 px) | 02, right-side crop 952×941 | lit windows above logo on phones |
 | About | 09-laminate-installation | hands-on craft, approachable |
 | Services · Statyba | 03-masonry-and-roof-frame | ordinary masonry house, not a villa |
