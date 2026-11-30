@@ -12,8 +12,10 @@ custom CSS, static prerender, LT/EN/RU, Hostinger target. Version: see `package.
   `public/stonava/logo/` (sources in `design/brand-v1.4/logo/`).
 - **Intro replay rule** (owner, 2026-11-28, updated v1.1.14): WWW — first visit, then only after ≥ 5 working days (Mon–Fri) without a visit; localhost/preview — always (automated tests keep the WWW rule) — decided by the gate
   script in `index.html` (localStorage last-visit time only). Do not move this logic into React.
-- **Signature intro is approved**: `src/hero/monolithMotion.ts` is a 1:1 port of the v1.4 module. Do not
-  change paths/timings/docking or replace with WebGL/video. See `docs/MONOLITH-ANIMATION.md`.
+- **Signature intro is approved**: `src/hero/monolithMotion.ts` — v1.4 timings; since v1.2.3 (owner, 2026-11-30)
+  the pieces slide in horizontally and the lockup assembles at its final size and height, centred, then moves only
+  along X (`translate3d(dx,0,0)` → 0). The visible logo top must not move (±1 px). Do not add vertical motion,
+  scale, bounce or WebGL/video. See `docs/MONOLITH-ANIMATION.md`.
 - **No invented facts**: no years, project counts, reviews, awards, guarantees, prices, territory,
   social profiles. Company data in `src/config/site.ts` = only verified values
   (`docs/COMPANY-INFORMATION.md`); registered address and director are not published.

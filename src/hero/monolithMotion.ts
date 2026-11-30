@@ -1,24 +1,34 @@
 /**
  * MONOLITH signature intro — approved v1.4 motion (design/brand-v1.4/integration/monolith-motion.mjs).
  *
- * Camera-locked 2.5D: four registered 740×255 transparent stone layers (+ projected depth layers),
+ * Four registered 740×255 transparent stone layers,
  * the registered metallic wordmark and bronze divider travel into place and the same DOM lockup
- * docks into the large left HERO position. Timings, paths and easing are copied 1:1 from v1.4;
+ * docks into the large left HERO position. Piece paths and timings are copied 1:1 from v1.4;
  * only typing, the session key, the gate class and the external-navigation hook were added.
+ * Docking (owner, 2026-11-30, final): the lockup assembles at its final size and at its final height,
+ * centred horizontally in the HERO, holds, then slides left in ONE translate3d(dx,0,0) → 0 (no scale,
+ * no vertical motion, no overshoot) to its DOM position — the end state is transform:none, no layout change.
+ * Pieces (owner, 2026-11-30): they slide in horizontally only (the v1.4 X paths and timings; no vertical
+ * travel, rotation or scale) and without the projected depth layers (they reached above the faces and
+ * faded out on landing, which read as a ~7 px settle), so the visible top edge of the lockup never moves.
  */
 export const DURATION = 4.5;
+/** How long a first visit may wait for the logo images before the intro is skipped. Matches the 2.5 s safety
+ *  release of the gate in index.html. (700 ms skipped the intro on most first visits over slower networks:
+ *  the logo finished loading at ~2.5 s on 1.6 Mbit/s, so the page showed the static HERO until a reload.) */
+const READY_TIMEOUT = 2500;
 /** Whether the intro plays is decided once per page load by the gate script in index.html (data-intro="play"). */
 export const PLAY_ATTR = 'data-intro';
 /** Set on <html> by the inline gate script in index.html; hides the final hero until JS takes over. */
 export const GATE_CLASS = 'intro-pending';
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (t: number, a: number, b: number) => {
   const x = clamp((t - a) / (b - a));
   return x * x * (3 - 2 * x);
 };
 
+/** v1.4 paths; only x, start and end are used since 2026-11-30 (y, rot, rotY kept for reference). */
 type PiecePath = [x: number, y: number, rot: number, rotY: number, start: number, end: number];
 const PATHS: Record<string, PiecePath> = {
   lower: [-0.58, 0.73, -14, -8, 0.3, 1.98],
@@ -87,27 +97,19 @@ export function mountMonolith(
     root.classList.add('monolith-active');
     if (skip) skip.hidden = false;
 
-    const w = b.width;
-    const h = b.height;
-    const narrow = v.width < 650;
-    const large = Math.min(narrow ? 2.45 : 2.55, (v.height * 0.63) / (h * 0.88));
-    const lockScale = Math.min(narrow ? 0.94 : 1.13, (v.width * 0.87) / w);
+    const s = 1; // the lockup never scales — only the horizontal slide below moves it
     const wordIn = ease(t, 2.48, 3.05);
     const dock = ease(t, 3.02, 4.1);
-    const s = mix(large, lockScale, wordIn);
-    const px = mix((109 / 740) * w, w * 0.51, wordIn);
-    const py = mix((137 / 255) * h, h * 0.53, wordIn);
-    const dx = mix(v.left + v.width * 0.5 - b.left - px * s, 0, dock);
-    const dy = mix(v.top + v.height * 0.47 - b.top - py * s, 0, dock);
-    logo!.style.transform = `translate3d(${dx}px,${dy}px,0) scale(${mix(s, 1, dock)})`;
+    // horizontal only: offset = HERO horizontal centre − final lockup centre, eased to 0
+    const dx = (v.left + v.width / 2 - (b.left + b.width / 2)) * (1 - dock);
+    logo!.style.transform = `translate3d(${dx}px,0,0)`;
 
     for (const n of pieces) {
-      const [x, y, a, r, b0, c] = PATHS[n.dataset.piece!];
+      const [x, , , , b0, c] = PATHS[n.dataset.piece!];
       const k = ease(t, b0, c);
       const inv = 1 - k;
-      n.style.transform = `translate3d(${(v.width * x * inv) / s}px,${(v.height * y * inv) / s}px,0) rotate(${a * inv}deg) perspective(1200px) rotateY(${r * inv}deg) scale(${mix(0.88, 1, k)})`;
+      n.style.transform = `translate3d(${(v.width * x * inv) / s}px,0,0)`;
       n.style.opacity = String(ease(t, b0, b0 + 0.26));
-      n.style.setProperty('--depth-opacity', String(1 - ease(k, 0.68, 1)));
     }
     word!.style.opacity = String(wordIn);
     divider!.style.opacity = String(ease(t, 2.53, 3.12));
@@ -123,7 +125,6 @@ export function mountMonolith(
     for (const n of [...pieces, word!, divider!]) {
       n.style.removeProperty('opacity');
       n.style.removeProperty('transform');
-      n.style.removeProperty('--depth-opacity');
     }
     logo!.style.removeProperty('transform');
     for (const k of ['--reveal', '--copy-reveal', '--flash']) root.style.removeProperty(k);
@@ -157,7 +158,7 @@ export function mountMonolith(
       () => true,
       () => false,
     );
-    const ok = await Promise.race([ready, new Promise<boolean>((r) => setTimeout(() => r(false), 700))]);
+    const ok = await Promise.race([ready, new Promise<boolean>((r) => setTimeout(() => r(false), READY_TIMEOUT))]);
     if (dead || !active || !ok || reduced.matches || document.hidden) {
       if (active) settle();
       return;

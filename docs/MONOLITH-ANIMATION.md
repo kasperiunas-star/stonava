@@ -1,17 +1,21 @@
-# MONOLITH signature intro (approved v1.4)
+# MONOLITH signature intro (v1.4 timings, horizontal docking since v1.2.3)
 
 Source of truth: `design/brand-v1.4/` (copied unchanged from `originals/STONAVA-COMPLETE-v1.4.zip`,
 folder `03-HERO-v1.4`). Review clips of the approved motion: `design/brand-v1.4` README → MP4/WebM in the
 archive. Recording of the integrated site: `docs/review/v1.0.1/31-intro-desktop.webm`, `32-intro-mobile.webm`.
 
 ## How it is built
-- **Camera-locked 2.5D, no WebGL.** Four registered 740×255 transparent stone faces (`lower`, `bronze`,
-  `middle`, `upper`), four projected depth layers, registered bronze divider and metallic wordmark,
-  all on the same canvas, stacked in `.hero__logo` (`src/sections/Hero.tsx`).
+- **No WebGL.** Four registered 740×255 transparent stone faces (`lower`, `bronze`, `middle`, `upper`),
+  registered bronze divider and metallic wordmark, all on the same canvas, stacked in `.hero__logo`
+  (`src/sections/Hero.tsx`). The four projected depth layers (`part-*-depth.webp`) are no longer in the markup
+  since v1.2.3 (they only showed during the rotating fly-in); the files stay in `public/stonava/logo/`.
 - The PNG layers were re-encoded to **lossless WebP with exact alpha** (`public/stonava/logo/*.webp`);
   RGBA pixels verified identical to the v1.4 PNGs. Sources stay in `design/brand-v1.4/logo/`.
-- Motion: `src/hero/monolithMotion.ts` — a typed 1:1 port of `integration/monolith-motion.mjs`.
-  Paths, easing, timings, scale and docking maths are unchanged.
+- Motion: `src/hero/monolithMotion.ts` — typed port of `integration/monolith-motion.mjs` with the v1.4 timings and
+  easing. **Owner change v1.2.3 (2026-11-30):** the pieces use only the X part of their v1.4 paths (no vertical
+  travel, rotation or scale); the lockup is never scaled — it assembles centred horizontally at its final height and
+  slides left with one `translate3d(dx,0,0)` → 0 (smoothstep, no overshoot). Measured: visible logo top constant
+  ±1 px from the first frame to the end (1920×1080, 1440×900, 390×844); before/after settle identical.
 - Composition CSS: `src/styles/sections.css` (HERO block) — values from `integration/monolith.css`.
 - The **same DOM lockup** that flies in stays on screen; at 4.5 s inline transforms are removed and the
   element sits exactly in its static HERO position (QA: max delta 0.00 px). No image swap.
@@ -19,11 +23,11 @@ archive. Recording of the integrated site: `docs/review/v1.0.1/31-intro-desktop.
 ## Timeline
 | Time | Action |
 |---|---|
-| 0–1.8 s | four stone structures travel in from different directions |
+| 0–1.8 s | four stone structures slide in horizontally from left and right |
 | 1.8–2.3 s | they lock into the S |
 | 2.22–2.85 s | bronze light flash |
 | 2.48–3.05 s | wordmark + divider reveal |
-| 3.02–4.10 s | complete lockup scales down and docks into the large left HERO position |
+| 3.02–4.10 s | complete lockup slides left (X only, same size, same height) into the HERO position |
 | 2.95–4.12 s / 3.6–4.44 s | building photograph / headline, text and CTA reveal |
 | 4.5 s | settle: transforms removed, RAF cancelled, nothing keeps rendering |
 
@@ -37,8 +41,11 @@ archive. Recording of the integrated site: `docs/review/v1.0.1/31-intro-desktop.
 - **Gate:** an inline script in `index.html` adds `html.intro-pending` before first paint when the intro
   will play, hiding the prerendered final HERO → no flash of the assembled logo. Released by the motion
   module as soon as the t=0 state is painted; 2.5 s safety timeout if JS fails.
-- Images get a 700 ms decode window; slow/failed assets → static final HERO immediately. **Owner decision
-  2026-11-28: keep 700 ms** (protects loading on slow connections; on typical 4G the intro plays every time).
+- Images get a **2.5 s** load/decode window (v1.2.3; was 700 ms, owner decision 2026-11-28). With 700 ms a first visit
+  in an empty browser showed the static HERO and the intro only played after a reload (logo cached): the logo
+  finished at ~2.5 s on 1.6 Mbit/s. The logo layers now load with `fetchpriority="high"` (ready at ~1.3 s on
+  1.6 Mbit/s, ~0.4 s on 4G) and 2.5 s matches the gate's safety release. Slower (e.g. 750 kbit/s: logo at ~3.9 s)
+  → static final HERO after 2.5 s.
 - Skip button (`Praleisti animaciją`), clicks/focus in the header navigation or CTA, tab hidden, or a
   switch to reduced motion all finalize instantly. After skip, focus moves to the CTA.
 - `prefers-reduced-motion: reduce` → static HERO, no motion.

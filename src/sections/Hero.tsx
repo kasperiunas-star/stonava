@@ -52,12 +52,12 @@ export function Hero() {
         <div className="hero__logo" data-monolith-logo role="img" aria-label="STONAVA">
           {PIECES.map((part) => (
             <span key={part} className="hero__piece" data-piece={part}>
-              <img data-depth src={`${LOGO}/part-${part}-depth.webp`} alt="" width={740} height={255} />
-              <img data-face src={`${LOGO}/part-${part}.webp`} alt="" width={740} height={255} />
+              {/* the logo is what the intro waits for, so it loads before the photo (revealed from ~3 s) */}
+              <img data-face src={`${LOGO}/part-${part}.webp`} alt="" width={740} height={255} fetchPriority="high" />
             </span>
           ))}
-          <img data-divider src={`${LOGO}/divider-registered.webp`} alt="" width={740} height={255} />
-          <img data-wordmark src={`${LOGO}/wordmark-registered.webp`} alt="" width={740} height={255} />
+          <img data-divider src={`${LOGO}/divider-registered.webp`} alt="" width={740} height={255} fetchPriority="high" />
+          <img data-wordmark src={`${LOGO}/wordmark-registered.webp`} alt="" width={740} height={255} fetchPriority="high" />
           <i className="hero__flash" aria-hidden="true" />
         </div>
 

@@ -35,8 +35,7 @@
   filter: drop-shadow(0 11px 15px rgba(0, 0, 0, 0.42));
 }
 .hero__logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 14.7% 54%; pointer-events: none; max-width: none; }
-.hero__piece { position: absolute; inset: 0; transform-origin: 14.7% 54%; pointer-events: none; --depth-opacity: 0; }
-.hero__piece [data-depth] { opacity: var(--depth-opacity); }
+.hero__piece { position: absolute; inset: 0; transform-origin: 14.7% 54%; pointer-events: none; }
 .hero__piece [data-face] { z-index: 1; }
 .hero__logo [data-piece='lower'] { z-index: 1; }
 .hero__logo [data-piece='bronze'] { z-index: 2; }
